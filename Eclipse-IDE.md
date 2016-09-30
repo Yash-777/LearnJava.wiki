@@ -2,45 +2,52 @@
 
 ***
 **_Removing Startup WORK SPACE_**
-* **From File:** Go to specified location then Select and Remove work-spaces names which you what to delete.
- 
- `Eclipse-Installation Path\configuration\.settings\org.eclipse.ui.ide.prefs`
-  `[MAX_RECENT_WORKSPACES=7`
-  ` RECENT_WORKSPACES=WORKSPACE1\nWORKSPACE2\nWORKSPACE3]`
-	
-* **Through IDE:**
-   `Windows → Preferences → General « Startup and Shutown « Workspaces `
-       `→ list of Recent WORK SPACE-Names are available, select one from it and click on [Remove] button.`
+ * **From File:** Go to specified location then Select and Remove work-spaces names which you what to delete.
+``` 
+ Eclipse-Installation Path\configuration\.settings\org.eclipse.ui.ide.prefs
+  [MAX_RECENT_WORKSPACES=7
+   RECENT_WORKSPACES=WORKSPACE1\nWORKSPACE2\nWORKSPACE3]
+```	
+ * **Through IDE:**
+```
+   Windows → Preferences → General « Startup and Shutown « Workspaces
+       → list of Recent WORK SPACE-Names are available, select one from it and click on [Remove] button.
+```
 
 **_Eclipse Tomcat Server Creation Problem_** 
 
 In Eclipse if you can't create another instance for Tomcat server of any version, then. 
-> 1. Close Eclipse.
-> 2. from this location {workspace-directory}/.metadata/.plugins/org.eclipse.core.runtime/.settings delete the following two files:
+ 1. Close Eclipse.
+ 2. from this location {workspace-directory}/.metadata/.plugins/org.eclipse.core.runtime/.settings delete the following two files:
 `org.eclipse.wst.server.core.prefs`
 `org.eclipse.jst.server.tomcat.core.prefs`
-> 3. Restart Eclipse
+ 3. Restart Eclipse
 
 **_Select external Web Browser_**
 
 
 _Through IDE either you can select any of the listed browsers or you can create New by providing → Browser name and Installation location._
-`Location: Windows → Preferences → General → Web Browser « use external web browser`
+```
+Location: Windows → Preferences → General → Web Browser « use external web browser
+```
 
 **_Change [Tomcat](https://tomcat.apache.org/index.html) Title_**
 
 _In order to changed the title that appears on the top of the Tomcat-console._
 
 _Tomcat-[Installation ](https://www.apache.org/dist/tomcat/) [Path](http://mirror.fibergrid.in/apache/tomcat/)/bin/catalina.bat_
-
-`:doStart « if "%TITLE%" == "" set TITLE=Chenge the title Tomcat`
-
+```
+  :doStart « if "%TITLE%" == "" set TITLE=Chenge the title Tomcat
+```
 _**Show Line Numbers**_
 
 1) From File: From this file org.eclipse.ui.editors.prefs change property values to true.
+```
 File Location → [work space\.metadata\.plugins\org.eclipse.core.runtime\.settings\org.eclipse.ui.editors.prefs]
-& its Property values → `lineNumberRuler=true`
-`showWhitespaceCharacters=true`
+& its Property values →
 
+lineNumberRuler=true
+showWhitespaceCharacters=true
+```
 2) Through IDE Window → Preferences → General « Editors « Text Editors [Check/UN check] Show line Numbers.
 > CTRL + F10 then N - Show or Hide line Numbers
