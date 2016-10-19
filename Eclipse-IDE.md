@@ -1,20 +1,21 @@
 ### Eclipse IDE for [Java EE](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon1) Developers:
 
 ***
-**_Removing Startup WORK SPACE_**
- * **From File:** Go to specified location then Select and Remove work-spaces names which you what to delete.
+> **_Removing Startup WORK SPACE_**
+
+* **From File:** Go to specified location then Select and Remove work-spaces names which you what to delete.
 ``` 
  Eclipse-Installation Path\configuration\.settings\org.eclipse.ui.ide.prefs
   [MAX_RECENT_WORKSPACES=7
    RECENT_WORKSPACES=WORKSPACE1\nWORKSPACE2\nWORKSPACE3]
 ```	
- * **Through IDE:**
+* **Through IDE:**
 ```
    Windows → Preferences → General « Startup and Shutown « Workspaces
        → list of Recent WORK SPACE-Names are available, select one from it and click on [Remove] button.
 ```
 
-**_Eclipse Tomcat Server Creation Problem_** 
+> **_Eclipse Tomcat Server Creation Problem_** 
 
 In Eclipse if you can't create another instance for Tomcat server of any version, then. 
  1. Close Eclipse.
@@ -23,7 +24,7 @@ In Eclipse if you can't create another instance for Tomcat server of any version
 `org.eclipse.jst.server.tomcat.core.prefs`
  3. Restart Eclipse
 
-**_Select external Web Browser_**
+> **_Select external Web Browser_**
 
 
 _Through IDE either you can select any of the listed browsers or you can create New by providing → Browser name and Installation location._
@@ -31,7 +32,7 @@ _Through IDE either you can select any of the listed browsers or you can create 
 Location: Windows → Preferences → General → Web Browser « use external web browser
 ```
 
-**_Change [Tomcat](https://tomcat.apache.org/index.html) Title_**
+> **_Change [Tomcat](https://tomcat.apache.org/index.html) Title_**
 
 _In order to changed the title that appears on the top of the Tomcat-console._
 
@@ -39,7 +40,7 @@ _Tomcat-[Installation ](https://www.apache.org/dist/tomcat/) [Path](http://mirro
 ```
   :doStart « if "%TITLE%" == "" set TITLE=Chenge the title Tomcat
 ```
-_**Show Line Numbers**_
+> _**Show Line Numbers**_
 
 1) From File: From this file org.eclipse.ui.editors.prefs change property values to true.
 ```
@@ -50,4 +51,11 @@ lineNumberRuler=true
 showWhitespaceCharacters=true
 ```
 2) Through IDE Window → Preferences → General « Editors « Text Editors [Check/UN check] Show line Numbers.
-> CTRL + F10 then N - Show or Hide line Numbers
+```
+ CTRL + F10 then N - Show or Hide line Numbers
+```
+> _**Enable | Disable Spell Checker**_
+
+_Form this below location where you can enable or disable [spell checking](http://help.eclipse.org/luna/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Freference%2Fref-36.htm) by checkbox._
+
+![Spell Checking](http://help.eclipse.org/luna/topic/org.eclipse.platform.doc.user/images/ref-spellingpref.png)
