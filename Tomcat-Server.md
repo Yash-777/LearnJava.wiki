@@ -12,6 +12,13 @@ This starts up the JVM with a heap size fixed to 1 GB.
 
 _If necessary, adjust the heap size to improve performance by [**Selecting a Collector**](https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/collectors.html):_
 
+Java Virtual Machine [-XX Options](http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html#G1Options)
+
+[Examples](https://www.ibm.com/developerworks/library/j-5things11/):
+```java
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:+DisableExplicitGC
+```
 * _If the application has a small data set (up to approximately 100 MB), then select the serial collector with the option `-XX:+UseSerialGC`._
 
 * _If the application will be run on a single processor and there are no pause time requirements, then let the VM select the collector, or select the serial collector with the option `-XX:+UseSerialGC`._
@@ -30,7 +37,7 @@ _The java.lang.OutOfMemoryError: PermGen space message indicates that the Perman
 _The java.lang.OutOfMemoryError: Metaspace message indicates that the Metaspace area in memory is exhausted._
 ![Metaspace](https://plumbr.eu/wp-content/uploads/2014/05/OOM-example-metaspace.png)
 
-```
+```java
 java -XX:MaxPermSize=512m -XX:MaxMetaspaceSize=512m
 
 Tomcat:
@@ -38,7 +45,7 @@ set JAVA_OPTS=%JAVA_OPTS% -Xms512m -Xmx1g -XX:+UseParallelOldGC -XX:MaxMetaspace
 ```
 
 ![JVM Heap](http://cdn.crunchify.com/wp-content/uploads/2012/11/Java-JVM-Tuning-Crunchify-Tips.png)
-```
+```java
 Java HotSpot(TM) Client VM warning: ignoring option PermSize=128m; support was removed in 8.0
 Java HotSpot(TM) Client VM warning: ignoring option MaxPermSize=512m; support was removed in 8.0
 ```
@@ -66,6 +73,7 @@ _java.lang.**OutOfMemoryError**:The parallel collector throws an OutOfMemoryErro
 _I prefer to use [CATALINA_OPTS](http://javahowto.blogspot.in/2006/06/6-common-errors-in-setting-java-heap.html). Either you can change in catalina.bat/catalina.sh, but its recommended to **maintain in new file** setenv.bat/setenv.sh as per CATALINA Server._
 
 **NOTE:** _If you know how much heap your application needs to work well, you can set -Xms and -Xmx to the same value. If not, the JVM will start by using the initial heap size and will then grow the Java heap until it finds a balance between heap usage and performance. Examples are heap size, GC logging, JMX ports etc_
+
 ```
 rem   Do not set the variables in this script. Instead put them into a script
 rem   setenv.bat in CATALINA_BASE/bin to keep your customizations separate.
