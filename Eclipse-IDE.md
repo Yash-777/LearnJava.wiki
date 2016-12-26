@@ -71,3 +71,25 @@ _<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+O is to organize imports, & <kbd>Alt</kbd>+<kb
  - _Preferences Window: **`Window > Preferences > Java > Editor > Mark Occurrences`**. Enable `"Mark occurrences of the selected element in the current file"` and click <kbd>Apply</kbd>.<br/><br/>_
 
 ![preferences window](http://i.stack.imgur.com/Ysfo3.png)
+
+#### Plugins
+
+* **EGit - Git Integration**: 
+```javascript
+http://marketplace.eclipse.org/content/egit-git-integration-eclipse
+```
+	
+* **Subclipse** support for Subversion: 
+```javascript
+http://marketplace.eclipse.org/content/subclipse
+```
+
+* **TestNG**
+```javascript
+http://marketplace.eclipse.org/content/testng-eclipse
+```
+
+* **Android Development Tools**
+```javascript
+http://marketplace.eclipse.org/content/android-development-tools-eclipse
+``` 
