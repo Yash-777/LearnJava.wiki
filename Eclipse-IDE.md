@@ -24,6 +24,29 @@ In Eclipse if you can't create another instance for Tomcat server of any version
 `org.eclipse.jst.server.tomcat.core.prefs`
  3. Restart Eclipse
 
+### _To pick the latest modified project name in eclipse, By eclipse server Runtime._
+
+In Eclipse follow the below specified details. We have to change the hidden [prefs](http://stackoverflow.com/a/2179961/5081877) of project.
+
+```xml
+project/.settings/org.eclipse.wst.common.component
+
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+	<wb-module deploy-name="ModifiedProjectName">
+		<wb-resource deploy-path="/" source-path="/WebContent" tag="defaultRootSource"/>
+		<wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/java"/>
+		<wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/resources"/>
+		<wb-resource deploy-path="/WEB-INF/classes" source-path="/src/test/java"/>
+		<wb-resource deploy-path="/WEB-INF/classes" source-path="/src/test/resources"/>
+		<property name="java-output-path" value="/ModifiedProjectName/target/classes"/>
+        <property name="context-root" value="ModifiedProjectName"/>
+	</wb-module>
+</project-modules>
+
+<!-- Select Project « Properties « Web Project Settings - Context root : ModifiedProjectName -->
+```
+Clean & refresh the project to affect changes.
+
 ### _Select external Web Browser_
 
 
