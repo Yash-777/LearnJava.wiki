@@ -26,6 +26,12 @@ _A process consists of multiple threads. A thread is a smallest part of the proc
 _A thread is a subset(part) of the process which shares same memory | address space allotted to its process by the kernel.  
 It is termed as a `‘lightweight process’`._
 
+_Multitasking is a method to allow multiple processes to share processors (CPUs) and other system resources.
+Each CPU executes a single task at a time. However, [`multitasking`](https://en.wikipedia.org/wiki/Computer_multitasking) allows each processor to switch between tasks
+ that are being executed without having to wait for each task to finish._
+ 
+ ![Multitasking](https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Desktop-Linux-Mint.png/350px-Desktop-Linux-Mint.png)
+
 **Multithreading**
 
 _[`Multithreading`](https://en.wikipedia.org/wiki/Thread_(computing)#Multithreading) is mainly found in multitasking operating systems. Multithreading is a widespread programming and execution model that allows multiple threads to exist within the context of one process. These threads share the process's resources, but are able to execute independently. The threaded programming model provides developers with a useful abstraction of concurrent execution. Multithreading can also be applied to one process to enable parallel execution on a multiprocessing system._
@@ -106,12 +112,17 @@ in the form of fields, often known as attributes; and code, in the form of proce
 _In [class-based programming](https://en.wikipedia.org/wiki/Class-based_programming), 
 objects are created from classes by subroutines called constructors, and destroyed by destructors._
 
-**Objects and classes**
+**[`Objects and classes`](https://en.wikipedia.org/wiki/Object-oriented_programming#Objects_and_classes)**
 
-Languages that support object-oriented programming typically use inheritance for code reuse and 
-extensibility in the form of either classes or prototypes. Those that use classes support two main concepts:
-_**Class** - collection of common features of group of objects, which can be considered as plan for creating objects._
-_**Object** - physical entity that requires memory {state[v] - behavior[m]}_
+_Languages that support object-oriented programming typically use inheritance for code reuse and 
+extensibility in the form of either classes or prototypes. Those that use classes support two main concepts:_
+
+* _**Class** - collection of common features of group of objects, which can be considered as plan for creating objects.
+i.e. classes contains the data members and member functions_
+* _**Object** - physical entity an instance of a class that requires memory {state[v] - behavior[m]}. 
+objects are entities that combine state (i.e. data), behavior (i.e. methods) and identity (unique existence among all other objects).
+The structure and behavior of an object are defined by a class, which is a definition, or blueprint, of all objects of a specific type.
+An object must be explicitly created based on a class and an object thus created is considered to be an instance of that class._
 
 > method area + heap area = premgem space
 
