@@ -24,7 +24,11 @@ In Eclipse if you can't create another instance for Tomcat server of any version
 `org.eclipse.jst.server.tomcat.core.prefs`
  3. Restart Eclipse
 
-### _To pick the latest modified project name in eclipse, By eclipse server Runtime._
+### _**`To pick the latest modified project name in eclipse, By eclipse server Runtime.`**_
+
+_Note: Select project and press <b>ctrl</b> + <b>shift</b> + <b>R</b> to open Resource and search for files._
+*  `org.eclipse.wst.common.component` and then change the deploy name.
+* `org.eclipse.wst.common.project.facet.core.xml` to change [`project facets`](https://stackoverflow.com/a/31374694/5081877).
 
 In Eclipse follow the below specified details. We have to change the hidden [prefs](http://stackoverflow.com/a/2179961/5081877) of project.
 
