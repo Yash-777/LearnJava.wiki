@@ -1,6 +1,8 @@
 _Eclipse IDE for [Java EE](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon1) Developers:_
 
-***
+
+-----
+
 ### _Removing Startup WORK SPACE_
 
 * **From File:** Go to specified location then Select and Remove work-spaces names which you what to delete.
@@ -15,6 +17,8 @@ _Eclipse IDE for [Java EE](http://www.eclipse.org/downloads/packages/eclipse-ide
        → list of Recent WORK SPACE-Names are available, select one from it and click on [Remove] button.
 ```
 
+-----
+
 ### _Eclipse Tomcat Server Creation Problem_
 
 In Eclipse if you can't create another instance for Tomcat server of any version, then. 
@@ -24,9 +28,11 @@ In Eclipse if you can't create another instance for Tomcat server of any version
 `org.eclipse.jst.server.tomcat.core.prefs`
  3. Restart Eclipse
 
+-----
+
 ### _**`To pick the latest modified project name in eclipse, By eclipse server Runtime.`**_
 
-_Note: Select project and press <b>ctrl</b> + <b>shift</b> + <b>R</b> to open Resource and search for files._
+_Note: Select project and press **`CTRL + SHIFT + R`** to open Resource and search for files._
 *  `org.eclipse.wst.common.component` and then change the deploy name.
 * `org.eclipse.wst.common.project.facet.core.xml` to change [`project facets`](https://stackoverflow.com/a/31374694/5081877).
 
@@ -51,13 +57,16 @@ project/.settings/org.eclipse.wst.common.component
 ```
 Clean & refresh the project to affect changes.
 
-### _Select external Web Browser_
+-----
 
+### _Select external Web Browser_
 
 _Through IDE either you can select any of the listed browsers or you can create New by providing → Browser name and Installation location._
 ```
 Location: Windows → Preferences → General → Web Browser « use external web browser
 ```
+
+-----
 
 ### _Change [Tomcat](https://tomcat.apache.org/index.html) Title_
 
@@ -67,6 +76,9 @@ _Tomcat-[Installation ](https://www.apache.org/dist/tomcat/) [Path](http://mirro
 ```
   :doStart « if "%TITLE%" == "" set TITLE=Chenge the title Tomcat
 ```
+
+-----
+
 ### _Show Line Numbers_
 
 1) From File: From this file org.eclipse.ui.editors.prefs change property values to true.
@@ -81,11 +93,16 @@ showWhitespaceCharacters=true
 ```
  CTRL + F10 then N - Show or Hide line Numbers
 ```
+
+-----
+
 ### _Enable | Disable Spell Checker_
 
 _Form this below location where you can enable or disable [spell checking](http://help.eclipse.org/luna/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Freference%2Fref-36.htm) by checkbox._
 
 ![Spell Checking](http://help.eclipse.org/luna/topic/org.eclipse.platform.doc.user/images/ref-spellingpref.png)
+
+-----
 
 ### _Toggle Mark Occurrences_
 
@@ -98,6 +115,8 @@ _<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+O is to organize imports, & <kbd>Alt</kbd>+<kb
  - _Preferences Window: **`Window > Preferences > Java > Editor > Mark Occurrences`**. Enable `"Mark occurrences of the selected element in the current file"` and click <kbd>Apply</kbd>.<br/><br/>_
 
 ![preferences window](http://i.stack.imgur.com/Ysfo3.png)
+
+-----
 
 #### Plugins
 
@@ -120,3 +139,76 @@ http://marketplace.eclipse.org/content/testng-eclipse
 ```javascript
 http://marketplace.eclipse.org/content/android-development-tools-eclipse
 ``` 
+
+-----
+
+#### Runnable Jar file Specifications
+
+After deleting files - Restart the Eclipse IDE to avail changes.
+
+Launch Jar files « 
+```
+${WORKSPACE}/.metadata/.plugins/org.eclipse.debug.core/.launches/ Delete all the .class LAUNCH Files
+```
+
+Export Destination «
+```xml
+<!-- ${WORKSPACE}/.metadata/.plugins/org.eclipse.jdt.ui/dialog_settings.xml -->
+
+<section name="FatJarPackageWizard">
+	<item value="${WORKSPACE}" key="FatJarPackageWizardPage.ANTSCRIPT_LOCATION"/>
+	<!-- Launch Jar files Default Value -->
+	<item value="ClassName - ProjectName" key="FatJarPackageWizardPage.LAUNCH_CONFIGURATION_SELECTION_NAME"/>
+	<!-- Launch Jar files Default Value -->
+	<item value="D:\Ruunable.jar" key="FatJarPackageWizardPage.DESTINATION_PATH_SELECTION"/>
+	<item value="false" key="FatJarPackageWizardPage.ANTSCRIPT_SAVE"/>
+	<item value="1" key="FatJarPackageWizardPage.LIBRARY_HANDLING"/>
+	<list key="FatJarPackageWizardPage.DESTINATION_NAMES_ID">
+		<item value="D:\Ruunable.jar"/>
+		<item value="D:\Normal.jar"/>
+	</list>
+	<list key="FatJarPackageWizardPage.ANTSCRIPT_LOCATION_HISTORY">
+		<item value="${WORKSPACE}.xml"/>
+		<item value=".xml"/>
+	</list>
+</section>
+```
+Changes not happend means it picked form history files.
+>INDEX VERSION 1.129+${WORKSPACE}\.metadata\.plugins\org.eclipse.jdt.core
+
+-----
+
+#### WorkSpace assigned Java versions list and its related jar files is maintained in `.install.xml` and `libraryInfos.xml` files.
+>  ${WORKSPACE}\.metadata\.plugins\org.eclipse.jdt.launching/.
+```xml
+<!-- install.xml -->
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<dirs>
+<entry loc="C:\Program Files\Java\jdk1.6.0_45" stamp="1486642691624"/>
+<entry loc="C:\Program Files\Java\jre1.8.0_91" stamp="1484748800139"/>
+</dirs>
+
+<!-- libraryInfos.xml -->
+<libraryInfos>
+	<libraryInfo home="C:\Program Files\Java\jdk1.6.0_45" version="1.6.0_45">
+		<bootpath>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\lib\resources.jar"/>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\lib\rt.jar"/>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\lib\sunrsasign.jar"/>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\lib\jsse.jar"/>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\lib\jce.jar"/>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\lib\charsets.jar"/>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\lib\modules\jdk.boot.jar"/>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\classes"/>
+		</bootpath>
+	<extensionDirs>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\lib\ext"/>
+		<entry path="C:\WINDOWS\Sun\Java\lib\ext"/>
+	</extensionDirs>
+	<endorsedDirs>
+		<entry path="C:\Program Files\Java\jdk1.6.0_45\jre\lib\endorsed"/>
+	</endorsedDirs>
+	</libraryInfo>
+	<!-- Jre * version jars list -->
+<libraryInfos>
+```
