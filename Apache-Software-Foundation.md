@@ -7,8 +7,28 @@ _James Duncan Davidson(the original author of Tomcat). Tomcat is primarily meant
 
 ![Servlet Interaction](http://image.codeweblog.com/upload/t/tomcat-how-objects-interact-with-the-servlet.JPG)
 
+-----
+
+* Apache [JMeter](https://jmeter.apache.org/index.html) - [`apache-jmeter-3.2.zip`](https://archive.apache.org/dist/jmeter/binaries/)
+
+Apache JMeter is the leading open-source load and performance testing tool, which tests the scale of servers and networks, and analyzes overall performance by simulating heavy loads. JMeter can run on any platform or operating system because it is a JAVA-based application.
+
+Sample JMX Files « JMX Files « https://jmeter.apache.org/demos/
+
+1. JMeter can be  used to test performance of both static resources such as JavaScript and HTML, as well as dynamic resources, such as JSP, Servlets, and AJAX.
+2. JMeter can discover maximum number of concurrent users that your website can handle
+3. JMeter provides a variety of graphical analyses of performance reports.
+
+Performance Testing using Jmeter « https://www.guru99.com/jmeter-performance-testing.html
+
+![](https://cdn.guru99.com/images/JMeterPerformanceTest.png)
+
+-----
+
 * Apache [MAVEN](http://maven.apache.org/) - [`apache-maven-3.3.9`](https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/)
 _Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information._
+
+-----
 
 * Apache [Ant](http://ant.apache.org/) - [`apache-ant-1.9.4`](https://archive.apache.org/dist/ant/binaries/binaries/)  
 _Ant is written in Java. The main known usage of Ant is the build of Java applications. Ant supplies a number of built-in tasks allowing to compile, assemble, test and run Java applications. Ant can also be used effectively to build non Java applications, for instance C or C++ applications._
