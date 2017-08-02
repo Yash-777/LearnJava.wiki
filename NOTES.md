@@ -12,6 +12,7 @@ Complete J2EE Notes:
 
 [`site`](http://javadustbin.blogspot.in/2013/08/all-java-documents-download.html)
 
+-----
 
 Online HTML page editors using css, javascript and HTML elements.
 
@@ -19,3 +20,22 @@ Online HTML page editors using css, javascript and HTML elements.
   * [**`My Plunks - plnkr.co`**](http://plnkr.co/users/Yash-777)
   * [**`My Pens - codepen.io`**](https://codepen.io/Yash777/)
 
+-----
+
+Jar, Zip file Actions:
+  * [**`Jarcomp`**](https://www.activityworkshop.net/software/jarcomp/index.html)
+> Jarcomp is a comparison tool for Jar files and Zip files. It's free and cross-platform.
+
+> If you have two jar files or two zip files, it will show you what the differences are in the contents. It shows which files have been added, which have been removed, and which are present in both archives. If a file is found in both, it will tell you whether the file has grown bigger or been reduced in size, or if it's the same size in both. If it's the same size, an md5 checksum can be made for both files to see whether they're really the same contents or just the same size.
+
+> It can be useful to compare different versions of the same archive, for example to check that no files were accidentally added or forgotten, and that all the changes to the files are the ones intended.
+
+> Screenshot from a Linux system showing
+a comparison of two jars
+
+> ![comparison of two jars](https://www.activityworkshop.net/software/jarcomp/jarcomp_screenshot2.png)
+
+  * [**`Java Decompiler`**](http://jd.benow.ca/#jd-gui)
+> [**`JD-GUI`**](https://github.com/java-decompiler/jd-gui), a standalone graphical utility that displays Java sources from CLASS files.
+
+> ![Java Decompiler](http://jd.benow.ca/img/screenshot17.png)
