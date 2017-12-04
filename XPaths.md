@@ -26,5 +26,23 @@ Out Put XPath using [intersect](https://stackoverflow.com/a/26282437/5081877):
 ```
 
 
+Element followed by different class, whose count is `1`
 
+```
+<tr class="other_label"></tr>
+<tr class="other_label"></tr>
+<tr class="facts_label"></tr>
+<tr class="facts_label"></tr>
+<tr class="other_label"></tr>    # Select this
+<tr class="other_label"></tr>    # Select this
+<tr class="facts_label"></tr>
+<tr class="other_label"></tr>
+<tr class="other_label"></tr>
+```
+
+Tested Xpath 
+
+```
+//tr[ @class='other_label' and count(following-sibling::tr[@class='facts_label'])=1 ]
+```
 
