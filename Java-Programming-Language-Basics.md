@@ -1,12 +1,85 @@
 ### The [Java Tutorials](https://docs.oracle.com/javase/tutorial/index.html)
 
-#### Get started
+#### Get started with [_Java Technology_](https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html)
 
 _In the Java programming language, all source code is first written in plain text files ending with the .java extension. Those source files are then compiled into .class files by the javac compiler. A .class file does not contain code that is native to your processor; it instead contains bytecodes — the machine language of the Java Virtual Machine1 (Java VM). The java launcher tool then runs your application with an instance of the Java Virtual Machine._
 
-![Compiler](https://docs.oracle.com/javase/tutorial/figures/getStarted/getStarted-compiler.gif)
+| Figure showing MyProgram.java, compiler, MyProgram.class, Java VM, and My Program running on a computer. |
+| :--: |
+| ![MyProgram.java](https://docs.oracle.com/javase/tutorial/figures/getStarted/getStarted-compiler.gif "An overview of the software development process.") |
 
 Because the Java VM is available on many different operating systems, the same .class files are capable of running on Microsoft Windows, the Solaris™ Operating System (Solaris OS), Linux, or Mac OS.
+
+| _Figure showing source code, compiler, and Java VM's for Win32, Solaris OS/Linux, and Mac OS_ |
+| :--: |
+| ![Figure showing source code, compiler, and Java VM's for Win32, Solaris OS/Linux, and Mac OS](https://docs.oracle.com/javase/tutorial/figures/getStarted/helloWorld.gif "Through the Java VM, the same application is capable of running on multiple platforms.") |
+
+#### The Java Platform
+
+A platform is the hardware or software environment in which a program runs. We've already mentioned some of the most popular platforms like Microsoft Windows, Linux, Solaris OS, and Mac OS. Most platforms can be described as a combination of the operating system and underlying hardware. The Java platform differs from most other platforms in that it's a software-only platform that runs on top of other hardware-based platforms.
+
+The Java platform has two components:
+
+* The Java Virtual Machine
+* The Java Application Programming Interface (API)
+
+You've already been introduced to the Java Virtual Machine; it's the base for the Java platform and is ported onto various hardware-based platforms.<br />
+
+The API is a large collection of ready-made software components that provide many useful capabilities. It is grouped into libraries of related classes and interfaces; these libraries are known as packages. The next section, What Can Java Technology Do? highlights some of the functionality provided by the API.
+
+| Figure showing MyProgram.java, API, Java Virtual Machine, and Hardware-Based Platform |
+| :--: |
+| ![JVM](https://docs.oracle.com/javase/tutorial/figures/getStarted/getStarted-jvm.gif "The API and Java Virtual Machine insulate the program from the underlying hardware.") |
+
+As a platform-independent environment, the Java platform can be a bit slower than native code. However, advances in compiler and virtual machine technologies are bringing performance close to that of native code without threatening portability.
+
+The terms"Java Virtual Machine" and "JVM" mean a Virtual Machine for the Java platform.
+
+-----
+
+The Java VM requires that the class you execute with it have a main method at which to begin execution of your application.
+<br />
+A [Closer Look at the "Hello World!" Application](https://docs.oracle.com/javase/tutorial/getStarted/application/index.html) discusses the main method in detail.
+
+```java
+/**
+ * The HelloWorldApp class implements an application that
+ * simply displays "Hello World!" to the standard output.
+ */
+class HelloWorldApp {
+    public static void main(String[] args) {
+        System.out.println("Hello World!"); //Display the string.
+    }
+}
+```
+
+#### [_Object-Oriented Programming Concepts_](https://docs.oracle.com/javase/tutorial/java/concepts/index.html)
+
+_If you've never used an object-oriented programming language before, you'll need to learn a few basic concepts before you can begin writing any code. This lesson will introduce you to objects, classes, inheritance, interfaces, and packages. Each discussion focuses on how these concepts relate to the real world, while simultaneously providing an introduction to the syntax of the Java programming language._
+
+[What Is an Object](https://docs.oracle.com/javase/tutorial/java/concepts/object.html)?
+<br />
+_An object is a software bundle of related state and behavior. Software objects are often used to model the real-world objects that you find in everyday life. This lesson explains how state and behavior are represented within an object, introduces the concept of data encapsulation, and explains the benefits of designing your software in this manner._
+
+| A software object | A bicycle modeled as a software object |
+| :---: | :---: |
+| ![Object Bundle](https://docs.oracle.com/javase/tutorial/figures/java/concepts-object.gif "A software object") | ![Object Data](https://docs.oracle.com/javase/tutorial/figures/java/concepts-bicycleObject.gif "A bicycle modeled as a software object") |
+
+What Is a Class?
+<br />
+_A class is a blueprint or prototype from which objects are created. This section defines a class that models the state and behavior of a real-world object. It intentionally focuses on the basics, showing how even a simple class can cleanly model state and behavior._
+
+| [AAA](http://www.atnyla.com/library/java/fundamentals-of-object-oriented-programming/basic-concept-of-oop/) | [BBB](http://www.assignmenthelp.net/assignment_help/object-oriented-programming-concepts) |
+| :--: | :--: |
+| ![class and object](http://www.atnyla.com/library/java/fundamentals-of-object-oriented-programming/basic-concept-of-oop/class-and-object-in-java.PNG) | ![Class and Object](http://www.assignmenthelp.net/assignment_help/images/class-oops.jpg) |
+
+What Is Inheritance?
+<br />
+_Inheritance provides a powerful and natural mechanism for organizing and structuring your software. This section explains how classes inherit state and behavior from their superclasses, and explains how to derive one class from another using the simple syntax provided by the Java programming language._
+
+| Inheritance form [parent to child](https://medium.com/@amcdnl/inheritance-in-angular2-components-206a167fc259) |
+| :--: |
+| ![Inheritance](https://cdn-images-1.medium.com/max/800/1*HFwFZ2jmmU-cxlQJElD5Pg.png) |
 
 ----
 
