@@ -65,7 +65,7 @@ _An object is a software bundle of related state and behavior. Software objects 
 | :---: | :---: |
 | ![Object Bundle](https://docs.oracle.com/javase/tutorial/figures/java/concepts-object.gif "A software object") | ![Object Data](https://docs.oracle.com/javase/tutorial/figures/java/concepts-bicycleObject.gif "A bicycle modeled as a software object") |
 
-What Is a Class?
+[What Is a Class?](https://docs.oracle.com/javase/tutorial/java/concepts/class.html)
 <br />
 _A class is a blueprint or prototype from which objects are created. This section defines a class that models the state and behavior of a real-world object. It intentionally focuses on the basics, showing how even a simple class can cleanly model state and behavior._
 
@@ -73,7 +73,7 @@ _A class is a blueprint or prototype from which objects are created. This sectio
 | :--: | :--: |
 | ![class and object](http://www.atnyla.com/library/java/fundamentals-of-object-oriented-programming/basic-concept-of-oop/class-and-object-in-java.PNG) | ![Class and Object](http://www.assignmenthelp.net/assignment_help/images/class-oops.jpg) |
 
-What Is Inheritance?
+[What Is Inheritance?](https://docs.oracle.com/javase/tutorial/java/concepts/inheritance.html)
 <br />
 _Inheritance provides a powerful and natural mechanism for organizing and structuring your software. This section explains how classes inherit state and behavior from their superclasses, and explains how to derive one class from another using the simple syntax provided by the Java programming language._
 
@@ -81,8 +81,34 @@ _Inheritance provides a powerful and natural mechanism for organizing and struct
 | :--: |
 | ![Inheritance](https://cdn-images-1.medium.com/max/800/1*HFwFZ2jmmU-cxlQJElD5Pg.png) |
 
+[What Is an Interface?](https://docs.oracle.com/javase/tutorial/java/concepts/interface.html)
+<br />
+An interface is a contract between a class and the outside world. When a class implements an interface, it promises to provide the behavior published by that interface. This section defines a simple interface and explains the necessary changes for any class that implements it.
+
+| Extends Class and Implements Interface together in Java Programming [Hindi](https://www.youtube.com/watch?v=eZFKfhOiLnY) |
+| :--: |
+| ![Interface](https://i.ytimg.com/vi/eZFKfhOiLnY/maxresdefault.jpg)
+
+[What Is a Package?](https://docs.oracle.com/javase/tutorial/java/concepts/package.html)
+<br />
+A package is a namespace for organizing classes and interfaces in a logical manner. Placing your code into packages makes large software projects easier to manage. This section explains why this is useful, and introduces you to the Application Programming Interface (API) provided by the Java platform.
+
+> [**Java Language Specification**](https://docs.oracle.com/javase/specs/)
+
+Application Programming Interface <br />
+ * Real-world objects contain state and behavior. A software object's state is stored in fields, behavior is exposed through methods.
+ * Hiding internal data from the outside world, and accessing it only through publicly exposed methods is known as data encapsulation.
+ * A blueprint for a software object is called a class.
+ * Common behavior can be defined in a superclass and inherited into a subclass using the extends keyword.
+ * A collection of methods with no implementation is called an interface.
+ * A namespace that organizes classes and interfaces by functionality is called a package.
+
+
 ----
 
-* [Process, Thread, Program](https://github.com/Yash-777/LearnJava/wiki/Process,-Thread,-Program)
+ * [Classes and Objects](https://docs.oracle.com/javase/tutorial/java/javaOO/index.html)
+ * [PATH and CLASSPATH](https://docs.oracle.com/javase/tutorial/essential/environment/paths.html)
+ * [**JDK 8 and JRE 8 Installation Start Here**](https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html)
+ * [Process, Thread, Program](https://github.com/Yash-777/LearnJava/wiki/Process,-Thread,-Program)
 
 Java Platform Overview https://docs.oracle.com/javase/8/docs/technotes/guides/
