@@ -9,19 +9,36 @@ Java 8 ships with several new features but the most significant are the followin
  * Stream API − a special iterator class that allows processing collections of objects in a functional manner
  * Date API − an improved, immutable JodaTime-inspired Date API
 
+
 #### [Functional Interface](http://www.baeldung.com/java-8-functional-interfaces#Functional)
 All functional interfaces are recommended to have an informative @FunctionalInterface annotation.<br />
 **Any interface with a SAM(Single Abstract Method - not matching a public method of java.lang.Object) is a functional interface, and its implementation may be treated as lambda expressions.**
+
+<br />A functional interface is an interface with no more, no less but one single abstract method (default methods do not count).
+
 ```java
 @FunctionalInterface
 public interface BiFunction<T, U, R> {
 	R apply(T t, U u);
+	default <V> BiFunction<T, U, V> andThen(Function<? super R, ? extends V> after) {
+        Objects.requireNonNull(after);
+        return (T t, U u) -> after.apply(apply(t, u));
+    }
 }
 ```
 
-#### Lambda Expressions
+Functional interfaces, which are gathered in the [java.util.function](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) package, satisfy most developers’ needs in providing target types for lambda expressions and method references. Each of these interfaces is general and abstract, making them easy to adapt to almost any lambda expression.
+There are a lot of functional interfaces in the java.util.function package, the more common ones include but not limited to:
 
-```
+ * Function – it takes one argument and returns a result
+ * Consumer – it takes one argument and returns no result (represents a side effect)
+ * Supplier – it takes not argument and returns a result
+ * Predicate – it takes one argument and returns a boolean
+ * BiFunction – it takes two arguments and returns a result
+ * BinaryOperator – it is similar to a BiFunction, taking two arguments and returning a result. The two arguments and the result are all of the same types
+ * UnaryOperator – it is similar to a Function, taking a single argument and returning a result of the same type
+
+```java
 class LambdaExpression {
 	main() {
 		BiFunction<Integer, Integer, Integer> adder = LambdaExpression::add;
@@ -32,13 +49,14 @@ class LambdaExpression {
 		return a+b;
 	}
 }
-```
+``` 
 
 #### Method References
 Method references help to point to methods by their names. A method reference is described using :: (double colon) symbol. A method reference can be used to point the following types of methods −
 
  * Static methods (ContainingClass::staticMethodName)
-
+<br />`System.out::println` method is a static method reference to println method of out object of System class.
+ 
 ```java
 Class System {
  static PrintStream out;
@@ -47,25 +65,124 @@ Class PrintStream {
  println();
 }
 
-System.out::println method is a static method reference to println method of out object of System class.
+public static void staticCalls() {
 
-Random random = new Random();
-random.ints().limit(10).forEach(System.out::println);
-``` 
+	Random random = new Random();
+	random.ints().limit(10).forEach(System.out::println);
+
+	// Static Reference @FunctionalInterface « <arg1, arg2, return>
+	BiFunction<Integer, Integer, Integer> args2WithRetunVal = LambdaExpression::add;
+	Integer applyArgs = args2WithRetunVal.apply(10, 20);
+	System.out.println("Accepts two arguments and produces a result : "+ applyArgs);
+
+	Function<Integer, Integer> args1WithRetunVal = LambdaExpression::add10;
+	Integer applyArgument = args1WithRetunVal.apply(10);
+	System.out.println("Accepts one argument and produces a result : "+ applyArgument);
+
+	Consumer<Integer> args1WithNoReturnVal = LambdaExpression::printVlaue;
+	args1WithNoReturnVal.accept(10);
+}
+```
+
  * Instance methods (containingObject::instanceMethodName)
+
+```java
+public class LambdaExpression {
+	public static void main(String[] args) {
+		
+		// Instance Reference
+		Consumer<Integer> args1WithNoReturnVal_OBJ = new LambdaExpression()::printVlaue_obj;
+		args1WithNoReturnVal_OBJ.accept(20);
+	}
+	public static int add(int a, int b){
+		return a+b;
+	}
+	public static int add10(int a){
+		return a+10;
+	}
+	public static void printVlaue(int a){
+		System.out.println("accepts a single input argument and returns no result."+ a);
+	}
+	public void printVlaue_obj(int a){
+		System.out.println("OBJ « accepts a single input argument and returns no result."+ a);
+	}
+}
+```
  * Constructors using new operator (TreeSet::new)
+
 ```java
 Stream<Integer> intStream = Stream.of(1,2,3,4);
 Integer[] intArray = intStream.toArray(Integer[]::new);
 ```
 
-#### 
+#### Lambda Expressions
 
+Java 8 provide support for lambda expressions only with functional interfaces. Functional Interface is also a new feature introduced in Java 8. Any Interface with single abstract method is called Functional Interface. Since there is only one abstract method, there is no confusion in applying the lambda expression to that method.
+
+Syntax:
 ```
-parameter −> expression body
+(parameters) -> expression
+or 
+(parameters) -> { statements; }
 ```
+
+ * [Java SE 8: Lambda Quick Start](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/Lambda-QuickStart/index.html)
+ * [The Java<sup>™</sup> Tutorials : Lambda Expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html)
  
- 
+```java
+@FunctionalInterface
+public interface Runnable {
+    public abstract void run();
+}
+
+// Anonymous InnerClass
+Runnable r = new Runnable() {
+	public void run() {
+		System.out.println("Anonymous InnerClass");
+	}
+};
+Thread t = new Thread(r);
+t.start();
+
+// Runnable using Lambda expression.
+Runnable r2 = () -> System.out.println("Runnable using Lambda expression.");
+Thread t2 = new Thread( r2 );
+t2.start();
+
+// Iterating over collection elements.
+List<String> stringList = new ArrayList<String>();
+stringList.add("Yash");
+stringList.add("M");
+
+for (String string : stringList) {
+	System.out.println("Contents of List : "+string);
+}
+
+stringList.stream().forEach( (string) -> { System.out.println("Contents : "+string); } );
+```
+
+[Lambda Expression and Objects](https://www.nagarro.com/en/perspectives/post/26/lambda-expressions-in-java-8-why-and-how-to-use-them)
+
+In Java, any lambda expression is an object as is an instance of a functional interface. We can assign a lambda expression to any variable and pass it like any other object. See the example below on how a lambda expression is assigned to a variable, and how it is invoked.
+
+```java
+@FunctionalInterface 
+interface TaskComparator {
+	public boolean compareTasks (int al, int a2); 
+}
+public class TaskComparatcrImpL {
+	public static void main (String[] args) {
+		TaskComparator myTasComparator = (int al, int a2) -> {return al > a2;};
+		
+		boolean result = myTasComparator.compareTasks(5, 2);
+		System.out.println ( result );
+		
+		boolean result2 = myTasComparator.compareTasks(5, 10);
+		System.out.println ( result2 );
+	}
+}
+```
+
 #### Stream API
 
 ```java
@@ -74,14 +191,111 @@ String lastItem = Stream.of(str.split("-")).reduce((first,last)->last).get();
 Collections.sort(names, (s1, s2) -> s1.compareTo(s2));
 Collections.sort( empList, Comparator.comparing( Employee::getCreationTime )
 									 .thenComparing( Employee::getName ));
+```
 
+parallelism – there is an overhead in the added complexity of identifying and breaking out the units of work and then coordinating the parallel processing. Then there is also the issue of latency in reading the data – the savings found in using parallel cores for processing is to try to keep each CPU core busy all the time – which requires reading data as and when is needed without delay. 
+
+Spliterator interface
+A new interface added to java.util is the Spliterator, which as the name implies, is a new special kind of Iterator that can traverse a Collection
+<br />
+Spliterator itself does not provide the parallel processing behaviour. Instead, the Spliterator is there to support parallel traversal of the suitably partitioned parts of a Collection.
+
+```java
+List<String> stringList = new ArrayList<String>();
+		stringList.add("Yash");
+		stringList.add("M");
+
+Stream<String> stream = stringList.stream();
+stream.forEach( (string) -> { System.out.println("Contents : "+string); } );
+
+// Exception in thread "main" java.lang.IllegalStateException: stream has already been operated upon or closed
+Spliterator<String> splitIttr = stringList.spliterator();
+System.out.println("Spliterator Char : "+ splitIttr.characteristics());
+
+```
+
+java.util.Collections « java.util.Spliterator « Example:
+
+```java
+public interface Iterable<T> {
+	default void forEach(Consumer<? super T> action) {
+        Objects.requireNonNull(action);
+        for (T t : this) {
+            action.accept(t);
+        }
+    }
+	default Spliterator<T> spliterator() {
+        return Spliterators.spliteratorUnknownSize(iterator(), 0);
+    }
+}
+
+public interface Collection<E> extends Iterable<E> {
+
+    @Override
+    default Spliterator<E> spliterator() {
+        return Spliterators.spliterator(this, 0);
+    }
+}
+
+public interface List<E> extends Collection<E> {
+	@snice1.8
+	replaceAll(UnaryOperator<E> operator) {}
+	sort(Comparator<? super E> c) {}
+	
+	@Override
+    default Spliterator<E> spliterator() {
+        return Spliterators.spliterator(this, Spliterator.ORDERED);
+    }
+}
+
+public class ArrayList<E> extends AbstractList<E>
+						  implements List<E>, RandomAccess, Cloneable, java.io.Serializable {
+	@Override
+	public Spliterator<E> spliterator() {
+		return new ArrayListSpliterator<>(this, 0, -1, 0);
+	}
+
+	/** Index-based split-by-two, lazily initialized Spliterator */
+	static final class ArrayListSpliterator<E> implements Spliterator<E> {
+	 //...
+	}
+}
+```
+
+```java
 List<String> listItems = Arrays.asList("Lambdas", "Default Method", "Stream API", "Date API", "Lambdas");
+
 System.out.println("Functional interface Predicate.");
 Predicate<String> startsWith = names -> names.startsWith("D");
 
 listItems.stream()
 	.filter( endsWith )
 	.forEach( System.out::println ); // .collect(Collectors.toList());
+```
+
+Sorting Techniques (Comparable-CompareTo(obj), Comparator-comapre(obj1, obj2) )
+
+```java
+public interface Comparable<T> {
+    public int compareTo(T o);
+}
+
+@FunctionalInterface
+public interface Comparator<T> {
+	int compare(T o1, T o2);
+	boolean equals(Object obj);
+
+	default Comparator<T> reversed() {
+        return Collections.reverseOrder(this);
+    }
+	default Comparator<T> thenComparing(Comparator<? super T> other) {
+        Objects.requireNonNull(other);
+        return (Comparator<T> & Serializable) (c1, c2) -> {
+            int res = compare(c1, c2);
+            return (res != 0) ? res : other.compare(c1, c2);
+        };
+    }
+}
 ```
 
 #### Nashorn is a JavaScript engine developed in the Java programming language by Oracle. It is based on the Da Vinci Machine and has been released with Java 8.
