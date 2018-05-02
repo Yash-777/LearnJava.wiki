@@ -88,3 +88,10 @@ perfect number, a positive integer that is equal to the sum of its proper diviso
  HashMap, ConcurentHashMap, SynchronisedHashMap, UnmodifiableHashMap
 <br />HashTable
 <br />Push and Pop method classes in List
+
+ * [Basics of linked list data structure in Java](http://javarevisited.blogspot.in/2015/02/simple-junit-example-unit-tests-for-linked-list-java.html)
+  ![](https://2.bp.blogspot.com/-RrdZ2DGeN6I/VNnqeb9F79I/AAAAAAAACec/6kNDbBUnxMw/s1600/linked%2Blist%2BImplementation%2Bin%2BJava.jpg)
+  
+  * [Disadvantages LinkedList Java Example](http://javahonk.com/disadvantages-linkedlist-java-example/)
+  
+  ![](http://javahonk.com/wp-content/uploads/2016/09/2016-09-27-20_31_25-linkedlist.png)
