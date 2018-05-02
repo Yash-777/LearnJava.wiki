@@ -1,0 +1,90 @@
+##### Programs
+
+ * [Find all the missing number(s)](https://codereview.stackexchange.com/q/48756/168515)
+```java
+Input:
+int array[] = { 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 20, 21, 23 };
+
+Output:
+Missing number(s): 5, 16, 17, 19, 22.
+```
+
+ * [Finding repeating numbers in an array](https://codereview.stackexchange.com/a/18939/168515)
+
+```java
+int[] numbers = { 1, 5, 23, 2, 1, 6, 3, 1, 8, 12, 3 };
+Arrays.sort(numbers);
+
+for(int i = 1; i < numbers.length; i++) {
+  if(numbers[i] == numbers[i - 1]) {
+    System.out.println("Duplicate: " + numbers[i]);
+  }
+}
+```
+
+ * [To find repeated Character's in a String](https://codereview.stackexchange.com/a/193433/168515)
+
+```java
+Map<Character, Integer> map = new LinkedHashMap<Character, Integer>();
+for (char c : str.toCharArray()) {
+  map.merge(c, 1, (prevValue, newValue) -> prevValue + newValue );
+}
+int maxValueInMap = Collections.max( map.values() );
+for (Entry<Character, Integer> entry : map.entrySet()) {
+  if ( entry.getValue() == maxValueInMap ) {
+   System.out.format("Char ['%s'] repeated %d times\n", entry.getKey(), maxValueInMap);
+  }
+}
+```
+
+ * Factorial Function [n! = n × (n−1)!], Print 1-50 numbers with out using any loops.
+
+Example: 5! = 5 * 4 * 3 * 2 * 1
+```java
+public static int factorial(int n) {
+  if( n==0 || n==1 ) {
+    return 1;
+  } else {
+    return n * factorial(n-1);
+  }
+}
+public static void recurciveMethod( int val ) {
+  System.out.println( val );
+  if( val < 100 ) {
+    recurciveMethod( ++val );
+  }
+}
+```
+
+ * [Fibonacci series]()
+Sum of the two preceding numbers. The simplest is the series 0, 1, 1, 2, 3, 5, 8, etc.
+
+```java
+int x = 0, y = 1;
+for(int i=0; i<10; i++) {
+  z = x + y;
+    System.out.println(z);
+  x = y;
+  y = x;
+}
+```
+
+ * Perfect Number and Armstrong Number.
+perfect number, a positive integer that is equal to the sum of its proper divisors. 
+<br />The smallest perfect number is 6, which is the sum of 1, 2, and 3
+
+ ##### Core Java
+
+ * [String, StringBuffer, and StringBuilder](https://stackoverflow.com/a/47454051/5081877)
+
+**intern()** « Before saving in String Constant Pool(SCP) it invokes intern() method to check object availability with same content in pool using equals method. If String-copy is available in the Pool then returns the reference. Otherwise, String object is added to the pool and returns the reference.
+<br />**hash()** « String @override hash() of Object class to generate same hash code for sequence of characters.
+<br />**`equals and ==`** « `==` operator is to check the hash code where as `equals()` method is to check the content of a String.
+<br />**immutable** « 
+
+<br /> String reverse program.
+
+ * Collections
+ HashMap, ConcurentHashMap, SynchronisedHashMap, UnmodifiableHashMap
+<br />HashTable
+<br />Push and Pop method classes in List
