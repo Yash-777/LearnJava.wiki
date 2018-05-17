@@ -1,5 +1,17 @@
 #### [Overview](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html)
 
+Thread [States](https://stackoverflow.com/a/48166865/5081877) and [Memory Areas](https://stackoverflow.com/a/37102630/5081877):
+
+A thread can be in only one state at a given point in time. These states are virtual machine states which do not reflect any operating system thread states [`NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED`].
+
+![](https://i.stack.imgur.com/BNLk0.jpg)
+
+> Java8 Update: PermGen is replaced with Metaspace which is very similar.
+Main difference is that Metaspace re-sizes dynamically i.e., It can expand at runtime.
+Java Metaspace space: unbounded (default)
+
+The Heap is divided into young and old generations as follows : [See](https://stackoverflow.com/a/31103100/5081877)
+
 #### [Memory Areas](http://stackoverflow.com/a/33994430/5081877)
 *Java Heap Memory* is part of memory allocated to JVM by Operating System. Whenever we create objects they are created inside [heap in java][http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html].
 
@@ -23,11 +35,6 @@ Refer to same article for more details.
 
 * https://docs.oracle.com/javase/6/docs/technotes/guides/management/jconsole.html
 
-
-
-http://stackoverflow.com/a/31103100/5081877
-
-http://stackoverflow.com/a/37102630/5081877
 
 -----
 
