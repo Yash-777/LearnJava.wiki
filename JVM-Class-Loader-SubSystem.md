@@ -1,5 +1,18 @@
+Java [Programming Language](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html)
+
+ * Java is an object-oriented programming language that includes the following features.
+ * Platform Independence - Java applications are compiled into bytecode which is stored in class files and loaded in a JVM. Since applications run in a JVM, they can be run on many different operating systems and devices.
+Object-Oriented - Java is an object-oriented language that take many of the features of C and C++ and improves upon them.
+ * Automatic Garbage Collection - Java automatically allocates and deallocates memory so programs are not burdened with that task.
+ * Rich Standard Library - Java includes a vast number of premade objects that can be used to perform such tasks as input/output, networking, and date manipulation.
+
+
 #### Java virtual machine
 A Java virtual machine (JVM) is a virtual machine that enables a computer to run Java programs as well as programs written in other languages and compiled to Java bytecode. The JVM is detailed by a specification that formally describes what is required of a JVM implementation. Having a specification ensures interoperability of Java programs across different implementations so that program authors using the Java Development Kit (JDK) need not worry about idiosyncrasies of the underlying hardware platform.
+
+**Hotspot JVM: Architecture**<sup>[Image](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/images/gcslides/Slide1.png)</sup>
+
+The main components of the JVM include the classloader, the runtime data areas, and the execution engine.
 
 <img alt="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/JvmSpec7.png/800px-JvmSpec7.png" width="800" height="400">
 
