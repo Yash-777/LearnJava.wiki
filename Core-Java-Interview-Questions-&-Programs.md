@@ -17,10 +17,10 @@ int least = array[0], highest = arrar[ array.length - 1 ]
 
 list.add( ... ); // For each 0 - 23
 
-a.remove("acbd");  // removes the first String object that is equal to the
-                    // String represented by this literal
-list.removeAll(Arrays.asList( array ));
+list.remove( array[0] );  // For each of array and remove from list.
 
+list.removeAll(Arrays.asList( array ));
+//Java 8
 list.removeIf(s -> s.equals( 1 )); // removes all instances, not just the 1st one
 ```
 
@@ -96,6 +96,17 @@ perfect number, a positive integer that is equal to the sum of its proper diviso
 <br />**hash()** « String @override hash() of Object class to generate same hash code for sequence of characters.
 <br />**`equals and ==`** « `==` operator is to check the hash code where as `equals()` method is to check the content of a String.
 <br />**immutable** « 
+
+<br /> [What's the difference between length and length()](https://stackoverflow.com/questions/8675629/whats-the-difference-between-length-and-length)
+```java
+int[] myArray = new int[10];
+String myString = "hello world!";
+List<int> myList = new ArrayList<int>();
+
+myArray.length    //gives the length of the array
+myString.length() //gives the length of the string
+myList.size()     //gives the length of the list
+```
 
 <br /> String reverse program.
 
