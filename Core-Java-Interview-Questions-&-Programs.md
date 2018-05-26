@@ -8,6 +8,21 @@ int array[] = { 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 20, 21, 2
 Output:
 Missing number(s): 5, 16, 17, 19, 22.
 ```
+[Example]():
+```java
+List list = new ArrayList();
+// To get least and highest value sort array
+Arrays.sort( arr );
+int least = array[0], highest = arrar[ array.length - 1 ]
+
+list.add( ... ); // For each 0 - 23
+
+a.remove("acbd");  // removes the first String object that is equal to the
+                    // String represented by this literal
+list.removeAll(Arrays.asList( array ));
+
+list.removeIf(s -> s.equals( 1 )); // removes all instances, not just the 1st one
+```
 
  * [Finding repeating numbers in an array](https://codereview.stackexchange.com/a/18939/168515)
 
