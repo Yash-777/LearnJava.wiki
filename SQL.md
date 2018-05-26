@@ -14,3 +14,13 @@ UPDATE TABLE_NAME,
   WHERE
   version = outcome.max and id = 7
 ```
+
+ * Second Highest salary
+
+```sql
+select salary from Emp order by DEC LIMIT 1,1; // 3,1 for 4th highest
+
+select MAX(salary) from Emp where salary NOT IN (select MAX(salary) from Emp)
+```
+
+![](http://kosmiktechnologies.com/wp-content/uploads/2016/12/Joins-Tableau-custom-SQL-and-Alteryx.png)
