@@ -395,3 +395,35 @@ Thread.sleep(5000);
 Instant end = Instant.now();
 System.out.println(Duration.between(start, end));
 ```
+
+-----
+
+Examples:
+
+```java
+Integer[] intArray = {1, 2, 3, 4, 5, 6, 7, 8 };
+List<Integer> listOfIntegers =
+    new ArrayList<>(Arrays.asList(intArray));
+    System.out.println("Sum of integers: " +
+        listOfIntegers
+            .stream()
+            .reduce(Integer::sum).get());
+```
+
+[Figure 1](http://www.oracle.com/technetwork/articles/java/ma14-java-se-8-streams-2177646.html) illustrates the Java SE 8 code. First, we obtain a stream from the list of transactions (the data) using the stream() method available on List. Next, several operations (filter, sorted, map, collect) are chained together to form a pipeline, which can be seen as forming a query on the data.
+
+![http://www.oracle.com/ocom/groups/public/@otn/documents/digitalasset/2179048.jpg](http://www.oracle.com/ocom/groups/public/@otn/documents/digitalasset/2179048.jpg)
+
+##### Getting Started with Streams
+
+Let’s start with a bit of theory. What’s the definition of a stream? A short definition is “a sequence of elements from a source that supports aggregate operations.” Let’s break it down: 
+
+ * Sequence of elements: A stream provides an interface to a sequenced set of values of a specific element type. However, streams don’t actually store elements; they are computed on demand.
+Source: Streams consume from a data-providing source such as collections, arrays, or I/O resources.
+ * Aggregate operations: Streams support SQL-like operations and common operations from functional programing languages, such as filter, map, reduce, find, match, sorted, and so on. 
+Furthermore, stream operations have two fundamental characteristics that make them very different from collection operations:
+
+ * Pipelining: Many stream operations return a stream themselves. This allows operations to be chained to form a larger pipeline. This enables certain optimizations, such as laziness and short-circuiting, which we explore later.
+ * Internal iteration: In contrast to collections, which are iterated explicitly (external iteration), stream operations do the iteration behind the scenes for you. 
+
+![http://www.oracle.com/ocom/groups/public/@otn/documents/digitalasset/2179051.jpg](http://www.oracle.com/ocom/groups/public/@otn/documents/digitalasset/2179051.jpg)
