@@ -206,6 +206,49 @@ Collections.sort( empList, Comparator.comparing( Employee::getCreationTime )
                                      .thenComparing( Employee::getName ));
 ```
 
+Example: [Lesson: Aggregate Operations](https://docs.oracle.com/javase/tutorial/collections/streams/index.html)
+
+```java
+public class Person {
+
+    public enum Sex {
+        MALE, FEMALE
+    }
+
+    String name;
+    LocalDate birthday;
+    Sex gender;
+    String emailAddress;
+    
+    // ...
+
+    public int getAge() {
+        // ...
+    }
+
+    public String getName() {
+        // ...
+    }
+}
+```
+**Pipelines and Streams** « A pipeline is a sequence of aggregate operations. The following example prints the male members contained in the collection roster with a pipeline that consists of the aggregate operations filter and forEach:
+
+```java
+roster
+    .stream()
+    .filter(e -> e.getGender() == Person.Sex.MALE)
+    .forEach(e -> System.out.println(e.getName()));
+```
+Compare this example to the following that prints the male members contained in the collection roster with a for-each loop:
+
+```java
+for (Person p : roster) {
+    if (p.getGender() == Person.Sex.MALE) {
+        System.out.println(p.getName());
+    }
+}
+```
+
 parallelism – there is an overhead in the added complexity of identifying and breaking out the units of work and then coordinating the parallel processing. Then there is also the issue of latency in reading the data – the savings found in using parallel cores for processing is to try to keep each CPU core busy all the time – which requires reading data as and when is needed without delay. 
 
 Spliterator interface
