@@ -198,6 +198,14 @@ public class TaskComparatcrImpL {
 
 #### Stream API
 
+> **_The Streams API will internally decompose your query to leverage the multiple cores on your computer._**
+
+To summarize what we’ve learned so far, working with streams, in general, involves three things: 
+
+ * A datasource (such as a collection) on which to perform a query
+ * A chain of intermediate operations, which form a stream pipeline
+ * One terminal operation, which executes the stream pipeline and produces a result 
+
 ```java
 String lastItem = Stream.of(str.split("-")).reduce((first,last)->last).get();
 
@@ -427,3 +435,5 @@ Furthermore, stream operations have two fundamental characteristics that make th
  * Internal iteration: In contrast to collections, which are iterated explicitly (external iteration), stream operations do the iteration behind the scenes for you. 
 
 ![http://www.oracle.com/ocom/groups/public/@otn/documents/digitalasset/2179051.jpg](http://www.oracle.com/ocom/groups/public/@otn/documents/digitalasset/2179051.jpg)
+
+---
