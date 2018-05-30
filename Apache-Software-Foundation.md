@@ -51,3 +51,8 @@ echo %MAVEN_HOME%
 
 The % sign  around the variable indicates, it's an environment variable.
 ```
+
+
+> ERROR: JAVA_HOME is set to an invalid directory: C:\Program Files\Java\jdk1.8.0_ 144\bin;
+
+Remove **`;`** from the end to resolve the problem.
