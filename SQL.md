@@ -24,3 +24,22 @@ select MAX(salary) from Emp where salary NOT IN (select MAX(salary) from Emp)
 ```
 
 ![](http://kosmiktechnologies.com/wp-content/uploads/2016/12/Joins-Tableau-custom-SQL-and-Alteryx.png)
+
+----
+
+[GROUP BY clause](http://srinivasgorantla.blogspot.com/2015/07/select-statement.html)
+
+A short description of GROUP BY Clause
+
+The GROUP BY clause can be used in a SELECT statement to collect data across multiple records and group the results by one or more columns. The aggregate function columns are not included in GROUP BY cluse, I mean to say the columns that used the aggregate function is not included in the GROUP BY cluse.
+
+The HAVING cluse is used to filters the GROUP BY cluse.
+
+Example:
+
+```sql
+SELECT columns1, columns2, SUM(columns3)
+FROM Mytable
+GROUP BY columns1, columns2
+HAVING columns1>0
+```
