@@ -18,6 +18,7 @@ UPDATE TABLE_NAME,
  * Second Highest salary
 
 ```sql
+-- LIMIT 0 , 30 « Start row: 0, Number of rows: 30 
 select salary from Emp order by DEC LIMIT 1,1; // 3,1 for 4th highest
 
 select MAX(salary) from Emp where salary NOT IN (select MAX(salary) from Emp)
@@ -27,7 +28,7 @@ select MAX(salary) from Emp where salary NOT IN (select MAX(salary) from Emp)
 
 ----
 
-[GROUP BY clause](http://srinivasgorantla.blogspot.com/2015/07/select-statement.html)
+ * [GROUP BY clause](http://srinivasgorantla.blogspot.com/2015/07/select-statement.html)
 
 A short description of GROUP BY Clause
 
@@ -42,4 +43,22 @@ SELECT columns1, columns2, SUM(columns3)
 FROM Mytable
 GROUP BY columns1, columns2
 HAVING columns1>0
+```
+
+* [SQL CASE Statements](https://stackoverflow.com/a/63480/5081877) is the closest to IF in SQL and is supported on all versions of SQL Server
+
+```sql
+SELECT CASE <variable> 
+            WHEN <value>      THEN <returnvalue>
+            WHEN <othervalue> THEN <returnthis>
+                              ELSE <returndefaultcase>
+       END AS <newcolumnname>
+FROM <table>
+-- (OR ) To cast for appropriate type
+SELECT CAST(CASE <variable> 
+            WHEN <value>      THEN <returnvalue>
+            WHEN <othervalue> THEN <returnthis>
+            ELSE <returndefaultcase>
+       END AS columnType) as <newcolumnname>
+FROM <table>
 ```
