@@ -1,0 +1,159 @@
+
+Available lifecycle `phases`|`goals` are: 
+
+> validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy, pre-clean, clean, post-clean, pre-site, site, post-site, site-deploy
+
+
+---
+
+#### How to create a [jar containing test classes](https://maven.apache.org/plugins/maven-jar-plugin/examples/create-test-jar.html)
+
+```xml
+<executions>
+  <execution>
+    <goals> <!-- ScreenRecorder-0.0.1-SNAPSHOT.jar, ScreenRecorder-0.0.1-SNAPSHOT-tests.jar -->
+      <goal>test-jar</goal>
+    </goals>
+  </execution>
+</executions>
+```
+
+---
+
+#### [Specifying resource directories](https://maven.apache.org/plugins/maven-resources-plugin/examples/resource-directory.html)
+
+if we have a resource on some location « `src/main/resources/config.properties | target/my-resources/localDev.jar` and
+if we want to place them in class path « `target/classes/config.properties | target/classes/localDev.jar`
+So, that they will be packaged in to jar/war/zip file.
+ 
+```xml
+<build>
+
+    <resources>
+      <resource>
+        <directory>target/my-resources</directory>
+        <!-- ${project.build.directory}/my-resources -->
+        <includes>
+          <include>**/*.txt</include>
+        </includes>
+        <excludes>
+          <exclude>**/*test*.*</exclude>
+        </excludes>
+      </resource>
+      
+    </resources>
+    
+</build>
+```
+
+#### Download maven dependencies and save into specified folder `my-resources`. <sup>[Executable jar with dependencies](https://www.baeldung.com/executable-jar-with-maven)</sup>
+
+we specify the goal copy-dependencies, which tells Maven to copy these dependencies into the specified outputDirectory.
+
+```xml
+<build>
+
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+            <execution>
+                <id>copy-dependencies</id>
+                <phase>prepare-package</phase>
+                <goals>
+                    <goal>copy-dependencies</goal>
+                </goals>
+                <configuration>
+                    <outputDirectory>${project.build.directory}/my-resources</outputDirectory>
+                    <overWriteReleases>false</overWriteReleases>
+                    <overWriteSnapshots>false</overWriteSnapshots>
+                    <overWriteIfNewer>true</overWriteIfNewer>
+                </configuration>
+            </execution>
+        </executions>
+    </plugin>
+
+</build>
+```
+
+---
+
+#### Executable JAR with Maven
+
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-jar-plugin</artifactId>
+    <version>3.1.0</version>
+    
+    <configuration>
+        <archive>
+            <manifest>
+                <addClasspath>true</addClasspath>
+                <classpathPrefix>.</classpathPrefix>
+                <mainClass>io.github.yash777.xuggler.VideoFrame</mainClass>
+            <!-- <arguments>  
+                   <argument>arg0</argument>  
+                   <argument>arg1</argument>  
+                  </arguments> -->
+            </manifest>
+            
+            <manifestEntries>
+                <Class-Path>.</Class-Path>
+            </manifestEntries>
+        </archive>
+        <descriptorRefs>
+            <descriptorRef>jar-with-dependencies</descriptorRef>
+        </descriptorRefs>
+        
+        <finalName>webappJar</finalName>
+        <charset>utf-8</charset>
+    </configuration>
+</plugin>
+```
+
+
+---
+
+#### Introduction to the [Dependency Mechanism](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html)
+
+* System Dependencies
+
+```xml
+<dependency>
+  <groupId>javax.sql</groupId>
+  <artifactId>jdbc-stdext</artifactId>
+  <version>2.0</version>
+  <scope>system</scope>
+  <systemPath>${java.home}/lib/rt.jar</systemPath>
+</dependency>
+```
+
+> Important note: This is marked deprecated.
+
+---
+
+#### Web Application with Executable Tomcat
+
+```xml
+<plugin>
+    <groupId>org.apache.tomcat.maven</groupId>
+    <artifactId>tomcat7-maven-plugin</artifactId>
+    <version>2.0</version>
+    <executions>
+        <execution>
+            <id>tomcat-run</id>
+            <goals>
+                <goal>exec-war-only</goal>
+            </goals>
+            <phase>package</phase>
+            <configuration>
+                <path>/</path>
+                <enableNaming>false</enableNaming>
+                <finalName>webappJar</finalName>
+                <charset>utf-8</charset>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
