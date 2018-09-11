@@ -31,18 +31,17 @@ So, that they will be packaged in to jar/war/zip file.
 
     <resources>
       <resource>
-        <directory>target/my-resources</directory>
-        <!-- ${project.build.directory}/my-resources -->
+        <targetPath>./libClasspath</targetPath>
+        <filtering>false</filtering>
+        <directory>${project.build.directory}/my-resources</directory>
         <includes>
           <include>**/*.txt</include>
         </includes>
         <excludes>
           <exclude>**/*test*.*</exclude>
         </excludes>
-      </resource>
-      
-    </resources>
-    
+      </resource>   
+    </resources>   
 </build>
 ```
 
@@ -89,17 +88,19 @@ we specify the goal copy-dependencies, which tells Maven to copy these dependenc
     <configuration>
         <archive>
             <manifest>
-                <addClasspath>true</addClasspath>
-                <classpathPrefix>.</classpathPrefix>
                 <mainClass>io.github.yash777.xuggler.VideoFrame</mainClass>
-            <!-- <arguments>  
-                   <argument>arg0</argument>  
-                   <argument>arg1</argument>  
-                  </arguments> -->
+                <!-- 
+                <arguments>  
+                    <argument>arg0</argument>  
+                    <argument>arg1</argument>  
+                </arguments>
+                 -->
+                <addClasspath>true</addClasspath>
+                <classpathPrefix>libClasspath</classpathPrefix>
             </manifest>
             
             <manifestEntries>
-                <Class-Path>.</Class-Path>
+                <Class-Path></Class-Path>
             </manifestEntries>
         </archive>
         <descriptorRefs>
@@ -111,7 +112,18 @@ we specify the goal copy-dependencies, which tells Maven to copy these dependenc
     </configuration>
 </plugin>
 ```
+META-INF « `MANIFEST.MF` <sup>[classpath](https://docs.oracle.com/javase/6/docs/technotes/tools/windows/classpath.html)</sup>
 
+
+```mf
+Manifest-Version: 1.0
+Built-By: yashwanth.m
+Created-By: Apache Maven 3.3.9
+Build-Jdk: 1.8.0_144
+Main-Class: io.github.yash777.xuggler.VideoFrame
+
+Class-Path: libClasspath/xuggle-xuggler-5.4.jar libClasspath/slf4j-api-1.7.2.jar libClasspath/slf4j-simple-1.7.2.jar
+```
 
 ---
 
