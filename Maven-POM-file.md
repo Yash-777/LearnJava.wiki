@@ -3,6 +3,26 @@ Available lifecycle `phases`|`goals` are:
 
 > validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy, pre-clean, clean, post-clean, pre-site, site, post-site, site-deploy
 
+To run any other goals like `shade:shade` of shade plugin along with package goal, we run as `mvn package shade:shade`.
+By using executions we can add `shade goal` to run along with `package goal` as shown below. `mvn package`.
+
+> [Creating a Shaded JAR](https://maven.apache.org/plugins/maven-shade-plugin/usage.html) « The goals for the Shade Plugin are bound to the package phase in the build lifecycle.
+
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-shade-plugin</artifactId>
+    <executions>
+        <execution>
+            <phase>package</phase>
+            <goals>
+                <goal>shade</goal>
+            </goals>
+
+        </execution>
+    </executions>
+</plugin>
+```
 
 ---
 
@@ -77,7 +97,9 @@ we specify the goal copy-dependencies, which tells Maven to copy these dependenc
 
 ---
 
-#### Executable JAR with Maven
+### Executable JAR with Maven <sup>[baeldung.com](https://www.baeldung.com/executable-jar-with-maven)</sup>
+
+> >  1) **using `maven-jar-plugin`**
 
 ```xml
 <plugin>
@@ -107,13 +129,12 @@ we specify the goal copy-dependencies, which tells Maven to copy these dependenc
             <descriptorRef>jar-with-dependencies</descriptorRef>
         </descriptorRefs>
         
-        <finalName>webappJar</finalName>
+        <!-- <finalName>webappJar</finalName> -->
         <charset>utf-8</charset>
     </configuration>
 </plugin>
 ```
 META-INF « `MANIFEST.MF` <sup>[classpath](https://docs.oracle.com/javase/6/docs/technotes/tools/windows/classpath.html)</sup>
-
 
 ```mf
 Manifest-Version: 1.0
@@ -125,15 +146,20 @@ Main-Class: io.github.yash777.xuggler.VideoFrame
 Class-Path: libClasspath/xuggle-xuggler-5.4.jar libClasspath/slf4j-api-1.7.2.jar libClasspath/slf4j-simple-1.7.2.jar
 ```
 
-#### Source Code Management
+> > 2)  **using [shade plugin](https://maven.apache.org/plugins/maven-shade-plugin/examples/executable-jar.html) `&` Selecting Contents dependent jar file `.class` file for Uber JAR [`includes-excludes`](https://maven.apache.org/plugins/maven-shade-plugin/examples/includes-excludes.html)**
 
-#### Selecting Contents for [Uber JAR](https://maven.apache.org/plugins/maven-shade-plugin/examples/includes-excludes.html)
+Use the maven-shade-plugin to pull in dependencies to make the `standalone.jar`. [**shade:shade**](https://maven.apache.org/plugins/maven-shade-plugin/shade-mojo.html)
 
-Use the [maven-shade-plugin]() to pull in dependencies to make the `standalone.jar`.
+> Artifacts are denoted by a composite identifier of the form **`groupId:artifactId[[:type]:classifier]`**.
+>
+> In order to generate shaded jar like `ScreenRecorder-0.0.1-SNAPSHOT-shaded.jar` we use: `<shadedArtifactAttached>true</shadedArtifactAttached>` « 
+>
+> To create source code jar for the **_available lsit of shade artifacts_** like `ScreenRecorder-0.0.1-SNAPSHOT-sources.jar` we use `<createSourcesJar>true</createSourcesJar>`.
+>
+> The plugin can also be configured to automatically remove all classes of dependencies that are not used by the project, thereby minimizing the resulting uber JAR: `<configuration> <minimizeJar>true</minimizeJar> ... </configuration>`
+> Note do not use this because some classes are used at run-time: `NoClassDefFoundError: com/xuggle/ferry/JNIThreadProxy`
 
-The plugin can also be configured to automatically remove all classes of dependencies that are not used by the project, thereby minimizing the resulting uber JAR: `<configuration> <minimizeJar>true</minimizeJar> ... </configuration>`
 
-Artifacts are denoted by a composite identifier of the form **`groupId:artifactId[[:type]:classifier]`**. 
 ```xml
 <properties>
     <!-- Download the jar file classes and place into runnable jar. -->
@@ -162,6 +188,11 @@ Artifacts are denoted by a composite identifier of the form **`groupId:artifactI
                         <include>${slf4j-groupId}:*</include>
                     </includes>
                 </artifactSet>
+
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>io.github.yash777.xuggler.VideoFrame</mainClass>
+                </transformer>
+
                 <!-- <relocations>
                     <relocation>
                         <pattern>org.eclipse.jetty</pattern>
@@ -174,11 +205,27 @@ Artifacts are denoted by a composite identifier of the form **`groupId:artifactI
 </plugin>
 </build>
 ```
-In order to generate shaded jar like `ScreenRecorder-0.0.1-SNAPSHOT-shaded.jar` we use: `<shadedArtifactAttached>true</shadedArtifactAttached>` « 
+> Setting Manifest Entries with the [ManifestResourceTransformer](https://maven.apache.org/plugins/maven-shade-plugin/examples/resource-transformers.html#ManifestResourceTransformer)
 
-To create source code jar for the **_available lsit of shade artifacts_** like `ScreenRecorder-0.0.1-SNAPSHOT-sources.jar` we use `<createSourcesJar>true</createSourcesJar>`.
+The ManifestResourceTransformer allows existing entries in the MANIFEST to be replaced and new entries added.
 
+For example, the following sample sets
 
+ * the `Main-Class` entry to the value of the app.main.class property,
+ * the `X-Compile-Source-JDK` entry to the value of the maven.compile.source property and
+ * the `X-Compile-Target-JDK` entry to the value of the maven.compile.target property.
+
+```xml
+<transformers>
+    <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+      <manifestEntries>
+        <Main-Class>${app.main.class}</Main-Class>
+        <X-Compile-Source-JDK>${maven.compile.source}</X-Compile-Source-JDK>
+        <X-Compile-Target-JDK>${maven.compile.target}</X-Compile-Target-JDK>
+      </manifestEntries>
+    </transformer>
+</transformers>
+```
 
 ---
 
