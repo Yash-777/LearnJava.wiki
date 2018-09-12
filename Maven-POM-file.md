@@ -100,7 +100,7 @@ we specify the goal copy-dependencies, which tells Maven to copy these dependenc
             </manifest>
             
             <manifestEntries>
-                <Class-Path></Class-Path>
+                <Class-Path>.</Class-Path>
             </manifestEntries>
         </archive>
         <descriptorRefs>
@@ -124,6 +124,61 @@ Main-Class: io.github.yash777.xuggler.VideoFrame
 
 Class-Path: libClasspath/xuggle-xuggler-5.4.jar libClasspath/slf4j-api-1.7.2.jar libClasspath/slf4j-simple-1.7.2.jar
 ```
+
+#### Source Code Management
+
+#### Selecting Contents for [Uber JAR](https://maven.apache.org/plugins/maven-shade-plugin/examples/includes-excludes.html)
+
+Use the [maven-shade-plugin]() to pull in dependencies to make the `standalone.jar`.
+
+The plugin can also be configured to automatically remove all classes of dependencies that are not used by the project, thereby minimizing the resulting uber JAR: `<configuration> <minimizeJar>true</minimizeJar> ... </configuration>`
+
+Artifacts are denoted by a composite identifier of the form **`groupId:artifactId[[:type]:classifier]`**. 
+```xml
+<properties>
+    <!-- Download the jar file classes and place into runnable jar. -->
+    <maven-shade-plugin-version>3.1.1</maven-shade-plugin-version>
+      <xuggle-groupId>xuggle</xuggle-groupId>
+      <slf4j-groupId>org.slf4j</slf4j-groupId>
+    
+</properties>
+<build>
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-shade-plugin</artifactId>
+    <version>${maven-shade-plugin-version}</version>
+    <executions>
+        <execution>
+            <phase>package</phase>
+            <goals>
+                <goal>shade</goal>
+            </goals>
+            <configuration>
+                <createSourcesJar>false</createSourcesJar>
+                <minimizeJar>true</minimizeJar>
+                <artifactSet>
+                    <includes>
+                        <include>${xuggle-groupId}:*</include>
+                        <include>${slf4j-groupId}:*</include>
+                    </includes>
+                </artifactSet>
+                <!-- <relocations>
+                    <relocation>
+                        <pattern>org.eclipse.jetty</pattern>
+                        <shadedPattern>org.seleniumhq.jetty7</shadedPattern>
+                    </relocation>
+                </relocations> -->
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+</build>
+```
+In order to generate shaded jar like `ScreenRecorder-0.0.1-SNAPSHOT-shaded.jar` we use: `<shadedArtifactAttached>true</shadedArtifactAttached>` « 
+
+To create source code jar for the **_available lsit of shade artifacts_** like `ScreenRecorder-0.0.1-SNAPSHOT-sources.jar` we use `<createSourcesJar>true</createSourcesJar>`.
+
+
 
 ---
 
