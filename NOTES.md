@@ -35,7 +35,41 @@ a comparison of two jars
 
 > ![comparison of two jars](https://www.activityworkshop.net/software/jarcomp/jarcomp_screenshot2.png)
 
-  * [**`Java Decompiler`**](http://jd.benow.ca/#jd-gui)
-> [**`JD-GUI`**](https://github.com/java-decompiler/jd-gui), a standalone graphical utility that displays Java sources from CLASS files.
+---
+
+#### [**`Java Decompiler`**](http://jd.benow.ca/#jd-gui)
+ *  [**`JD-GUI`**](https://github.com/java-decompiler/jd-gui), a standalone graphical utility that displays Java sources from CLASS files.
 
 > ![Java Decompiler](http://jd.benow.ca/img/screenshot17.png)
+
+ * [**`Luyten`**](https://deathmarine.github.io/Luyten/) « An Open Source Java Decompiler Gui
+
+<img src="https://camo.githubusercontent.com/ee810f18540a53b9226ea6281eea8bcccbbbd76d/68747470733a2f2f692e696d6775722e636f6d2f706863353957362e706e67" width="600px">
+
+----
+
+#### JAVA OBFUSCATOR - By Reverse-engineer we can get source of `bytecode` to avoid we go for `Obfuscator`
+
+Java bytecode obfuscator and shrinker that improves your software deployment by prohibiting unwanted access to your source code and drastically shrinking the processed Jar files at the same time.
+
+> [Protect Your Java Code — Through Obfuscators And Beyond](https://www.excelsior-usa.com/articles/java-obfuscators.html)
+
+ * Name Obfuscation
+Name obfuscation is the process of replacing the identifiers you have carefully chosen to your company's coding standards, such as com.mycompany.TradeSystem.Security.checkFingerprint(), with meaningless sequences of characters, e.g. a.a0(). (Of course, a name obfuscator must process the entire application to ensure consistency of name changes across all classes and jars.)
+
+
+An Internet search for "Java obfuscator" would return way too many results. For your convenience, I have reduced the list to a handful of actively maintained products, both commercial and free.
+
+| Product | License | Price |
+| :--: | :--: | :--: |
+| [yGuard](https://www.yworks.com/products/yguard) | Freeware	| - |
+| [Allatori](http://www.allatori.com/) | Proprietary | $ |
+| [Dash-O-Pro](https://www.preemptive.com/products/dasho/overview) | Proprietary | $$$? |
+| [Stringer](https://jfxstore.com/stringer/) | Proprietary | $ |
+| [Zelix Klassmaster](http://www.zelix.com/klassmaster/features.html)	| Proprietary | $ |
+| [ProGuard](https://www.guardsquare.com/en/products/proguard) | Open Source | - |
+
+![](https://cdn-preemptive-com.s3.amazonaws.com/images/web/JavaAppHardening.png)
+
+ >  Stack-Post [Best Java obfuscator?](https://stackoverflow.com/q/2537568/5081877)
+
