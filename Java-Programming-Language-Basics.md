@@ -23,7 +23,7 @@ The JDK and the JRE share the Java Application Programming Interfaces (Java API)
 
 #### Get started with [_Java Technology_](https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html)
 
-_In the Java programming language, all source code is first written in plain text files ending with the .java extension. Those source files are then compiled into .class files by the javac compiler. A .class file does not contain code that is native to your processor; it instead contains bytecodes — the machine language of the Java Virtual Machine1 (Java VM). The java launcher tool then runs your application with an instance of the Java Virtual Machine._
+_In the Java programming language, all source code is first written in plain text files ending with the `.java` extension. Those source files are then compiled into `.class` files by the javac compiler. A `.class` file does not contain code that is native to your **processor**; it instead contains **bytecodes** — the machine language of the Java Virtual Machine (JVM). The java launcher tool then runs your application with an instance of the Java Virtual Machine._
 
 | Figure showing MyProgram.java, compiler, MyProgram.class, Java VM, and My Program running on a computer. |
 | :--: |
@@ -74,43 +74,80 @@ class HelloWorldApp {
 }
 ```
 
-#### [_Object-Oriented Programming Concepts_](https://docs.oracle.com/javase/tutorial/java/concepts/index.html)
+#### [_Object-Oriented Programming_](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/jjdev/Java-overview.html#GUID-2179A214-AF5E-4FE5-83DF-EBB6A464ED35) Concepts
 
-_If you've never used an object-oriented programming language before, you'll need to learn a few basic concepts before you can begin writing any code. This lesson will introduce you to objects, classes, inheritance, interfaces, and packages. Each discussion focuses on how these concepts relate to the real world, while simultaneously providing an introduction to the syntax of the Java programming language._
+_If you've never used an [object-oriented programming language](https://docs.oracle.com/javase/tutorial/java/concepts/index.html) before, you'll need to learn a few basic concepts before you can begin writing any code. This lesson will introduce you to objects, classes, inheritance, interfaces, and packages. Each discussion focuses on how these concepts relate to the real world, while simultaneously providing an introduction to the syntax of the Java programming language._
 
-[What Is an Object](https://docs.oracle.com/javase/tutorial/java/concepts/object.html)?
-<br />
+##### [Object](https://docs.oracle.com/javase/tutorial/java/concepts/object.html)
+
 _An object is a software bundle of related state and behavior. Software objects are often used to model the real-world objects that you find in everyday life. This lesson explains how state and behavior are represented within an object, introduces the concept of data encapsulation, and explains the benefits of designing your software in this manner._
 
 | A software object | A bicycle modeled as a software object |
 | :---: | :---: |
 | ![Object Bundle](https://docs.oracle.com/javase/tutorial/figures/java/concepts-object.gif "A software object") | ![Object Data](https://docs.oracle.com/javase/tutorial/figures/java/concepts-bicycleObject.gif "A bicycle modeled as a software object") |
 
-[What Is a Class?](https://docs.oracle.com/javase/tutorial/java/concepts/class.html)
-<br />
+##### [Class](https://docs.oracle.com/javase/tutorial/java/concepts/class.html)
+
 _A class is a blueprint or prototype from which objects are created. This section defines a class that models the state and behavior of a real-world object. It intentionally focuses on the basics, showing how even a simple class can cleanly model state and behavior._
 
 | [AAA](http://www.atnyla.com/library/java/fundamentals-of-object-oriented-programming/basic-concept-of-oop/) | [BBB](http://www.assignmenthelp.net/assignment_help/object-oriented-programming-concepts) |
 | :--: | :--: |
 | ![class and object](http://www.atnyla.com/library/java/fundamentals-of-object-oriented-programming/basic-concept-of-oop/class-and-object-in-java.PNG) | ![Class and Object](http://www.assignmenthelp.net/assignment_help/images/class-oops.jpg) |
 
-[What Is Inheritance?](https://docs.oracle.com/javase/tutorial/java/concepts/inheritance.html)
-<br />
-_Inheritance provides a powerful and natural mechanism for organizing and structuring your software. This section explains how classes inherit state and behavior from their superclasses, and explains how to derive one class from another using the simple syntax provided by the Java programming language._
+##### [Encapsulation](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/jjdev/Java-overview.html#GUID-68EE1A7B-1F78-4074-AB76-AF9B2CE878F6)
 
-| Inheritance form [parent to child](https://medium.com/@amcdnl/inheritance-in-angular2-components-206a167fc259) |
-| :--: |
-| ![Inheritance](https://cdn-images-1.medium.com/max/800/1*HFwFZ2jmmU-cxlQJElD5Pg.png) |
+The process of binding/wrapping  Data members (variable) and Member functions (methods) as a single entity/Unit.
 
-[What Is an Interface?](https://docs.oracle.com/javase/tutorial/java/concepts/interface.html)
-<br />
+_Encapsulation in Java is a process of wrapping code and data together into a single unit, for example, a capsule which is mixed of several medicines. We can create a fully encapsulated class in Java by making all the data members of the class private._
+
+> Class - Final build, you can extend their features.<br />
+> Abstract class - partial build, Some one needs to complete work to use it.<br />
+> Interface - It is a `contract`|`agreement`|`Imaginary` build.
+
+##### [Interface](https://docs.oracle.com/javase/tutorial/java/concepts/interface.html)
+
 An interface is a contract between a class and the outside world. When a class implements an interface, it promises to provide the behavior published by that interface. This section defines a simple interface and explains the necessary changes for any class that implements it.
 
 | Extends Class and Implements Interface together in Java Programming [Hindi](https://www.youtube.com/watch?v=eZFKfhOiLnY) |
 | :--: |
 | ![Interface](https://i.ytimg.com/vi/eZFKfhOiLnY/maxresdefault.jpg)
 
-[What Is a Package?](https://docs.oracle.com/javase/tutorial/java/concepts/package.html)
+>  If you need to inherit properties from more than one source, then Java provides the concept of interfaces. <br />
+> Example: `<<Driver>>` « MySQLDriver<br />
+>                      « OracleDriver
+
+Interfaces are similar to classes. However, they define only the signature of the methods and not their implementations. The methods that are declared in the interface are implemented in the classes.
+
+> Abstraction in Java allows the user to hide non-essential details relevant to user.
+
+##### [Inheritance](https://docs.oracle.com/javase/tutorial/java/concepts/inheritance.html)
+
+_Inheritance provides a powerful and natural mechanism for organizing and structuring your software. This section explains how classes inherit state and behavior from their superclasses, and explains how to derive one class from another using the simple syntax provided by the Java programming language._
+
+> Is a Relation - C1 extends C2 <br/>
+> Has a Relation - In C2 create C1's object inorder to get access of C1's class members
+
+| Inheritance form [parent to child](https://medium.com/@amcdnl/inheritance-in-angular2-components-206a167fc259) |
+| :--: |
+| ![Inheritance](https://cdn-images-1.medium.com/max/800/1*HFwFZ2jmmU-cxlQJElD5Pg.png) |
+
+
+##### [Polymorphism](https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html)
+
+The ability of a **`reference variable`** to change the behaviour according to what `object instance` it is holding.
+<br />
+The `@overriden` methods behaves differently on different objcet calls.
+
+> Polymorphism allows you define one `interface` and have multiple `implementtations`.
+
+There are two types of Polymorphism in Java
+
+1. Compile time polymorphism (Static binding) – Method overloading
+2. Runtime polymorphism (Dynamic binding) – Method overriding
+
+Example for [Overriding and Hiding Methods](https://docs.oracle.com/javase/tutorial/java/IandI/override.html)
+
+##### [Package](https://docs.oracle.com/javase/tutorial/java/concepts/package.html)
 <br />
 A package is a namespace for organizing classes and interfaces in a logical manner. Placing your code into packages makes large software projects easier to manage. This section explains why this is useful, and introduces you to the Application Programming Interface (API) provided by the Java platform.
 
