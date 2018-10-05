@@ -1,5 +1,11 @@
 ### The [Java Tutorials](https://docs.oracle.com/javase/tutorial/index.html)
 
+Java is a platform independent programming language.It means that program is written once and the program is executed irrespective of the operating system.
+
+> "Write once, run anywhere" (WORA), or sometimes "write once, run everywhere" (WORE), was a slogan created by Sun Microsystems to illustrate the cross-platform benefits of the Java language.
+
+---
+
 **Java Programming Language**
 
 Java is a programming language and computing platform first released by Sun Microsystems in 1995. It is the underlying technology that powers Java programs including utilities, games, and business applications. Java runs on more than 850 million personal computers worldwide, and on billions of devices worldwide, including mobile and TV devices. Java is composed of a number of key components that, as a whole, create the Java platform.
@@ -113,8 +119,9 @@ An interface is a contract between a class and the outside world. When a class i
 | ![Interface](https://i.ytimg.com/vi/eZFKfhOiLnY/maxresdefault.jpg)
 
 >  If you need to inherit properties from more than one source, then Java provides the concept of interfaces. <br />
-> Example: `<<Driver>>` « MySQLDriver<br />
->                      « OracleDriver
+> Example: JDBC Interface [common to all vendors](https://books.google.co.in/books?id=a4a4PtXjlBsC&pg=PA372&lpg=PA372#v=onepage&q&f=false)
+> `<<Driver>>` « MySQLDriver<br />
+>              « OracleDriver
 
 Interfaces are similar to classes. However, they define only the signature of the methods and not their implementations. The methods that are declared in the interface are implemented in the classes.
 
@@ -145,7 +152,9 @@ There are two types of Polymorphism in Java
 1. Compile time polymorphism (Static binding) – Method overloading
 2. Runtime polymorphism (Dynamic binding) – Method overriding
 
-Example for [Overriding and Hiding Methods](https://docs.oracle.com/javase/tutorial/java/IandI/override.html)
+> **Defining a Method with the Same Signature as a Superclass's Method** <sup>[Overriding and Hiding Methods](https://docs.oracle.com/javase/tutorial/java/IandI/override.html)</sup><br /> 
+> OverHiding: Static access from reference side.<br />
+> OverRiding: Instance access from constructor side.
 
 ##### [Package](https://docs.oracle.com/javase/tutorial/java/concepts/package.html)
 <br />
