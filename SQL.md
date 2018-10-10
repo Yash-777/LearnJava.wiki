@@ -19,7 +19,7 @@ UPDATE TABLE_NAME,
 
 ```sql
 -- LIMIT 0 , 30 « Start row: 0, Number of rows: 30 
-select salary from Emp order by DEC LIMIT 1,1; // 3,1 for 4th highest
+select DISTINCT salary from Emp order by salary DESC LIMIT 1,1; // 3,1 for 4th highest
 
 select MAX(salary) from Emp where salary NOT IN (select MAX(salary) from Emp)
 ```
