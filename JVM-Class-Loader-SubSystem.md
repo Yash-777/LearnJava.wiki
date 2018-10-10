@@ -21,12 +21,12 @@ The Java Classloader is a part of the Java Runtime Environment that dynamically 
 
 When the JVM is started, three class loaders are used:
 
- 1) Bootstrap class loader
- 2) Extensions class loader
- 3) System class loader
+ 1) Bootstrap class loader `jre/lib/rt.jar`
+ 2) Extensions class loader `jre/lib/ext/nashron.jar`
+ 3) System class loader `project/lib/buildpath.jar`
 
-The bootstrap class loader loads the core Java libraries located in the <JAVA_HOME>/jre/lib directory. This class loader, which is part of the core JVM, is written in native code.
+The **bootstrap** class loader loads the core Java libraries located in the `<JAVA_HOME>/jre/lib` directory. This class loader, which is part of the core JVM, is written in native code.
 
-The extensions class loader loads the code in the extensions directories (<JAVA_HOME>/jre/lib/ext, or any other directory specified by the java.ext.dirs system property). It is implemented by the sun.misc.Launcher$ExtClassLoader class.
+The **extensions** class loader loads the code in the extensions directories (`<JAVA_HOME>/jre/lib/ext`, or any other directory specified by the java.ext.dirs system property). It is implemented by the sun.misc.Launcher$ExtClassLoader class.
 
-The system class loader loads code found on java.class.path, which maps to the CLASSPATH environment variable. This is implemented by the sun.misc.Launcher$AppClassLoader class.
+The **system** class loader loads code found on java.class.path, which maps to the CLASSPATH environment variable. This is implemented by the sun.misc.Launcher$AppClassLoader class.
