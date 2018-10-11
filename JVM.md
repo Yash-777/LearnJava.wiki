@@ -1,4 +1,4 @@
-#### Memory Management
+#### Java Language and Virtual Machine [Specifications](https://docs.oracle.com/javase/specs/#22972)
 
 
 The Java VM manages two kinds of memory: heap and non-heap memory, both of which are created when the Java VM starts.
@@ -73,3 +73,7 @@ To coordinate shared data access among multiple threads, the Java virtual machin
 Class locks are actually implemented as object locks. When the JVM loads a class file, it creates an instance of class java.lang.Class. When you lock a class, you are actually locking that class's Class object.
 
 _Threads need not obtain a lock to access instance or class variables. If a thread does obtain a lock, however, no other thread can access the locked data until the thread that owns the lock releases it._
+
+ * [Where does Java's String constant pool live, the heap or the stack?](https://stackoverflow.com/a/48841487/5081877)
+ * [Do two synchronized methods execute simultaneously](https://stackoverflow.com/a/35459759/5081877)
+    * [Intrinsic Locks and Synchronization](https://docs.oracle.com/javase/tutorial/essential/concurrency/locksync.html)
