@@ -1,5 +1,10 @@
-#### Java Language and Virtual Machine [Specifications](https://docs.oracle.com/javase/specs/#22972)
+#### Run-Time Data Areas
+The Java Virtual Machine defines various run-time data areas that are used during execution of a program. Some of these data areas are created on Java Virtual Machine start-up and are destroyed only when the Java Virtual Machine exits. Other data areas are per thread. Per-thread data areas are created when a thread is created and destroyed when the thread exits.
 
+Image [Reference](https://i.stack.imgur.com/XNx7g.png)
+![](https://i.stack.imgur.com/XNx7g.png0)
+
+#### Java Language and Virtual Machine [Specifications](https://docs.oracle.com/javase/specs/#22972)
 
 The Java VM manages two kinds of memory: heap and non-heap memory, both of which are created when the Java VM starts.
 
