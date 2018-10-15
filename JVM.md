@@ -4,6 +4,12 @@ The Java Virtual Machine defines various run-time data areas that are used durin
 Image [Reference](https://i.stack.imgur.com/XNx7g.png)
 ![](https://i.stack.imgur.com/XNx7g.png0)
 
+JVM Architecture – Understanding JVM Internals <sup>[Reference](http://www.javainterviewpoint.com/java-virtual-machine-architecture-in-java/)</sup>
+
+![](http://javainterviewpoint-7ac9.kxcdn.com/wp-content/uploads/2016/01/JVM-Architecture.png)
+
+> JNI [Types and Data Structures](https://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/types.html)
+
 #### Java Language and Virtual Machine [Specifications](https://docs.oracle.com/javase/specs/#22972)
 
 The Java VM manages two kinds of memory: heap and non-heap memory, both of which are created when the Java VM starts.
