@@ -30,3 +30,25 @@ The **bootstrap** class loader loads the core Java libraries located in the `<JA
 The **extensions** class loader loads the code in the extensions directories (`<JAVA_HOME>/jre/lib/ext`, or any other directory specified by the java.ext.dirs system property). It is implemented by the sun.misc.Launcher$ExtClassLoader class.
 
 The **system** class loader loads code found on java.class.path, which maps to the CLASSPATH environment variable. This is implemented by the sun.misc.Launcher$AppClassLoader class.
+
+```java
+System.out.println("JVM ClassLoader's");
+/* Bootstrap Class Loader – It loads JDK internal classes, typically loads rt.jar"
+ * and other core classes for example java.lang.* package classes.
+ */
+System.out.println("Core Java libraries HashMap « "
+        + java.util.HashMap.class.getClassLoader());
+
+/* Extensions Class Loader – It loads classes from the JDK extensions directory, 
+ * usually $JAVA_HOME/lib/ext directory.
+ * C:\Program Files (x86)\Java\jdk1.7.0_80\jre\lib\ext\dnsns.jar
+ */
+System.out.println("Extension libraries DNSNameService « "
+        + sun.net.spi.nameservice.dns.DNSNameService.class.getClassLoader());
+
+/* System Class Loader – It loads classes from the current classpath that can be 
+ * set while invoking a program using -cp or -classpath command line options.
+ */
+System.out.println("Build|Class Path libraries this class « "
+        + ClassLoaderTest.class.getClassLoader());
+```
