@@ -108,7 +108,12 @@ myString.length() //gives the length of the string
 myList.size()     //gives the length of the list
 ```
 
-<br /> String reverse program.
+> String reverse program.
+```java
+char[] charArray = reverse.toCharArray();
+IntStream.range(0, charArray.length).map(i -> charArray[charArray.length - 1 - i]).toArray();
+System.out.println("Reverse Stream Array : "+ Arrays.toString(charArray));
+```
 
  * Collections
  HashMap, ConcurentHashMap, SynchronisedHashMap, UnmodifiableHashMap
