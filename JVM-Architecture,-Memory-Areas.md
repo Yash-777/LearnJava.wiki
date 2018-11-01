@@ -6,6 +6,8 @@ A thread can be in only one state at a given point in time. These states are vir
 
 ![](https://i.stack.imgur.com/BNLk0.jpg)
 
+![](https://raw.githubusercontent.com/Yash-777/LearnJava/master/Wiki_Images/JVM_ClassLoader.png)
+
 > Java8 Update: PermGen is replaced with Metaspace which is very similar.
 Main difference is that Metaspace re-sizes dynamically i.e., It can expand at runtime.
 Java Metaspace space: unbounded (default)
