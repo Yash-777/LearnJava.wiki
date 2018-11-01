@@ -16,6 +16,8 @@ The main components of the JVM include the classloader, the runtime data areas, 
 
 <img alt="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/JvmSpec7.png/800px-JvmSpec7.png" width="800" height="400">
 
+![](https://raw.githubusercontent.com/Yash-777/LearnJava/master/Wiki_Images/JVM_ClassLoader.png)
+
 #### Class Loader SubSystem
 The Java Classloader is a part of the Java Runtime Environment that dynamically loads Java classes into the Java Virtual Machine.
 
