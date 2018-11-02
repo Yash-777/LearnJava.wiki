@@ -54,3 +54,29 @@ System.out.println("Extension libraries DNSNameService « "
 System.out.println("Build|Class Path libraries this class « "
         + ClassLoaderTest.class.getClassLoader());
 ```
+
+#### [Java Native Interface](https://docs.oracle.com/javase/1.5.0/docs/guide/jni/index.html)
+
+While you can write applications entirely in Java, there are situations where Java alone does not meet the needs of your application. Programmers use the JNI to write Java native methods to handle those situations when an application cannot be written entirely in Java.
+
+
+Currently, VMs from different vendors offer different native method interfaces. These different interfaces force programmers to produce, maintain, and distribute multiple versions of native method libraries on a given platform.
+
+some of the existing native method interfaces, such as:
+ * JDK 1.0 native method interface
+ * Netscape’s Java Runtime Interface
+ * Microsoft’s Raw Native Interface and Java/COM interface
+
+Example form AWT - [MyCanvas.java](https://docs.oracle.com/javase/1.5.0/docs/guide/awt/1.3/AWT_Native_Interface.html):
+```java
+import java.awt.*;
+
+public class MyCanvas extends Canvas {
+
+    static {
+        System.loadLibrary("mylib");
+    }
+
+    public native void paint(Graphics g);
+}
+```
