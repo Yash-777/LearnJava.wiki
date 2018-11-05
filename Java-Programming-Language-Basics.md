@@ -152,6 +152,43 @@ There are two types of Polymorphism in Java
 1. Compile time polymorphism (Static binding) – Method overloading
 2. Runtime polymorphism (Dynamic binding) – Method overriding
 
+ * O**verloading Method Signatures** in same class 
+
+    **Method signature**: It consists of method name andparameter list (number of parameters, type of the parameters and order of the parameters).
+    ```
+      methodName(parametersList y) 
+    ```
+
+ * **Over Ridding Method Declarations** form its parent class 
+
+    **Method Declaration**: In general, method declarations has six components:
+    <br />
+    accessModifier « Cannot reduce the visibility of the inherited method from parent class 
+
+     ```java
+     accessModifier returnType methodName(paramtersList ...) throwsExceptionsList {
+        methodBody
+     }
+
+     public void m1(int a) throws Exception {
+        ...
+     }
+
+     public void M1() throws Ex { /* Parent */ }
+     public void M1() { /* Child Valid */ }
+
+     public void M2() { /* Parent */ }
+     public void M1() { /* Child should not use throws exception */ }
+     ```
+
+    > _Overriding method (method of child class) can throw unchecked exceptions, regardless of whether the overridden method(method of parent class) throws any exception or not. However the overriding method should not throw checked exceptions_
+
+	| Checked | Unchecked |
+	| :-- | :-- |
+	| Checked exceptions are checked at compile-time.(try-catch \| throws) | Unchecked exceptions are occurred at Runtime due to the bad data provided\|Interactions |
+	| `SQLException`, `IOException-FileNotFoundException`, `ClassNotFoundException` | `NullPointerException`, `ArrayIndexOutOfBoundsException`, `ArithmeticException`, `NumberFormatException` |
+
+
 > **Defining a Method with the Same Signature as a Superclass's Method** <sup>[Overriding and Hiding Methods](https://docs.oracle.com/javase/tutorial/java/IandI/override.html)</sup><br /> 
 > OverHiding: Static access from reference side.<br />
 > OverRiding: Instance access from constructor side.
