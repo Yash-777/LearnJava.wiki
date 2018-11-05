@@ -126,6 +126,8 @@ public class LambdaExpression {
 
 Java 8 provide support for lambda expressions only with functional interfaces. Functional Interface is also a new feature introduced in Java 8. Any Interface with single abstract method is called Functional Interface. Since there is only one abstract method, there is no confusion in applying the lambda expression to that method.
 
+> [Note](https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html#Parameter Types): If you want to pass a method into a method, then use a lambda expression or a method reference.
+
 Syntax:
 ```javascript
 (parameters) -> expression
