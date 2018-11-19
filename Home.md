@@ -91,13 +91,23 @@ Online UML Diagram Tool:
 
 ----
 
+<img height="25px" src="https://www.diffchecker.com/static/images/logo.png">
+
+Diff Checker is an online diff tool to compare text differences between two text files.
+
+<img height="65px" src="https://www.inetsoftware.de/_media/teaser-files/pdfc/pdfc-7/pdfc-website-teaser_01.jpg?w=850&amp;h=187&amp;tok=ba1692">
 
 `I-net Crystal-Clear Reports`<sup>[]()</sup> (formerly known as i-net Crystal-Clear) is a Java-based cross-platform reporting application providing a report designer and a server component to create reports in numerous output formats like PDF, HTML, PS, RTF, XLS, TXT, CSV, SVG, XML, as well as being viewable in a Java applet or Swing component.
-
-<img height="90px" src="https://www.inetsoftware.de/_media/teaser-files/pdfc/pdfc-7/pdfc-website-teaser_01.jpg?w=850&amp;h=187&amp;tok=ba1692">
 
 [PDF Content Comparer](https://www.inetsoftware.de/products/pdf-content-comparer) _Intuitive, intelligent comparison of your PDFs._ <sup>_test_ [_online comparison_](https://www.inetsoftware.de/products/pdf-content-comparer/compare-online), _Priceless Tesla_ [_`online`_](https://pdfc.inetsoftware.de/comparison/), [_`offline gui`_](https://download.inetsoftware.de/pdfc-gui-5.0.320.msi) [licenseagreement](https://www.inetsoftware.de/download/licenseagreement)</sup>
 
 Your PDFs contain actual content, not just text or images. i-net PDFC intelligently compares the content in your files. Any differences are shown in a visually gorgeous display, akin to holding up two pieces of paper to the light.
+
+
+<img height="30px" src="https://www.diffnow.com/images/diffnow.png" >, a free online file comparison tool.
+
+DiffNow(TM) lets you compare text files, documents, binary files, and archives up to 2048KB in size. You can either upload the files you wish to compare or enter their URLs.
+
+> How To [Do Almost Anything with PDF](https://www.pdfconverter.com/resources/pdftips/)
 
 ----
