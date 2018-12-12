@@ -11,7 +11,9 @@
 **Stack Posts**
 * [Comparable vs Comparator](https://stackoverflow.com/a/31244596/5081877)
    * [Lambda Expression](https://stackoverflow.com/a/46075163/5081877)
-* [Hashtable vs HashMap](https://stackoverflow.com/a/48094803/5081877)
+* Collections and Arrays
+   * [Hashtable vs HashMap](https://stackoverflow.com/a/48094803/5081877)
+   * [Arrays.asList( T... a ) - AbstractList - List](https://stackoverflow.com/a/53738768/5081877)
 * [String, StringBuffer, and StringBuilder](https://stackoverflow.com/a/47454051/5081877)
    * [Remove single char](https://stackoverflow.com/a/32757971/5081877)
    * [File data to String](https://stackoverflow.com/a/50581691/5081877)
