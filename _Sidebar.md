@@ -15,6 +15,7 @@
    * [Hashtable vs HashMap](https://stackoverflow.com/a/48094803/5081877)
    * [Arrays.asList( T... a ) - AbstractList - List](https://stackoverflow.com/a/53738768/5081877)
 * [String, StringBuffer, and StringBuilder](https://stackoverflow.com/a/47454051/5081877)
+   * [String reverse](https://stackoverflow.com/a/53814169/5081877)
    * [Remove single char](https://stackoverflow.com/a/32757971/5081877)
    * [File data to String](https://stackoverflow.com/a/50581691/5081877)
    * Unicode equality check [Spacing entities](https://stackoverflow.com/a/46118158/5081877)
