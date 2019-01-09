@@ -62,3 +62,37 @@ SELECT CAST(CASE <variable>
        END AS columnType) as <newcolumnname>
 FROM <table>
 ```
+---
+
+> Get data form three tables.
+
+Project_Module:
+
+| P_ID | M_ID |
+| :-- | :-- |
+| 1 | 2 |
+| 7 | 1 |
+
+Project:
+
+| P_ID | Name |
+| :-- | :-- |
+| 1 | Loing |
+| 7 | Check Out |
+
+Module:
+
+| M_ID | Name |
+| :-- | :-- |
+| 2 | Possitive |
+| 1 | Negative |
+
+Outer Join [`example`](https://stackoverflow.com/a/18861438/5081877)
+```sql
+SELECT pm.`M_ID` , p.`NAME` , m.`NAME` 
+FROM
+`Project_Module` pm
+JOIN  `Project`  p   ON ( pm.`P_ID` = p.`P_ID` ) 
+JOIN  `Module`   m   ON ( pm.`M_ID` = m.`M_ID` ) 
+WHERE pm.`P_ID` = 7
+```
