@@ -35,8 +35,11 @@ Refer to same article for more details.
 
   [3]: http://i.stack.imgur.com/eIiZO.png
 
-* https://docs.oracle.com/javase/6/docs/technotes/guides/management/jconsole.html
+#### [JConsole](https://docs.oracle.com/javase/6/docs/technotes/guides/management/jconsole.html)
 
+`C:\Program Files\Java\jdk1.8.0_144\bin\jconsole.exe`
+
+![](https://docs.oracle.com/javase/6/docs/technotes/guides/management/figures/memtab.gif)
 
 -----
 
