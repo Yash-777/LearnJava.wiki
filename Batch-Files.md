@@ -1,3 +1,11 @@
+```bat
+@echo off
+REM @echo off means avoids commented info displaying in console.
+REM set "var=value"
+set "CATALINA_HOME=D:\Yashwanth\D Drive\Apache\apache-tomcat-7.0.37"
+echo %CATALINA_HOME%
+```
+
 > Lock Screen
 
 ```bat
