@@ -5,6 +5,36 @@ REM set "var=value"
 set "CATALINA_HOME=D:\Yashwanth\D Drive\Apache\apache-tomcat-7.0.37"
 echo %CATALINA_HOME%
 ```
+Tomcat bin « `catalina.bat`
+
+```cmd
+rem Guess CATALINA_HOME if not defined
+set "CURRENT_DIR=%cd%"
+
+set "%CATALINA_HOME%" == "D:\Yashwanth\D Drive\Apache\apache-tomcat-7.0.37"
+
+rem ...
+
+rem Ensure that any user defined CLASSPATH variables are not used on startup,
+rem but allow them to be specified in setenv.bat, in rare case when it is needed.
+set CLASSPATH=
+
+rem Get standard environment variables
+if not exist "%CATALINA_BASE%\bin\setenv.bat" goto checkSetenvHome
+call "%CATALINA_BASE%\bin\setenv.bat"
+goto setenvDone
+:checkSetenvHome
+if exist "%CATALINA_HOME%\bin\setenv.bat" call "%CATALINA_HOME%\bin\setenv.bat"
+:setenvDone
+```
+
+« `setenv.bat`
+```bat
+set CATALINA_HOME = "D:\Yashwanth\D Drive\Apache\apache-tomcat-7.0.37"
+
+set "JRE_HOME=%ProgramFiles%\Java\jdk1.6.0_45\jre"
+set "JAVA_HOME=%ProgramFiles%\Java\jdk1.6.0_45"
+```
 
 > Lock Screen
 
