@@ -150,6 +150,10 @@ Launch Jar files «
 ```
 ${WORKSPACE}/.metadata/.plugins/org.eclipse.debug.core/.launches/ Delete all the .class LAUNCH Files
 ```
+If changes not happens means it picked form history files so delete all of them and restart the eclipse.
+```
+${WORKSPACE}/.metadata/.plugins/org.eclipse.jdt.core/
+```
 
 Export Destination «
 ```xml
@@ -173,8 +177,7 @@ Export Destination «
 	</list>
 </section>
 ```
-Changes not happend means it picked form history files.
->INDEX VERSION 1.129+${WORKSPACE}\.metadata\.plugins\org.eclipse.jdt.core
+
 
 -----
 
