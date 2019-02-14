@@ -1,4 +1,7 @@
+ * [Native Memory Tracking](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr007.html)
+ * [native heap memory and java heap memory](https://developer.ibm.com/answers/questions/235834/what-is-the-difference-between-native-heap-memory/)
 
+----
 
 Class loading Example:
 ```java
