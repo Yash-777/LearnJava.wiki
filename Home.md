@@ -1,5 +1,25 @@
  * [Native Memory Tracking](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr007.html)
  * [native heap memory and java heap memory](https://developer.ibm.com/answers/questions/235834/what-is-the-difference-between-native-heap-memory/)
+ * [off-heap, native heap, direct memory and native memory](https://stackoverflow.com/a/30622973/5081877)
+
+**Native memory** means the memory area outside normal JVM heap, but still within the total user space memory spared by OS for JVM process (for example on 32-bit Windows it is by default 2 GB). This space is reserved by JVM to store some internal data, such as Permanent Generation / Method Area etc.
+
+**Direct memory** means you use native memory by means of java.nio.DirectByteBuffer.
+
+**Native heap** means you use native memory by means of unsafe.allocateMemory or simply do a malloc in your JNI code.
+
+**Off-heap** is the same as native memory.
+
+> File Upload
+
+
+```
+java.nio « Since: 1.4
+    BufferOverflowException extends RuntimeException
+    BufferUnderflowException extends RuntimeException
+```
+
+
 
 ----
 
