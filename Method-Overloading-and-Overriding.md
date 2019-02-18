@@ -22,6 +22,15 @@ There are two types of Polymorphism in Java
 
     _An instance method in a `subclass` with the **same signature and return type** as an instance method in the `superclass` overrides the `superclass's` method._ <sup>[Overriding and Hiding Methods](https://docs.oracle.com/javase/tutorial/java/IandI/override.html)</sup>
    
+	```
+	Method signature « It consists of method name and parameter list
+		           (number of parameters, type of the parameters and order of the parameters). 
+	accessModifier   « Cannot reduce the visibility of the inherited method from parent class
+			   [Public, default, protected] 
+	returnType       « must be same as its parent 
+	throwsExceptionsList « its up to the child class code. it may throw or not
+	```
+
      ```java
      public void M1() throws Ex { /* superclass */ }
      public void M1() { /* Child Valid */ }
