@@ -46,7 +46,7 @@ SingleTon Design Pattern: Providing single instance of a klass.
 
 Bean Factory Design Pattern: Providing new instance form that klass funciton.
 
-> Architectural Design Pattern <sup>[wiki](https://en.wikipedia.org/wiki/Architectural_pattern)</sup>
+> **Architectural Design Pattern** <sup>[wiki](https://en.wikipedia.org/wiki/Architectural_pattern)</sup>
 
 MVC Pattern<sup>[wiki](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)</sup> stands for Model-View-Controller Pattern. This pattern is used to separate application's concerns inorder to make code reuse and parallel development.
 
@@ -55,3 +55,12 @@ MVC Pattern<sup>[wiki](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93
  * Controller - Controller acts on both model and view. It controls the data flow into model object and updates the view whenever data changes. It keeps view and model separate.
  
  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/MVC-Process.svg/500px-MVC-Process.svg.png" width="397" height="437">
+
+---
+
+#### Architectures
+
+ * [Multipart FileUpload Architecture](https://github.com/Yash-777/LearnJava/wiki/Multipart-FileUpload) using [Spring Rest API](https://github.com/Yash-777/SpringBootApp/wiki/Multipart-File-Upload---Download-Rest-API)
+ * [JVM Architecture](https://github.com/Yash-777/LearnJava/wiki/JVM-Architecture,-Memory-Areas)
+ * Monolithic vs Microservice Architecture <sup>[video](https://www.youtube.com/watch?v=RJkn9VHM7lc)</sup>
+ * [Model-View-Controller Architecture](https://github.com/Yash-777/SteamingServlet/wiki/Web-Servlet-Specification#model-view-controller-mvc-architecture) - [`MVC`](https://github.com/Yash-777/AngularSpringProject/wiki/MVC-Architecture)
