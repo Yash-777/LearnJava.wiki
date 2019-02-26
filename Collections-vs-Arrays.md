@@ -32,6 +32,23 @@ List<Integer> distinctList = new ArrayList<>( new LinkedHashSet<>( list ) );
 distinctList.add( 77 );
 ```
 
+[Class ArrayList<E>](https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html)
+
+ * **`add(Element);`** Make a new array of <E>'s runtime type and coppies the prevous elements to new Array.
+	```java
+	<Object, Object> Object[]
+	java.util.Arrays.copyOf(Object[] original, int newLength, Class<? extends Object[]> newType)
+	```
+	Copies the specified array, truncating or padding with nulls (if necessary)so the copy has the specified length. 
+
+ * **`add(index, Element);`**
+	```java
+	void
+	java.lang.System.arraycopy(Object src, int srcPos, Object dest, int destPos, int length)
+	```
+	Copies an array from the specified source array, beginning at the specified position, to the specified position of the destination array.A sub-sequence of array components are copied from the source array referenced by `src` to the destination array referenced by `dest`. The number of components copied is equal to the length argument.
+
+
 To get the values from the List and display:
 
 ```java
@@ -59,6 +76,75 @@ list.forEach(System.out::println);
 ArrayList<>(); // JDK1.2 Initial Capacity 10, Increase Capacity 50%
 Vector<>();    // JDK1.0 Initial Capacity 10, Increase Capacity 100%, Theoretically Thread Safe. 
 Stack<>();     // JDK1.0 Initial Capacity 10, Increase Capacity 100%, Push(), Pop(), extera funcitons.
+```
+
+> [`LinkedList<E>`](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedList.html) extends AbstractSequentialList<E>
+><br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;implements List<E>, Deque<E>, Cloneable, java.io.Serializable
+
+```
+private static class Node<E> {
+    E item;
+    Node<E> next;
+    Node<E> prev;
+
+    Node(Node<E> prev, E element, Node<E> next) {
+        this.item = element;
+        this.next = next;
+        this.prev = prev;
+    }
+}
+
+add(E e)
+add(int index, E element)
+addAll(Collection<? extends E> c)
+addAll(int index, Collection<? extends E> c)
+remove(Object o)
+remove(int index)
+get(int index)
+set(int index, E element)
+
+getFirst()
+getLast()
+removeFirst()
+removeLast()
+addFirst(E e)
+addLast(E e)
+contains(Object o)
+size()
+clear()
+ 
+// Search Operations
+indexOf(Object o)
+lastIndexOf(Object o)
+
+// Queue operations. @since 1.5
+peek()        - Retrieves, but does not remove, the head
+element()     - Retrieves, but does not remove, the head
+                @throws NoSuchElementException if this list is empty
+poll()        - Retrieves and removes the head
+remove()      - Retrieves and removes the head
+offer(E e)    - Adds the specified element as the tail
+
+// Deque operations. @since 1.6
+offerFirst(E e)  - Inserts the specified element at the front
+offerLast(E e)   - Inserts the specified element at the end
+peekFirst()      - Retrieves, but does not remove, the first element
+peekLast()       - Retrieves, but does not remove, the last element
+pollFirst()      - Retrieves and removes the first element
+pollLast()       - Retrieves and removes the last element
+push(E e)        - Pushes an element onto the stack (front)
+pop()            - Pops an element from the stack (front)
+removeFirstOccurrence(Object o) - when traversing the list from head to tail removes the first occred element
+removeLastOccurrence(Object o)  - when traversing the list from head to tail removes the last occred element
+
+listIterator(int index)
+descendingIterator() // @since 1.6
+
+clone()
+toArray()
+toArray(T[] a)
+
+spliterator()       // @since 1.8
 ```
 
 ---
