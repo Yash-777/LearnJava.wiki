@@ -1,5 +1,19 @@
 _Eclipse IDE for [Java EE](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon1) Developers:_
 
+---
+
+> D:\Yashwanth\MyProject\.settings\org.eclipse.wst.common.component
+```xml
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="MyOLDProject">
+        <wb-resource deploy-path="/" source-path="/WebContent" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
+        <property name="java-output-path" value="/MyOLDProject/build/classes"/>
+        <property name="context-root" value="MyProject"/>
+    </wb-module>
+</project-modules>
+```
+Tomcat Server - Add or Remove Projects - MyProject(MyOLDProject). To Solve the above problem change in the above file.
 
 -----
 
