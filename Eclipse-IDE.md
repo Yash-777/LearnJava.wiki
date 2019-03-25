@@ -2,18 +2,53 @@ _Eclipse IDE for [Java EE](http://www.eclipse.org/downloads/packages/eclipse-ide
 
 ---
 
-> D:\Yashwanth\MyProject\.settings\org.eclipse.wst.common.component
+> D:\Yashwanth\MyProject\.settings\org.eclipse.wst.common.component. <sup>eclipse [bug id 180741](https://bugs.eclipse.org/bugs/show_bug.cgi?id=180741), [stackoverflow](https://stackoverflow.com/a/55336591/5081877)</sup>
+
+When you rename the web application form `MyOLDProject` to `MyProject`. You need to make changes as follows.
 ```xml
-<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
-    <wb-module deploy-name="MyOLDProject">
+<?xml version="1.0" encoding="UTF-8"?>
+<project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="MyOLDProject"> <!-- Dynamic Web Module 3.0 -->
         <wb-resource deploy-path="/" source-path="/WebContent" tag="defaultRootSource"/>
-        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
-        <property name="java-output-path" value="/MyOLDProject/build/classes"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/java"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/resources"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/test/java"/>
+        <property name="context-root" value="MyOLDProject"/>
+        <property name="java-output-path" value="/MyProject/target/classes"/>
+    </wb-module>
+</project-modules>
+```
+
+Tomcat Server - Add or Remove Projects - MyProject(MyOLDProject). To Solve the above problem change in the above file.
+![](https://i.stack.imgur.com/dESLv.png)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="MyProject"> <!-- Dynamic Web Module 2.3 -->
+        <wb-resource deploy-path="/" source-path="/target/m2e-wtp/web-resources"/>
+        <wb-resource deploy-path="/" source-path="/src/main/webapp" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/java"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/resources"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/test/java"/>
+        <property name="java-output-path" value="/MyProject/target/classes"/>
         <property name="context-root" value="MyProject"/>
     </wb-module>
 </project-modules>
 ```
-Tomcat Server - Add or Remove Projects - MyProject(MyOLDProject). To Solve the above problem change in the above file.
+
+> D:\Yashwanth\MyProject\.settings\org.eclipse.wst.common.project.facet.core.xml
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<faceted-project>
+  <runtime name="Apache Tomcat v7.0"/>
+  <fixed facet="wst.jsdt.web"/>
+  <installed facet="jst.web" version="2.3"/>
+  <installed facet="wst.jsdt.web" version="1.0"/>
+  <installed facet="java" version="1.8"/>
+</faceted-project>
+```
+
 
 -----
 
