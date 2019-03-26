@@ -1,6 +1,15 @@
+
 _Eclipse IDE for [Java EE](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon1) Developers:_
 
 ---
+
+### _**`To pick the latest modified project name in eclipse, By eclipse server Runtime.`**_
+
+_Note: Select project and press **`CTRL + SHIFT + R`** to open Resource and search for files._
+*  `org.eclipse.wst.common.component` and then change the deploy name.
+* `org.eclipse.wst.common.project.facet.core.xml` to change [`project facets`](https://stackoverflow.com/a/31374694/5081877).
+
+In Eclipse follow the below specified details. We have to change the hidden [prefs](http://stackoverflow.com/a/2179961/5081877) of project.
 
 > D:\Yashwanth\MyProject\.settings\org.eclipse.wst.common.component. <sup>eclipse [bug id 180741](https://bugs.eclipse.org/bugs/show_bug.cgi?id=180741), [stackoverflow](https://stackoverflow.com/a/55336591/5081877)</sup>
 
@@ -49,6 +58,16 @@ Tomcat Server - Add or Remove Projects - MyProject(MyOLDProject). To Solve the a
 </faceted-project>
 ```
 
+---
+
+### _Change [Tomcat](https://tomcat.apache.org/index.html) Title_
+
+_In order to changed the title that appears on the top of the Tomcat-console._
+
+_Tomcat-[Installation ](https://www.apache.org/dist/tomcat/) [Path](http://mirror.fibergrid.in/apache/tomcat/)/bin/catalina.bat_
+```bat
+  :doStart « if "%TITLE%" == "" set TITLE=Chenge the title Tomcat
+```
 
 -----
 
@@ -79,51 +98,11 @@ In Eclipse if you can't create another instance for Tomcat server of any version
 
 -----
 
-### _**`To pick the latest modified project name in eclipse, By eclipse server Runtime.`**_
-
-_Note: Select project and press **`CTRL + SHIFT + R`** to open Resource and search for files._
-*  `org.eclipse.wst.common.component` and then change the deploy name.
-* `org.eclipse.wst.common.project.facet.core.xml` to change [`project facets`](https://stackoverflow.com/a/31374694/5081877).
-
-In Eclipse follow the below specified details. We have to change the hidden [prefs](http://stackoverflow.com/a/2179961/5081877) of project.
-
-```xml
-project/.settings/org.eclipse.wst.common.component
-
-<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
-	<wb-module deploy-name="ModifiedProjectName">
-		<wb-resource deploy-path="/" source-path="/WebContent" tag="defaultRootSource"/>
-		<wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/java"/>
-		<wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/resources"/>
-		<wb-resource deploy-path="/WEB-INF/classes" source-path="/src/test/java"/>
-		<wb-resource deploy-path="/WEB-INF/classes" source-path="/src/test/resources"/>
-		<property name="java-output-path" value="/ModifiedProjectName/target/classes"/>
-        <property name="context-root" value="ModifiedProjectName"/>
-	</wb-module>
-</project-modules>
-
-<!-- Select Project « Properties « Web Project Settings - Context root : ModifiedProjectName -->
-```
-Clean & refresh the project to affect changes.
-
------
-
 ### _Select external Web Browser_
 
 _Through IDE either you can select any of the listed browsers or you can create New by providing → Browser name and Installation location._
 ```
 Location: Windows → Preferences → General → Web Browser « use external web browser
-```
-
------
-
-### _Change [Tomcat](https://tomcat.apache.org/index.html) Title_
-
-_In order to changed the title that appears on the top of the Tomcat-console._
-
-_Tomcat-[Installation ](https://www.apache.org/dist/tomcat/) [Path](http://mirror.fibergrid.in/apache/tomcat/)/bin/catalina.bat_
-```
-  :doStart « if "%TITLE%" == "" set TITLE=Chenge the title Tomcat
 ```
 
 -----
@@ -148,8 +127,6 @@ showWhitespaceCharacters=true
 ### _Enable | Disable Spell Checker_
 
 _Form this below location where you can enable or disable [spell checking](http://help.eclipse.org/luna/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Freference%2Fref-36.htm) by checkbox._
-
-![Spell Checking](http://help.eclipse.org/luna/topic/org.eclipse.platform.doc.user/images/ref-spellingpref.png)
 
 -----
 
