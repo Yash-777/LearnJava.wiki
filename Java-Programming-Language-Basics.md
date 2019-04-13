@@ -6,9 +6,50 @@ Java is a platform independent programming language.It means that program is wri
 
 ---
 
+> [**Java Downloads for All Operating Systems**](https://www.java.com/en/download/manual.jsp) « [installation process](https://www.java.com/en/download/help/windows_manual_download.xml)
+
 **Java Programming Language**
 
 Java is a programming language and computing platform first released by Sun Microsystems in 1995. It is the underlying technology that powers Java programs including utilities, games, and business applications. Java runs on more than 850 million personal computers worldwide, and on billions of devices worldwide, including mobile and TV devices. Java is composed of a number of key components that, as a whole, create the Java platform.
+
+---
+
+#### [Java Platform Overview](https://docs.oracle.com/javase/8/docs/technotes/guides/)
+
+Oracle provides two principal software products in the Java Platform, Standard Edition (Java SE) family:
+> Java SE Runtime Environment (JRE)
+The JRE provides the libraries, Java virtual machine, and other components necessary for you to run applets and applications written in the Java programming language. This runtime environment can be redistributed with applications to make them free-standing.
+
+> Java SE Development Kit (JDK)
+The JDK includes the JRE plus command-line development tools such as compilers and debuggers that are necessary or useful for developing applets and applications.
+
+#### [JDK 8 and JRE 8 Installation Start Here](https://docs.oracle.com/javase/8/docs/technotes/guides/install/install_overview.html)
+
+Both the Java SE Development Kit (JDK) and Java SE Runtime Environment (JRE) require at minimum a Pentium 2 266 MHz processor.
+<br />
+> [Java System PATH variable](https://www.java.com/en/download/help/path.xml)?
+
+The PATH is the system variable that your operating system uses to locate needed executables from the command line or Terminal window.
+
+```cmd
+SET PATH	= 	%JAVA_HOME%\bin		[OS to find java, javac, javap… commands]
+SET JAVA_HOME	=	C:\Program Files (x86)\Java\jdk1.8.0_66 [location of a JDK home dir]
+```
+
+[**Java Update**](https://docs.oracle.com/javase/8/docs/technotes/guides/deploy/jcp.html#JSDPG759): The directory `Program Files\Common Files\Java\Java Update`, or `Program Files (x86)\Common Files\Java\Java Update` on 64-bit operating systems, contains Java Update, which enables you to keep your computer up-to-date automatically with the latest JRE releases.
+
+**Temporary Internet Files**: Java SE uses the directory `%APPDATA%` to store temporary files. To determine the location of this directory, go to the Java Control Panel (from the Windows Control Panel). Select the General tab. In the Temporary Internet Files panel, click Settings. Note that only advanced users should modify the settings for temporary files.
+
+In addition to the disk space required for the installed images, there must be sufficient disk space for Java Update. The following tables give the disk space requirements for the JRE and JDK, respectively:
+
+| JDK | JRE | Installed Image |
+| :-- | :-- | :--: |
+| Development Tools, including JavaFX SDK |  | 245 MB |
+| Source Code | | 27 MB |
+| | Java Runtime Environment, including JavaFX Runtime | 124 MB |
+| | Java Update | 2 MB |
+
+---
 
 **Java Runtime Edition**
 <br />
@@ -80,6 +121,15 @@ class HelloWorldApp {
 }
 ```
 
+----
+
+#### [Java OOPs Concept](https://www.janbasktraining.com/blog/what-is-java-oops-concept/)
+Java is a platform independent and object-oriented language. Being an object-oriented language, it supports OOPS concepts. All four object-oriented features including abstraction, encapsulation, inheritance, and polymorphism all are supported by Java. Java program works on the class and object concepts in order to support OOPS concepts.
+
+![](https://www.janbasktraining.com/blog/wp-content/uploads/2018/05/1.png)
+
+[Wikipedia](https://en.wikipedia.org/wiki/Object-oriented_programming): Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which can contain data, in the form of fields (often known as attributes), and code, in the form of procedures (often known as methods).
+
 #### [_Object-Oriented Programming_](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/jjdev/Java-overview.html#GUID-2179A214-AF5E-4FE5-83DF-EBB6A464ED35) Concepts
 
 _If you've never used an [object-oriented programming language](https://docs.oracle.com/javase/tutorial/java/concepts/index.html) before, you'll need to learn a few basic concepts before you can begin writing any code. This lesson will introduce you to objects, classes, inheritance, interfaces, and packages. Each discussion focuses on how these concepts relate to the real world, while simultaneously providing an introduction to the syntax of the Java programming language._
@@ -100,6 +150,21 @@ _A class is a blueprint or prototype from which objects are created. This sectio
 | :--: | :--: |
 | ![class and object](http://www.atnyla.com/library/java/fundamentals-of-object-oriented-programming/basic-concept-of-oop/class-and-object-in-java.PNG) | ![Class and Object](http://www.assignmenthelp.net/assignment_help/images/class-oops.jpg) |
 
+##### [Interface](https://docs.oracle.com/javase/tutorial/java/concepts/interface.html)
+
+An interface is a contract between a class and the outside world. When a class implements an interface, it promises to provide the behavior published by that interface. This section defines a simple interface and explains the necessary changes for any class that implements it.
+
+| Extends Class and Implements Interface together in Java Programming [Hindi](https://www.youtube.com/watch?v=eZFKfhOiLnY) |
+| :--: |
+| <img alt="Interface" src="https://i.ytimg.com/vi/eZFKfhOiLnY/maxresdefault.jpg" width="400px"> |
+
+>  If you need to inherit properties from more than one source, then Java provides the concept of interfaces. <br />
+> Example: JDBC Interface [common to all vendors](https://books.google.co.in/books?id=a4a4PtXjlBsC&pg=PA372&lpg=PA372#v=onepage&q&f=false) `<<Driver>> « MySQLDriver | OracleDriver`
+
+
+Interfaces are similar to classes. However, they define only the signature of the methods and not their implementations. The methods that are declared in the interface are implemented in the classes.
+
+
 ##### [Encapsulation](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/jjdev/Java-overview.html#GUID-68EE1A7B-1F78-4074-AB76-AF9B2CE878F6)
 
 The process of binding/wrapping  Data members (variable) and Member functions (methods) as a single entity/Unit.
@@ -110,22 +175,11 @@ _Encapsulation in Java is a process of wrapping code and data together into a si
 > Abstract class - partial build, Some one needs to complete work to use it.<br />
 > Interface - It is a `contract`|`agreement`|`Imaginary` build.
 
-##### [Interface](https://docs.oracle.com/javase/tutorial/java/concepts/interface.html)
-
-An interface is a contract between a class and the outside world. When a class implements an interface, it promises to provide the behavior published by that interface. This section defines a simple interface and explains the necessary changes for any class that implements it.
-
-| Extends Class and Implements Interface together in Java Programming [Hindi](https://www.youtube.com/watch?v=eZFKfhOiLnY) |
-| :--: |
-| ![Interface](https://i.ytimg.com/vi/eZFKfhOiLnY/maxresdefault.jpg)
-
->  If you need to inherit properties from more than one source, then Java provides the concept of interfaces. <br />
-> Example: JDBC Interface [common to all vendors](https://books.google.co.in/books?id=a4a4PtXjlBsC&pg=PA372&lpg=PA372#v=onepage&q&f=false)
-> `<<Driver>>` « MySQLDriver<br />
->              « OracleDriver
-
-Interfaces are similar to classes. However, they define only the signature of the methods and not their implementations. The methods that are declared in the interface are implemented in the classes.
+##### Abstraction
 
 > Abstraction in Java allows the user to hide non-essential details relevant to user.
+
+![](https://i2.wp.com/www.dineshonjava.com/wp-content/uploads/2017/04/Difference-between-Abstraction-vs-Encapsulation.png?fit=784%2C369&ssl=1)
 
 ##### [Inheritance](https://docs.oracle.com/javase/tutorial/java/concepts/inheritance.html)
 
