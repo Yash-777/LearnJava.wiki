@@ -1,4 +1,49 @@
+#### [Java Naming and Directory Interface (JNDI)](https://docs.oracle.com/cd/E19857-01/820-1639/bhano/index.html)
+
+> Standalone Application <sup>[stackpost](https://stackoverflow.com/a/37785577/5081877)</sup>
+
+Here is a [simple example](https://tomcat.apache.org/tomcat-7.0-doc/jdbc-pool.html#Plain_Ol'_Java) of how to create and use a data source.
+
+> Web Application:
+
+[Tomcat provides a **JNDI InitialContext**](https://tomcat.apache.org/tomcat-7.0-doc/jndi-resources-howto.html) implementation instance for each web application running under it, in a manner that is compatible with those provided by a Java Enterprise Edition application server. The Java EE standard provides a standard set of elements in the `/WEB-INF/web.xml` file to reference/define resources.
+
+>> `web.xml` configuration « Declare Your Resource Requirements
+
+The following elements may be used in the web application deployment descriptor (/WEB-INF/web.xml) of your web application to define resources:
+
+ * `<env-entry>` - Environment entry, a single-value parameter that can be used to configure how the application will operate.
+ * `<resource-ref>` - Resource reference, which is typically to an object factory for resources such as a JDBC DataSource, a JavaMail Session, or custom object factories configured into Tomcat.
+ * `<resource-env-ref>` - Resource environment reference, a new variation of resource-ref added in Servlet 2.4 that is simpler to configure for resources that do not require authentication information.
+Providing that Tomcat is able to identify an appropriate resource factory to use to create the resource and that no further configuration information is required, Tomcat will use the information in /WEB-INF/web.xml to create the resource.
+
+[References to Resources](https://docs.oracle.com/cd/E19857-01/820-1639/bhano/index.html#bhant)
+
+Declaration of a reference to a JDBC connection factory that returns objects of type javax.sql.DataSource:
+```xml
+<resource-ref>
+<description> Primary database </description>
+<res-ref-name> jdbc/primaryDB </res-ref-name>
+<res-type> javax.sql.DataSource </res-type>
+<res-auth> Container </res-auth>
+</resource-ref>
+```
+`<res-type>` is a fully-qualified class name of the resource factory. The <res-auth> variable can be assigned either Container or Application as a value.
+
+If Container is specified, the web container handles the authentication before binding the resource factory to JNDI lookup registry. If Application is specified, the servlet must handle authentication programmatically. Different resource factories are looked up under a separate sub-context that describes the resource type, follows:
+ * jdbc/ for a JDBC javax.sql.DataSource factory
+ * mail/ for a JavaMail javax.mail.Session factory
+ * url/ for a java.net.URL factory
+
+>> `context.xml` configuration «  Configure Tomcat's Resource Factory
+
+If Tomcat is unable to identify the appropriate resource factory and/or additional configuration information is required, additional Tomcat specific configuration must be specified before Tomcat can create the resource. Tomcat specific resource configuration is entered in the <Context> elements that can be specified in either `$CATALINA_BASE/conf/server.xml` or, preferably, the per-web-application context XML file (`META-INF/context.xml`).
+
 Tomcat JDBC: [As a Resource](https://tomcat.apache.org/tomcat-7.0-doc/jdbc-pool.html#As_a_Resource) in `context.xml`.
+
+>> Code Your Application's Use Of This Resource
+
+----
 
 #### [Database URLs and Database Specifiers](https://docs.oracle.com/cd/B28359_01/java.111/b31224/urls.htm#BEIJFHHB)
 
@@ -28,6 +73,8 @@ String url="jdbc:oracle:thin:@(DESCRIPTION=
 ```
 
 ---
+
+SERVICE_NAME: Use the parameter SERVICE_NAME to identify the Oracle9i or Oracle8 database service to access. Set the value to a value specified by the SERVICE_NAMES parameter in the initialization parameter file.
 
 [SID](https://docs.oracle.com/cd/B19306_01/network.102/b14213/tnsnames.htm#sthref755): Use the parameter SID to identify the Oracle8 database instance by its Oracle System Identifier (SID). If the database is Oracle9i or Oracle8, **use the SERVICE_NAME parameter rather than the SID parameter**.
 
