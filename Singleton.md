@@ -158,3 +158,24 @@ Reflection API                      |  Reflection API
 [M]:Break Singleton, [H]:1096979270 |  Exception in thread "main" java.lang.reflect.InvocationTargetException
                                     |  Caused by: ReflectionException: Cannot create, please use getInstance()
 ```
+
+---
+
+In JDK there are many places where Singleton design pattern is used. Some of these are as follows:
+
+ * java.lang.[Runtime.getRuntime()](https://docs.oracle.com/javase/7/docs/api/java/lang/Runtime.html) <sup>[Source](http://www.docjar.com/html/api/java/lang/Runtime.java.html)</sup>
+
+```java
+ public class Runtime {
+    private static Runtime currentRuntime = new Runtime();
+    public static Runtime getRuntime() {
+        return currentRuntime;
+    }
+    /** Don't let anyone else instantiate this class */
+    private Runtime() {}
+}
+```
+ * java.awt.Desktop.getDesktop() <sup>[Source](http://www.docjar.com/html/api/java/awt/Desktop.java.html)</sup>
+ * [When is a Singleton not a Singleton?](https://www.oracle.com/technetwork/articles/java/singleton-1577166.html)
+ 
+Singleton pattern is used for logging, drivers objects, caching and thread pool.
