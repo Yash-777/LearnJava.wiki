@@ -8,7 +8,7 @@ Here is a [simple example](https://tomcat.apache.org/tomcat-7.0-doc/jdbc-pool.ht
 
 [Tomcat provides a **JNDI InitialContext**](https://tomcat.apache.org/tomcat-7.0-doc/jndi-resources-howto.html) implementation instance for each web application running under it, in a manner that is compatible with those provided by a Java Enterprise Edition application server. The Java EE standard provides a standard set of elements in the `/WEB-INF/web.xml` file to reference/define resources.
 
->> `web.xml` configuration « Declare Your Resource Requirements
+>> `web.xml`<sup>[web-app_2_3.dtd](https://docs.oracle.com/cd/E13224_01/wlw/docs103/guide/reference/resources/servlet/web-app_2_3.dtd.html)</sup> configuration « Declare Your Resource Requirements
 
 The following elements may be used in the web application deployment descriptor (/WEB-INF/web.xml) of your web application to define resources:
 
@@ -35,13 +35,90 @@ If Container is specified, the web container handles the authentication before b
  * mail/ for a JavaMail javax.mail.Session factory
  * url/ for a java.net.URL factory
 
+**[Naming References and Binding Information](https://docs.oracle.com/cd/E19857-01/820-1639/bhano/index.html#bhanq)** JNDI Lookups and Their Associated References
+
+| JNDI Lookup Name | Associated Reference |
+| :-- | :-- |
+| java:comp/env | Application environment entries |
+| java:comp/env/jdbc | JDBC DataSource resource |
+| java:comp/env/mail | JavaMail Session Connection Factories |
+| java:comp/env/url | URL Connection Factories |
+
 >> `context.xml` configuration «  Configure Tomcat's Resource Factory
 
 If Tomcat is unable to identify the appropriate resource factory and/or additional configuration information is required, additional Tomcat specific configuration must be specified before Tomcat can create the resource. Tomcat specific resource configuration is entered in the <Context> elements that can be specified in either `$CATALINA_BASE/conf/server.xml` or, preferably, the per-web-application context XML file (`META-INF/context.xml`).
 
 Tomcat JDBC: [As a Resource](https://tomcat.apache.org/tomcat-7.0-doc/jdbc-pool.html#As_a_Resource) in `context.xml`.
 
+| [configuration](https://tomcat.apache.org/tomcat-8.0-doc/jndi-datasource-examples-howto.html) | driverClassName | url |
+| :-- | :-- | :-- |
+| MySQL | `com.mysql.jdbc.Driver` | `jdbc:mysql://localhost:3306/javatest` |
+| Oracle 8i, 9i & 10g | `oracle.jdbc.OracleDriver` | `jdbc:oracle:thin:@127.0.0.1:1521:mysid` |
+| PostgreSQL | `org.postgresql.Driver` | `jdbc:postgresql://127.0.0.1:5432/mydb` |
+
 >> Code Your Application's Use Of This Resource
+
+A typical use of this resource environment reference might look like this:
+```java
+Context initContext = new InitialContext();
+Context envContext  = (Context)initContext.lookup("java:/comp/env");
+DataSource ds = (DataSource)envContext.lookup("jdbc/primaryDB");
+Connection conn = ds.getConnection();
+//etc.
+```
+
+---
+
+Web application xml configuration.
+```xml
+<!-- context.xml -->
+<Context>
+    <Environment name="dev" value="jdbc/devdb" type="java.lang.String" override="false" />
+    <Environment name="qa" value="jdbc/testdb" type="java.lang.String" override="false" />
+
+    <Resource name="jdbc/devdb" type="javax.sql.DataSource" <!-- ... --> />
+    <Resource name="jdbc/testdb" type="javax.sql.DataSource" <!-- ... --> />
+</Context>
+<!-- web.xml -->
+<!-- JDBC DataSources (java:comp/env/jdbc) -->
+<resource-ref>
+	<description> Development database </description>
+	<res-ref-name> jdbc/devdb </res-ref-name>
+	<res-type> javax.sql.DataSource </res-type>
+	<res-auth> Container </res-auth>
+</resource-ref>
+<resource-ref>
+	<description> Testing database </description>
+	<res-ref-name> jdbc/testdb </res-ref-name>
+	<res-type> javax.sql.DataSource </res-type>
+	<res-auth> Container </res-auth>
+</resource-ref>
+```
+
+[Initial Naming Context](https://docs.oracle.com/cd/E19857-01/820-1639/bhano/index.html#bhanv)
+The naming support in Sun Java System Web Server is based primarily on J2SE 1.3, with a few added enhancements.When an application component creates the initial context by using InitialContext(), Sun Java System Web Server returns an object that serves as a handle to the Web application’s naming environment. This object in turn provides sub-contexts for the `java:comp/env` namespace. Each Web application gets its own namespace `java:comp/env` name space is allotted to each Web application and objects bound in one Web application’s namespace do not collide with objects bound in other Web applications.
+
+```java
+Strng JNDI_Lookup_Name = "java:comp/env/";
+
+String ResourceName1 = "jdbc/devdb", ResourceName2 = "jdbc/testdb";
+String env1 = "dev", env2 = "test";
+
+InitialContext initContext = new InitialContext();
+
+// context lookup "java:comp/env/jdbc/devdb"
+DataSource ds = initContext.lookup(JNDI_Lookup_Name + ResourceName1);
+
+// context environment lookup
+Context envContext  = (Context)initContext.lookup(JNDI_Lookup_Name);
+DataSource ds = (DataSource)envContext.lookup(ResourceName1);
+
+// Environment resource name lookup
+String env_resourceName = (String)initialContext.lookup(JNDI_Lookup_Name + env1);
+DataSource ds = (DataSource)initialContext.lookup(JNDI_Lookup_Name + env_resourceName);
+
+Connection conn = ds.getConnection();
+```
 
 ----
 
@@ -50,6 +127,9 @@ Tomcat JDBC: [As a Resource](https://tomcat.apache.org/tomcat-7.0-doc/jdbc-pool.
 Database URLs are strings. The complete URL syntax is:
 ```
 jdbc:oracle:driver_type:[username/password]@database_specifier
+
+jdbc:<DB>:<drivertype>:<HOST>:<TCP/IP PORT>:<dataBaseName>
+jdbc:oracle:thin:@localhost:1521:myDBName
 jdbc:mysql://localhost:3306/myDBName
 ```
 The first part of the URL specifies which JDBC driver is to be used. The supported driver_type values are thin, oci, and kprb.
