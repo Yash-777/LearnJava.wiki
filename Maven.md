@@ -1,0 +1,201 @@
+This quick writeup will focus on where Maven stores all the local dependencies locally – which is in the Maven local repository.
+
+Simply put, when we run a Maven build, all the dependencies of our project (jars, plugin jars, other artifacts) are all stored locally for later use.
+
+Also keep in mind that, beyond just this type of local repository, Maven does support [3 types of repos](https://www.baeldung.com/maven-local-repository):
+
+ * Local – Folder location on the local Dev machine
+ * Central – Repository provided by Maven community
+ * Remote – Organization owned custom repository
+
+The contents of the [`settings.xml`](https://maven.apache.org/settings.html):
+```xml
+    <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                          https://maven.apache.org/xsd/settings-1.0.0.xsd">
+      <localRepository/>
+      <interactiveMode/>
+      <offline/>
+      <pluginGroups/>
+      <servers/>
+      <mirrors/>
+      <proxies/>
+      <profiles/>
+      <activeProfiles/>
+    </settings>
+```
+
+> [Configuring a proxy](https://maven.apache.org/guides/mini/guide-proxies.html) in Setings.xml <sup>[stack](https://stackoverflow.com/a/1251216/5081877)</sup>
+
+Essentially you need to ensure the proxies section in either the global settings (`[MAVEN_HOME]/conf/settings.xml`), or user settings (`${user.home}/.m2/settings.xml`) is configured correctly. It is better to do this in your user settings to avoid storing the password in plain text in a public location.
+
+Open the Maven `settings.xml`, find proxies tag :
+```xml
+<!-- proxies
+   | This is a list of proxies which can be used on this machine to connect to the network.
+   | Unless otherwise specified (by system property or command-line switch), the first proxy
+   | specification in this list marked as active will be used.
+   |-->
+  <proxies>
+    <!-- proxy
+     | Specification for one proxy, to be used in connecting to the network.
+     |
+    <proxy>
+      <id>optional</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <username>proxyuser</username>
+      <password>proxypass</password>
+      <host>proxy.host.net</host>
+      <port>80</port>
+      <nonProxyHosts>local.net|some.host.com</nonProxyHosts>
+    </proxy>
+    -->
+  </proxies>
+```
+
+> **Note**: There is a high chance your company is set up an HTTP proxy server to stop user connecting to the Internet directly. If you are behind a proxy, Maven will fail to download the project dependencies.
+
+---
+
+ * [Setting up Multiple Repositories](https://maven.apache.org/guides/mini/guide-multiple-repositories.html)
+
+There are two different ways that you can specify the use of multiple repositories. The first way is to specify in a POM which repositories you want to use:
+
+[Setting up the Internal Repository]()
+
+```xml
+<project>
+...
+  <repositories>
+    <repository>
+      <id>my-repo1</id>
+      <name>your custom repo</name>
+      <url>http://jarsm2.dyndns.dk</url>
+    </repository>
+    <repository>
+      <id>maven central</id>
+      <name>your custom repo</name>
+      <url>https://repo1.maven.org/maven2</url>
+		<releases>
+			<enabled>true</enabled>
+			<updatePolicy>never</updatePolicy>
+		</releases>
+		<snapshots>
+			<enabled>false</enabled>
+		</snapshots>
+    </repository>
+  </repositories>
+...
+</project>
+```
+
+> **If your internal repository requires authentication, the id element can be used in your [settings](https://maven.apache.org/settings.html#Servers) file to specify login information.**
+
+The other way you can specify the use of multiple repositories by creating a profile in your `${user.home}/.m2/settings.xml` file like the following:
+
+```xml
+<settings>
+ ...
+ <profiles>
+   ...
+   <profile>
+     <id>myprofile</id>
+     <repositories>
+       <repository>
+         <id>my-repo2</id>
+         <name>your custom repo</name>
+         <url>http://jarsm2.dyndns.dk</url>
+       </repository>
+     </repositories>
+   </profile>
+   ...
+ </profiles>
+ 
+ <activeProfiles>
+   <activeProfile>myprofile</activeProfile>
+ </activeProfiles>
+ ...
+</settings>
+```
+
+----
+
+```xml
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                      https://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <localRepository>${user.home}/.m2/repository</localRepository>
+  <interactiveMode>true</interactiveMode>
+  <offline>false</offline>
+  
+  <usePluginRegistry>false</usePluginRegistry>
+  
+  <pluginGroups>
+    <pluginGroup>org.eclipse.jetty</pluginGroup>
+    <pluginGroup>org.mortbay.jetty</pluginGroup>
+  </pluginGroups>
+  
+  <!-- The repositories for download and deployment are defined by the 
+  repositories and distributionManagement elements of the POM -->
+  <servers>
+    <server>
+      <id>server001</id>
+      <username>my_login</username>
+      <password>my_password</password>
+      <filePermissions>664</filePermissions>
+      <directoryPermissions>775</directoryPermissions>
+    </server>
+  </servers>
+  
+  <mirrors>
+    <mirror>
+      <id>planetmirror.com</id>
+      <name>PlanetMirror Australia</name>
+      <url>http://downloads.planetmirror.com/pub/maven2</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+  </mirrors>
+  
+  <proxies>
+    <proxy>
+      <id>myproxy</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>proxy.somewhere.com</host>
+      <port>8080</port>
+      <username>proxyuser</username>
+      <password>somepassword</password>
+      <nonProxyHosts>*.google.com|ibiblio.org</nonProxyHosts>
+    </proxy>
+  </proxies>
+  
+  <profiles>    
+    <profile>
+      <id>env-test</id>
+      
+      <repositories>
+        <repository>
+          <id>planetmirror.com</id>
+          <url>http://downloads.planetmirror.com/pub/maven2</url>
+          <releases><enabled>true</enabled></releases>
+        </repository>
+      </repositories>
+      
+      <pluginRepositories>
+        <pluginRepository>
+          <id>planetmirror.com</id>
+          <url>http://downloads.planetmirror.com/pub/maven2</url>
+          <releases><enabled>true</enabled></releases>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+  
+  <activeProfiles>
+    <activeProfile>env-test</activeProfile>
+  </activeProfiles>
+</settings>
+```
