@@ -45,7 +45,20 @@ The table that follows lists every example in the Using Swing Components lesson,
 Example to Shutdown system in X Seconds: <sup>[Stackpost](https://stackoverflow.com/a/2213729/5081877)</sup>
 
 ```java
-public class UserConformation {
+public class UserConformation extends JFrame {
+
+    static Container contentPane;
+    public UserConformation() {
+        contentPane = getContentPane();
+        contentPane.setBackground(Color.DARK_GRAY);
+        setTitle("Confirm Dialog in Frame");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setVisible(true);
+        setResizable(false);
+        setSize(400, 300);
+        contentPane.setLayout(null);
+    }
+    
     static boolean isToShutDown = true;
     public static void main(String[] argv) throws Exception {
         
@@ -59,7 +72,7 @@ public class UserConformation {
     }
 
     public static int okcancel(String title, String msg) {
-        int result = JOptionPane.showConfirmDialog(null, msg, title,
+        int result = JOptionPane.showConfirmDialog(new UserConformation(), msg, title,
                 JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
         return result;
     }
@@ -83,4 +96,9 @@ public class UserConformation {
     }
 }
 ```
+
+---
+
+Post: [JTextField in JDialog retaining value after dispose](https://stackoverflow.com/a/9692447/5081877)
+
 
