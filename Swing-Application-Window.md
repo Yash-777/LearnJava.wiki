@@ -39,3 +39,48 @@ public class UserConformation {
 The table that follows lists every example in the Using Swing Components lesson, with links to required files and to where each example is discussed. The first column of the table has links to JNLP files that let you run the examples using Java Web Start.
 
 ![](https://docs.oracle.com/javase/tutorial/figures/uiswing/components/DirectoryStructure.gif)
+
+---
+
+Example to Shutdown system in X Seconds: <sup>[Stackpost](https://stackoverflow.com/a/2213729/5081877)</sup>
+
+```java
+public class UserConformation {
+    static boolean isToShutDown = true;
+    public static void main(String[] argv) throws Exception {
+        
+        shutDownSys(10);
+        
+        int i = okcancel("User Conformation", "Are you sure to shutdown the System?");
+        System.out.println("User Action : OK/YES[0], NO[1], Cancel[2], [X][-1] Value: "+i);
+        if (i == 2) {
+            isToShutDown = false;
+        }
+    }
+
+    public static int okcancel(String title, String msg) {
+        int result = JOptionPane.showConfirmDialog(null, msg, title,
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+        return result;
+    }
+    
+    public static void shutDownSys(int sec) {
+        Timer timer = new Timer();
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                if (isToShutDown) {
+                    /*ProcessBuilder processBuilder = new ProcessBuilder("shutdown","/s");
+                    processBuilder.start();*/
+                    System.err.println("Time out: Shutdown the system");
+                } else {
+                    System.out.println("Time out: User canceld for System Shutdown");
+                }
+                System.exit(0);
+            }
+        }, sec * 1000);
+        System.out.println(" Shutting down in " + sec + " seconds");
+    }
+}
+```
+
