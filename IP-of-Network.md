@@ -1,3 +1,10 @@
+Check These links:
+
+ * [whatismyip](https://www.whatismyip.com/)
+ * [iplocation](https://www.iplocation.net/)
+
+---
+
 Loop repeats 1 time with time out as 5.
 ```cmd
 C:\Users\Tharun Kumar>for /l %a in (1,1,1) do ( ipconfig | findstr "IPv" && timeout /t 5)
