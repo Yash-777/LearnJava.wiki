@@ -1,8 +1,19 @@
+#### Bash Shell Reference ([manual](https://courses.cs.washington.edu/courses/cse390a/14au/bash.html))
+
+CronJob file to Output to file: [Job to log](https://unix.stackexchange.com/questions/52330/how-to-redirect-output-to-a-file-from-within-cron)
+```
+*/1 * * * * /home/ranveer/vimbackup.sh >> /home/ranveer/vimbackup.log 2>&1
+```
+
+-----
+
 #### [WinSCP for Linux](https://winscp.net/eng/index.php)
 
 WinSCP is a popular SFTP client and FTP client for Microsoft Windows! Copy file between a local computer and remote servers using FTP, FTPS, SCP, SFTP, WebDAV or S3 file transfer protocols.
 
 #### [Putty](https://www.putty.org/)
+
+ * [Detailed putty connecting screens](https://www.codeofaninja.com/2012/08/cron-job-example-with-putty.html)
 
 ```
 Switch to Root user: sudo su -
