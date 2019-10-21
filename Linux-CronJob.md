@@ -184,4 +184,73 @@ Redirecting to /bin/systemctl status crond.service
 Redirecting to /bin/systemctl stop crond.service
 ```
 
+---
 
+#### Window using Java
+```xml
+<!-- Quartz API -->
+<dependency>
+	<groupId>org.quartz-scheduler</groupId>
+	<artifactId>quartz</artifactId>
+	<version>2.1.5</version>
+</dependency>
+```
+```java
+public class Quartz_2_1_5 {
+    // https://stackoverflow.com/questions/22163662/how-to-create-a-java-cron-job
+    
+    // http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html
+    // https://stackoverflow.com/questions/40521416/how-do-you-execute-cron-job-every-5-minutes
+    public static void main(String[] args) throws SchedulerException, IOException {
+        /*Scheduler scheduler = new StdSchedulerFactory().getScheduler();
+        JobDetail job1 = JobBuilder.newJob(Quartz_JOB.class)
+                        .withIdentity("New Job ID1", "Group1")
+                        .build();
+        
+        Trigger trigger1 = TriggerBuilder
+                .newTrigger()
+                .withIdentity("New Trigger ID", "Group1")
+                .forJob("New Job ID1", "Group1")
+                .withSchedule(SimpleScheduleBuilder.simpleSchedule()
+                .withIntervalInSeconds(5).repeatForever())
+                //.withSchedule(CronScheduleBuilder.cronSchedule("0/5 * * * * ?"))
+                .build();
+        
+        System.out.println("Scheduler Started ");
+        
+        scheduler.scheduleJob(job1, trigger1);
+        scheduler.start();*/
+        
+        Timer t = new Timer();
+        MyTask mTask = new MyTask();
+        // This task is scheduled to run every 10 seconds
+        
+        t.scheduleAtFixedRate(mTask, 0, 10000);
+    }
+}
+
+class MyTask extends TimerTask{
+
+    public MyTask(){
+        //Some stuffs
+    }
+
+    @Override public void run() {
+        System.out.println("Hi see you after 10 seconds");
+    }
+}
+
+public class Quartz_JOB implements Job {
+    
+    public static Integer size;
+    
+    public void execute(JobExecutionContext context) throws JobExecutionException {
+        Date time = context.getFireTime();
+        Date next_trigger_time =context.getNextFireTime();
+        System.out.println("### Current Trigget Time : "+time+"\n### Next Trigger Time : "+next_trigger_time);
+        
+        JobKey job_key = context.getJobDetail().getKey();
+        System.out.println("Instance " + job_key);
+    }
+}
+```
