@@ -50,6 +50,27 @@ Multiple line to file:
  * `> file.txt` - Overwrite the text in the file
  * `>> file.txt` - Append with text in the file
 
+Shell script to run jarfile and write its output to log file:
+```sh
+JAVA_BIN="/java/jdk1.8.0_151/bin/java"
+JarFile="/tomcat/Customfolder"
+Logs_to_Place="/tomcat/apache-tomcat-8.5.37/logs"
+# Appending the above path to System Path:
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$JAVA_BIN:$JarFile:$Logs_to_Place:$PATH"
+
+if [ -e $JarFile ]; 
+then
+	cd $JarFile
+    $JAVA_BIN -jar $JarFile/log-scanner.jar &> scanlogprogram.log
+     cp -rf scanlogprogram.log $Logs_to_Place/
+    cp -rf *.csv $Logs_to_Place/
+else
+	echo "file does not exist : $JarFile"
+fi
+echo "Script ran successfully review: $Logs_to_Place/scanlogprogram.log for details"
+```
+
+
 ```
 #!/bin/bash # https://www.cyberciti.biz/faq/hello-world-bash-shell-script/
 # Define bash shell variable called var 
@@ -90,6 +111,8 @@ total 12
  * Press `ESC` to get control of file
  * Use `i` to make file in `-- INSERT --` mode
  * Make the script executable with command **`chmod +x /cron/job`**.
+ * `:wq` to save and close the file with changes
+ * `:q` to close file file with out any changes.
 
 #### Cron-Job, [crontab](https://crontab.guru/)
 
@@ -111,7 +134,8 @@ Options:
  -x <mask>  enable debugging
 ```
 User crontabs: The * means all the possible unit
-````
+
+```
 # Example of job definition:
 # .---------------- minute (0 - 59)
 # |  .------------- hour (0 - 23)
@@ -121,14 +145,19 @@ User crontabs: The * means all the possible unit
 # |  |  |  |  |
 # *  *  *  *  *   command to be executed
 ```
+
 The default crontab file consist of:
+
 ```
 [root@Yash ~]# crontab -l
-
-* * * * * [ -f /etc/krb5.keytab ] && [ \( ! -f /etc/opt/omi/creds/omi.keytab \) -o \( /etc/krb5.keytab -nt /etc/opt/omi/creds/omi.keytab \) ] && /opt/omi/bin/support/ktstrip /etc/krb5.keytab /etc/opt/omi/creds/omi.keytab >/dev/null 2>&1 || true
+# Below code in single line
+* * * * * [ -f /etc/krb5.keytab ] && [ \( ! -f /etc/opt/omi/creds/omi.keytab \) 
+-o \( /etc/krb5.keytab -nt /etc/opt/omi/creds/omi.keytab \) ] 
+&& /opt/omi/bin/support/ktstrip /etc/krb5.keytab /etc/opt/omi/creds/omi.keytab >/dev/null 2>&1 || true
 ```
 
 Installing new crontab:
+
 ```
 [Cron file edit ~]# crontab -e
 SHELL=/bin/bash
@@ -143,6 +172,7 @@ echo $currentDate >> /cron/log.txt
 ```
 
 Services Start and stop:
+
 ```
 [root@Yash ~]# service crond restart
 Redirecting to /bin/systemctl restart crond.service
