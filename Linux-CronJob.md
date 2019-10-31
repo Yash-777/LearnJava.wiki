@@ -5,6 +5,34 @@ CronJob file to Output to file: [Job to log](https://unix.stackexchange.com/ques
 */1 * * * * /home/ranveer/vimbackup.sh >> /home/ranveer/vimbackup.log 2>&1
 ```
 
+```
+Providing Full Permission:
+
+[root@Yash@777 cornjob_folder]# chmod 777 NeonScan.sh
+[root@Yash@777 cornjob_folder]# chmod 777 scanlogprogram.log
+
+Making SH file as Executable, executing file:
+
+[root@Yash@777 cornjob_folder]# chmod -x job.sh
+[root@Yash@777 cornjob_folder]# ./job.sh
+
+Cron Tab file Job:
+
+[root@Yash@777 cornjob_folder]# crontab -l
+SHELL=/bin/bash
+*/5 * * * * /cornjob_folder/job.sh
+
+Crond Service status, start, restart, stop options:
+
+[root@Yash@777 cornjob_folder]# service crond restart
+Redirecting to /bin/systemctl restart crond.service
+[root@Yash@777 cornjob_folder]# service crond status
+Redirecting to /bin/systemctl status crond.service
+
+[root@Yash@777]# cd ..
+[root@Yash@777]# cd cornjob_folder/
+```
+
 -----
 
 #### [WinSCP for Linux](https://winscp.net/eng/index.php)
