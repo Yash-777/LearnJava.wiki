@@ -4,3 +4,8 @@ In a class-based object-oriented language, in general, state is carried by insta
 
 Native Java Code for [`Hashtable.h`](http://hg.openjdk.java.net/jdk7/jdk7/jdk/file/9b8c96f96a0f/src/windows/native/sun/windows/Hashtable.h), [`Hashtable.cpp`](http://hg.openjdk.java.net/jdk7/jdk7/jdk/file/9b8c96f96a0f/src/windows/native/sun/windows/Hashtable.cpp)
 [`SQL API`](http://hg.openjdk.java.net/jdk7/jdk7/jdk/file/tip/src/share/classes/java/sql).
+
+> You can check your current JDK and JRE versions on your command prompt respectively,
+
+ * JDK `javac -version [C:\Program Files\Java\jdk1.8.0_121\bin]` o/p: `javac 1.8.0_121`
+ * JRE `javac -version [C:\Program Files\Java\jdk1.8.0_121\bin]` o/P: `java version "1.8.0_102"`
