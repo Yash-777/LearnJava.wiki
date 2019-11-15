@@ -134,3 +134,7 @@ DiffNow(TM) lets you compare text files, documents, binary files, and archives u
 > How To [Do Almost Anything with PDF](https://www.pdfconverter.com/resources/pdftips/)
 
 ----
+
+
+ * [7-Zip](https://www.7-zip.org/) <img width="110" height="63" src="https://www.7-zip.org/7ziplogo.png" alt="7-Zip" border="0">
+ * [Beyond Compare](https://www.scootersoftware.com/download.php)
