@@ -115,3 +115,19 @@ UPDATE `objectTable`,
 UPDATE `objectTable`, (SELECT MAX(`version`) as maxvalue FROM `objectTable` WHERE `pagename` = ? ) as version, (SELECT `dom` as id FROM `objectTable` WHERE `pagename` = ? and `projectid` = ? and `addedby` = ? and `version` =  (SELECT MAX(`version`) as maxvalue FROM `objectrepository_temp` WHERE `pagename` = ?) ) as crosscheck SET `dom` = ? WHERE crosscheck.id = '0' AND `pagename` = ? AND `version` = version.maxvalue
 
 ```
+
+#### SQL Statement using [Where clause with multiple values](https://stackoverflow.com/q/10012695/5081877)
+
+```
+ PersonName      SongName    Status 
+ Holly           Highland    Complete
+ Holly           Mech        Complete 
+ Ryan            Highland    Complete
+```
+
+
+```sql
+select songName from t where personName in ('Ryan', 'Holly') group by songName having count(distinct personName) = 2
+
+select songName from t where personName in ('Ryan', 'Holly') and status = 'Complete'
+```
