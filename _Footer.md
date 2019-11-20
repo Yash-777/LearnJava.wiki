@@ -8,4 +8,4 @@ Native Java Code for [`Hashtable.h`](http://hg.openjdk.java.net/jdk7/jdk7/jdk/fi
 > You can check your current JDK and JRE versions on your command prompt respectively,
 
  * JDK `javac -version [C:\Program Files\Java\jdk1.8.0_121\bin]` o/p: `javac 1.8.0_121`
- * JRE `javac -version [C:\Program Files\Java\jdk1.8.0_121\bin]` o/P: `java version "1.8.0_102"`
+ * JRE [`java -version`](https://docs.oracle.com/goldengate/1212/gg-winux/GDRAD/java.htm#BGBFHBEA) `[C:\Program Files\Java\jdk1.8.0_121\bin]` o/P: `java version "1.8.0_102"`
