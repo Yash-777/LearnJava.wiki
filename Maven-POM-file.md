@@ -240,7 +240,17 @@ For example, the following sample sets
   <version>2.0</version>
   <scope>system</scope>
   <systemPath>${java.home}/lib/rt.jar</systemPath>
+      <!-- <systemPath>E://SeleniumWebDrivers.jar</systemPath>
+      <systemPath>${project.basedir}/lib/iamajar.jar</systemPath> -->
 </dependency>
+```
+
+ * [Guide to installing 3rd party JARs](https://maven.apache.org/guides/mini/guide-3rd-party-jars-local.html)
+
+      Although rarely, but sometimes you will have 3rd party JARs that you need to put in your local repository for use in your builds, since they don't exist in any public repository like Maven Central.
+```cmd
+mvn install:install-file -Dfile=<path-to-file> -DgroupId=<group-id> \
+    -DartifactId=<artifact-id> -Dversion=<version> -Dpackaging=<packaging>
 ```
 
 > Important note: This is marked deprecated.
