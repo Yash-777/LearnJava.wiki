@@ -199,3 +199,137 @@ The other way you can specify the use of multiple repositories by creating a pro
   </activeProfiles>
 </settings>
 ```
+
+----
+
+> [Disabling the maven central repository](https://developer.jboss.org/thread/89912?_sscc=t)
+
+The maven best practice for repository settings is to keep them in `settings.xml` instead of `pom.xml`.
+ * User's `settings.xml` file located in `~/.m2/settings.xml`. Every user will have his own login profile, wher he has to keep his user specific `settings.xml` file.
+ * Every Maven Project has its own `pom.xml` file related to that appliation. Which will be never changed for different user login profiles.
+
+
+User's `~/.m2/settings.xml`.
+```xml
+<mirrors>
+  <mirror>
+    <id>repository.jboss.org</id>
+    <!-- Custom Central Repo -->
+    <url>http://repository.jboss.org/maven2</url>
+    <!-- Disabling central mirror -->
+    <mirrorOf>central</mirrorOf>
+  </mirror>
+</mirrors>
+```
+Project `pom.xml`
+```xml
+<repositories>
+  <repository>
+    <id>central</id>
+    <url>http://repository.jboss.org/maven2</url>
+    
+    <!--  Disabling snapshots -->
+    <snapshots> <enabled>false</enabled> </snapshots>
+    <releases> <enabled>true</enabled> </releases>
+    </repository>
+</repositories>
+<pluginRepositories>
+  <pluginRepository>
+    <id>central</id>
+    <url>http://repository.jboss.org/maven2</url>
+    
+    <snapshots> <enabled>false</enabled> </snapshots>
+    <releases> <enabled>true</enabled> </releases>
+  </pluginRepository>  
+</pluginRepositories>
+```
+Sample `settings.xml` file.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" 
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+  
+  <!-- https://maven.apache.org/settings.html
+  https://stackoverflow.com/questions/2941605/sample-settings-xml-for-maven -->
+  
+  <localRepository>${user.home}/.m2/repository</localRepository>
+  <interactiveMode>true</interactiveMode>
+  <usePluginRegistry>false</usePluginRegistry>
+  <offline>false</offline>
+
+  <pluginGroups>
+    <pluginGroup>org.mortbay.jetty</pluginGroup>
+    <!-- <pluginGroup>org.eclipse.jetty</pluginGroup> -->
+  </pluginGroups>
+
+  <!--  his is a list of proxies which can be used on this machine to connect to the network. -->
+  <proxies>
+    <proxy>
+        <active>true</active>
+        <protocol>http</protocol>
+        <host>127.0.0.1</host> <!-- proxy.host.net -->
+        <port>8080</port>
+        <username>proxyuser</username>
+        <password>proxypass</password>
+        <nonProxyHosts>local.net|some.host.com</nonProxyHosts>
+    </proxy>
+  </proxies>
+
+  <!-- Specifies the authentication information to use when connecting to a particular server -->
+  <servers>
+    <server>
+        <id>deploymentRepo</id>
+        <username>repouser</username>
+        <password>repopwd</password>
+        <filePermissions>664</filePermissions>
+        <directoryPermissions>775</directoryPermissions>
+    </server>
+  </servers>
+
+    <!-- Specifies a repository mirror site to use instead of a given repository.
+     | The repository that this mirror serves has an ID that matches the mirrorOf element of this mirror.
+     | IDs are used for inheritance and direct lookup purposes, and must be unique across the set of mirrors.
+    -->
+
+  <mirrors>
+    <mirror>
+      <id>mirrorId</id>
+      <name>Human Readable Name for this Mirror.</name>
+      <url>http://my.repository.com/repo/path</url>
+      
+      <mirrorOf>repositoryId which you want to avoid</mirrorOf>
+    </mirror>
+  </mirrors>
+  
+  <profiles>
+    <profile>
+        <id>alwaysActiveProfile</id>
+        <repositories>
+            <repository>
+                <id>deploymentRepo</id>
+                <url>http://my.repository.com/repo/path</url>
+                <releases><enabled>true</enabled></releases>
+            </repository>
+        </repositories>
+
+        <pluginRepositories>
+            <pluginRepository>
+                <id>deploymentRepo</id>
+                <url>http://my.repository.com/repo/path</url>
+                <releases><enabled>true</enabled></releases>
+            </pluginRepository>
+        </pluginRepositories>
+    </profile>
+  </profiles>
+  
+  <activeProfiles>
+    <activeProfile>deploymentRepo</activeProfile>
+    <activeProfile>alwaysActiveProfile</activeProfile>
+    <activeProfile>anotherAlwaysActiveProfile</activeProfile>
+  </activeProfiles>
+
+</settings>
+```
