@@ -11,3 +11,5 @@ Native Java Code for [`Hashtable.h`](http://hg.openjdk.java.net/jdk7/jdk7/jdk/fi
  * JRE [`java -version`](https://docs.oracle.com/goldengate/1212/gg-winux/GDRAD/java.htm#BGBFHBEA) `[C:\Program Files\Java\jdk1.8.0_121\bin]` o/P: `java version "1.8.0_102"`
 
 **JAVA_HOME** - Must be set to JDK otherwise maven projects leads to compilation error. `[ERROR] No compiler is provided in this environment. Perhaps you are running on a JRE rather than a JDK?` [`C:\Softwares\OpenJDK\`](http://sourceforge.net/projects/openjdkportable/), [`7-zip`](https://portableapps.com/apps/utilities/7-zip_portable)
+
+> Fatal error compiling: invalid target release: JRE and JDK must be of same version `1.8.0.XXX`
