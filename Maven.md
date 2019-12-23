@@ -333,3 +333,34 @@ Sample `settings.xml` file.
 
 </settings>
 ```
+
+> The repository you have configured requires authentication and Maven failed to provide the correct credentials to the server. In this case, make sure your `${user.home}/.m2/settings.xml` contains a <server> declaration whose <id> matches the <id> of the remote repository to use.See the [Maven Settings](http://maven.apache.org/settings.html#Servers) Reference for more details.
+
+ Local Machine User profile permissions: Make sure that your user account has both read and write access to this directory and all its sub directories and files. If maven failed to save the files to your local repository then leads to [LocalRepositoryNotAccessibleException](https://cwiki.apache.org/confluence/display/MAVEN/LocalRepositoryNotAccessibleException).
+ 
+```
+<repository><url> = http://snapshots.maven.codehaus.org/maven2
+<server>
+  <username><password> = my_login, my_password
+  <filePermissions><directoryPermissions> = 664,775
+{
+  "errors" : [ {
+    "status" : 401,
+    "message" : "Authentication is required"
+  } ]
+}
+```
+
+Bad Gateway: You were denied access because: Network Error Your requested host "snapshots.maven.codehaus.org" could not be resolved by DNS.
+
+```xml
+<!-- https://stackoverflow.com/questions/30522679/plugin-org-apache-maven-pluginsmaven-clean-plugin2-5-or-one-of-its-dependencie/ -->
+<mirrors>
+  <mirror> <!-- Jfrog central artifcatroy, Artifact Repository-->
+    <id>UK</id>
+    <name>UK Central</name>
+    <url>http://uk.maven.org/maven2</url>
+    <mirrorOf>central</mirrorOf>
+  </mirror>
+</mirrors>
+```
