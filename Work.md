@@ -8,6 +8,13 @@ JNDI Datasource Conf:
  * https://www.codejava.net/servers/tomcat/configuring-jndi-datasource-for-database-connection-pooling-in-tomcat
  * https://stackoverflow.com/questions/17539037/configuring-jndi-initialcontext-from-xml-file
 
+Schema Vs DBName
+
+ * `https://stackoverflow.com/questions/26681669/difference-between-database-name-and-schema-name-in-sqlalchemy`
+ * https://dba.stackexchange.com/questions/68150/what-is-the-difference-between-schema-and-database-in-oracle
+ * https://www.differencebetween.com/difference-between-database-and-vs-schema/
+ * https://database.guide/db_name-vs-original_db_name-in-sql-server-whats-the-difference/
+
 ----
 
 java PDF file horizontal
