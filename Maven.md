@@ -1,6 +1,18 @@
-This quick writeup will focus on where Maven stores all the local dependencies locally – which is in the Maven local repository.
+This quick write up will focus on where Maven stores all the local dependencies locally – which is in the Maven local repository.
 
 Simply put, when we run a Maven build, all the dependencies of our project (jars, plugin jars, other artifacts) are all stored locally for later use.
+
+```
+C:\>mvn -version
+Apache Maven 3.6.3 (cecedd343002696d0abb50b32b541b8a6ba2883f)
+
+Manual Downladed file, adding to local repo ${userhome}/.m2/repository
+C:\mvn install:install-file "-Dfile=D:/Yash/jars/ojdbc5.jar" "-DgroupId=org.json" 
+"-DartifactId=json" "-Dversion=20180130" "-Dpackaging=jar" 
+
+Single file download From Cenral Repo:
+C:\mvn dependency:get -Dartifact=org.json:json:20180130
+```
 
 Also keep in mind that, beyond just this type of local repository, Maven does support [3 types of repos](https://www.baeldung.com/maven-local-repository):
 
