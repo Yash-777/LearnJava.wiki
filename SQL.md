@@ -1,4 +1,42 @@
- * Select
+> [Online Fiddles](https://stackoverflow.com/a/37646270/5081877)
+
+ * [DB Fiddle UK](https://dbfiddle.uk/?rdbms=oracle_18&fiddle=a2de7bf87764e964393ecb76bdc1cb88)
+ * [SQL Fiddle](http://sqlfiddle.com/#!9/66d69/1375)
+ * [DB Fiddle](https://www.db-fiddle.com/)
+
+
+---
+
+ * Second Highest salary
+
+```sql
+-- LIMIT 0 , 30 « Start row: 0, Number of rows: 30 
+select DISTINCT salary from Emp order by salary DESC LIMIT 1,1; // 3,1 for 4th highest
+
+select MAX(salary) from Emp where salary NOT IN (select MAX(salary) from Emp)
+
+create table Employee (EmployeeID  int,  Salary int);
+
+insert into Employee values (3, 200);
+insert into Employee values (4, 800);
+insert into Employee values (7, 450);
+
+
+SELECT MAX(Salary) FROM Employee 
+WHERE Salary < (SELECT MAX(Salary) FROM Employee);
+
+SELECT MAX(Salary) FROM Employee WHERE Salary NOT IN (SELECT MAX(Salary) FROM Employee);
+
+-- MySQL
+-- Highest 0,1 Second highest 1,1
+SELECT Salary FROM Employee ORDER BY Salary DESC LIMIT 0,1;
+SELECT Salary FROM Employee ORDER BY Salary DESC LIMIT 1,1;
+
+-- Limit coun  to return, Offset row start
+SELECT Salary FROM Employee ORDER BY Salary DESC LIMIT 1 OFFSET 0;
+SELECT Salary FROM Employee ORDER BY Salary DESC LIMIT 1 OFFSET 2;
+```
+
 ```sql
 SELECT * FROM TABLENAME WHERE column in ('val1','val2','val3')
 SELECT * FROM TABLENAME WHERE column like '%val1'
@@ -15,14 +53,7 @@ UPDATE TABLE_NAME,
   version = outcome.max and id = 7
 ```
 
- * Second Highest salary
 
-```sql
--- LIMIT 0 , 30 « Start row: 0, Number of rows: 30 
-select DISTINCT salary from Emp order by salary DESC LIMIT 1,1; // 3,1 for 4th highest
-
-select MAX(salary) from Emp where salary NOT IN (select MAX(salary) from Emp)
-```
 
 ![](http://kosmiktechnologies.com/wp-content/uploads/2016/12/Joins-Tableau-custom-SQL-and-Alteryx.png)
 
@@ -130,4 +161,27 @@ UPDATE `objectTable`, (SELECT MAX(`version`) as maxvalue FROM `objectTable` WHER
 select songName from t where personName in ('Ryan', 'Holly') group by songName having count(distinct personName) = 2
 
 select songName from t where personName in ('Ryan', 'Holly') and status = 'Complete'
+```
+
+
+> How to check RMAN backup status and timings <sup>[Stackpost](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/refrn/V-RMAN_BACKUP_JOB_DETAILS.html#GUID-6DD6941F-C612-4EB1-BE34-0CB5ECF331A5)</sup>
+
+[V$RMAN_BACKUP_JOB_DETAILS](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/refrn/V-RMAN_BACKUP_JOB_DETAILS.html#GUID-6DD6941F-C612-4EB1-BE34-0CB5ECF331A5) displays details about backup jobs.
+```sql
+select d.name, to_char(START_TIME,'dd-mon-yyyy hh24:mi:ss') start_time, 
+  to_char(END_TIME,'dd-mon-yyyy hh24:mi:ss') end_time, ELAPSED_SECONDS, time_taken_display, INPUT_TYPE 
+  from   v$rman_backup_job_details, v$database d
+  where  INPUT_TYPE = 'DB INCR'
+  order  by to_date(start_time,'dd-mon-yyyy hh24:mi:ss');
+  
+select d.name, to_char(START_TIME,'dd-mon-yyyy hh24:mi:ss') start_time, 
+  to_char(END_TIME,'dd-mon-yyyy hh24:mi:ss') end_time, ELAPSED_SECONDS, time_taken_display, INPUT_TYPE 
+  from   v$rman_backup_job_details, v$database d
+  where  INPUT_TYPE like '%DB%' 
+  order  by to_date(start_time,'dd-mon-yyyy hh24:mi:ss') desc
+  FETCH FIRST 1 ROWS ONLY;
+  -- OFFSET 1 ROWS FETCH NEXT 1 ROWS ONLY;
+  
+select d.name from v$database d;
+select max(start_time) as max_start_time from v$rman_backup_job_details;
 ```
