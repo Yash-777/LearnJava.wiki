@@ -1,13 +1,15 @@
+#### Transforming XML Data with XSLT <sup>[Oracle DOC](https://docs.oracle.com/javase/tutorial/jaxp/xslt/transformingXML.html)</sup>
 
-#### XSL Transformer - XSLT
+The Extensible Stylesheet Language Transformations (XSLT) APIs can be used for many purposes. For example, with a sufficiently intelligent stylesheet, you could generate PDF or PostScript output from the XML data. But generally, XSLT is used to generate formatted HTML output, or to create an alternative XML representation of the data.
 
-This XSL Transformer (XSLT) let's you transform an XML file using an XSL (EXtensible Stylesheet Language) file.
+> XSL Transformer - XSLT Online Tool:
 
-XSLT Transformation Online Tool:
  * [XSLT Editor](http://www.stylusstudio.com/xslt-editor.html)
  * https://www.freeformatter.com/xsl-transformer.html#ad-output
  * https://xslttest.appspot.com/
  * https://www.online-toolz.com/tools/xslt-transformation.php
+
+In this section, an XSLT transform is used to translate XML input data to XML output.
 
 > [`How to apply xsl to xml in Java`](https://stackoverflow.com/a/5977906/5081877)
 ```java
