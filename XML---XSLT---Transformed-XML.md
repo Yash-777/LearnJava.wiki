@@ -9,6 +9,35 @@ XSLT Transformation Online Tool:
  * https://xslttest.appspot.com/
  * https://www.online-toolz.com/tools/xslt-transformation.php
 
+> [`How to apply xsl to xml in Java`](https://stackoverflow.com/a/5977906/5081877)
+```java
+public static void xsl(String inFilename, String outFilename, String xslFilename) {
+    try {
+        // Create transformer factory
+        TransformerFactory factory = javax.xml.transform.TransformerFactory.newInstance();
+
+        // Use the factory to create a template containing the xsl file
+        Templates template = factory.newTemplates(new StreamSource(new FileInputStream(xslFilename)));
+
+        // Use the template to create a transformer
+        Transformer xformer = template.newTransformer();
+
+        // Prepare the input and output files
+        Source source = new StreamSource(new FileInputStream(inFilename));
+        Result result = new StreamResult(new FileOutputStream(outFilename));
+
+        // Apply the xsl file to the source file and write the result to the output file
+        xformer.transform(source, result);
+    } catch (FileNotFoundException e) {
+    } catch (TransformerConfigurationException e) {
+        // An error occurred in the XSL file
+    } catch (TransformerException e) { // An error occurred while applying the XSL file
+        SourceLocator locator = e.getLocator();
+        System.out.println("Get location of error in input file :" +locator);
+    }
+}
+```
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns:foo="http://www.foo.org/">
