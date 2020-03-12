@@ -1,0 +1,168 @@
+
+#### XSL Transformer - XSLT
+
+This XSL Transformer (XSLT) let's you transform an XML file using an XSL (EXtensible Stylesheet Language) file.
+
+XSLT Transformation Online Tool:
+ * [XSLT Editor](http://www.stylusstudio.com/xslt-editor.html)
+ * https://www.freeformatter.com/xsl-transformer.html#ad-output
+ * https://xslttest.appspot.com/
+ * https://www.online-toolz.com/tools/xslt-transformation.php
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:foo="http://www.foo.org/">
+  <modelVersion>4.0.0</modelVersion>
+  <MessageVersion val="1"/>
+  <Identifier value-of="10" name="ID1"/>
+  <foo:cd>
+    <title>Empire Burlesque</title>
+    <artist>Bob Dylan</artist>
+  </foo:cd>
+
+  <dependencies>
+    <dependency>
+        <groupId>javax.xml.soap</groupId>
+        <artifactId>saaj-api</artifactId>
+        <version>1.3.4</version>
+    </dependency>
+    <dependency>
+        <groupId>javax.xml</groupId>
+        <artifactId>jaxrpc-api</artifactId>
+        <version>1.1</version>
+    </dependency>
+  </dependencies>
+</project>
+```
+
+```xml
+<?xml version="1.0"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0"
+  xmlns:foo="http://www.foo.org/" exclude-result-prefixes="foo xsl">
+  
+  <xsl:decimal-format name="de" decimal-separator=","
+    grouping-separator="." />
+  <xsl:output method="xml" indent="yes" />
+  
+  <xsl:decimal-format name="de" decimal-separator="," grouping-separator="." />
+    
+  <xsl:template match="/">
+    <xsl:apply-templates />
+  </xsl:template>
+  
+  <xsl:template match="project">
+    <projectSample xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:foo="http://www.foo.org/">
+        
+      <revisionNumber>
+        <xsl:value-of select="MessageVersion/@val" />
+      </revisionNumber>      
+            
+      <version>
+        <xsl:attribute name="ids">
+          <xsl:value-of select="modelVersion" />
+        </xsl:attribute>
+      </version>
+	  
+      <xsl:if test="Identifier/@value-of!='7'">
+        <View>
+          <xsl:attribute name="name"><xsl:value-of select="Identifier/@name" /></xsl:attribute>
+          <xsl:value-of select="Identifier/@value-of" />
+        </View>
+      </xsl:if>
+	  
+      <xsl:for-each select="foo:cd">
+      <foo>
+        <xsl:value-of select="title"/>
+      </foo>
+      </xsl:for-each>
+	  
+      <!-- their can be multiple parent tags, So use templates/for-each for parent also -->
+      <xsl:apply-templates select="dependencies" />
+
+
+    </projectSample>
+  </xsl:template>
+    
+  <xsl:template match="dependencies">
+    <dependencies>
+    <xsl:apply-templates select="dependency" />
+    </dependencies>
+  </xsl:template>
+  
+  <xsl:template match="dependency">
+    <dependency>  
+    <!-- We can also use xsl:choose > when,Otherwise -->
+    <xsl:value-of select="groupId" /> : <xsl:value-of select="artifactId" /> : <xsl:value-of select="version" /> 
+    </dependency>
+  </xsl:template>
+</xsl:stylesheet>
+```
+
+---
+
+```xml
+<a>
+  <b>
+    <c1>cc</c1>
+    <c2>cccc</c2>
+  </b>
+  <b>
+    <c1>ccvv</c1>
+    <c2>cccvvv</c2>
+  </b>
+</a>
+<!-- =========================================================== -->
+
+<xsl:for-each select="a">
+  <a>
+  <xsl:for-each select="b">
+    <bb>
+    <c1><xsl:value-of select="c1" /></c1>
+    <c2>
+      <xsl:value-of select="c1" />:<xsl:value-of select="c2" />
+    </c2>
+    </bb>
+  </xsl:for-each>
+  </a>
+</xsl:for-each>
+
+<xsl:for-each select="a">
+  <a>
+  <xsl:for-each select="b">
+    <bb>
+    <xsl:choose>
+      <xsl:when test="c1='ccvv'">
+        <c1><xsl:value-of select="c1" /></c1>
+      </xsl:when>
+      <xsl:otherwise>
+        <c2>
+          <xsl:value-of select="c1" />:<xsl:value-of select="c2" />
+        </c2>
+      </xsl:otherwise>
+    </xsl:choose>
+    </bb>
+  </xsl:for-each>
+  </a>
+</xsl:for-each>
+<!-- =========================================================== -->
+
+<a>
+  <bb>
+    <c1>cc</c1>
+    <c2>cc:cccc</c2>
+  </bb>
+  <bb>
+    <c1>ccvv</c1>
+    <c2>ccvv:cccvvv</c2>
+  </bb>
+</a>
+<a>
+  <bb>
+    <c2>cc:cccc</c2>
+  </bb>
+  <bb>
+    <c1>ccvv</c1>
+  </bb>
+</a>
+```
