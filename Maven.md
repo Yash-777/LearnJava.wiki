@@ -14,6 +14,9 @@ Single file download From Cenral Repo:
 C:\mvn dependency:get -Dartifact=org.json:json:20180130
 ```
 
+> [StackPost](https://stackoverflow.com/a/25128266/5081877): Due to Oracle license restriction, there are no public repositories that provide ojdbc jar. You need to download it and install in your local repository. download it from [`ojdbc6.jar.zip 11.2.0`](http://www.java2s.com/Code/JarDownload/ojdbc6/ojdbc6.jar.zip)
+
+
 Also keep in mind that, beyond just this type of local repository, Maven does support [3 types of repos](https://www.baeldung.com/maven-local-repository):
 
  * Local – Folder location on the local Dev machine
