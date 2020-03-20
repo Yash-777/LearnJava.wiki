@@ -11,6 +11,11 @@ The Extensible Stylesheet Language Transformations (XSLT) APIs can be used for m
 
 In this section, an XSLT transform is used to translate XML input data to XML output.
 
+> Transformation API for XML
+
+The package [`javax.xml.transform`](https://docs.oracle.com/javase/8/docs/api/javax/xml/transform/package-summary.html) defines the generic APIs for processing transformation instructions, and performing a transformation from source to result.
+ * We use this API to write object contents into a file. We can convert `XML to PDF`, `XML to XML/HTML/text by applying XSLT` and `document to file`.
+
 > [`How to apply xsl to xml in Java`](https://stackoverflow.com/a/5977906/5081877)
 ```java
 public static void xsl(String inFilename, String outFilename, String xslFilename) {
