@@ -1,0 +1,117 @@
+#### Oracle Basics
+
+```sql
+alter session set nls_date_format = 'DD-MON-YYYY HH24:MI:SS';
+-- ORA-01810: format code appears twice :: MM is for month, MI is for minute
+
+-- DB_Name/SERVICE NAME/instance_name [XE]
+-- https://docs.oracle.com/cd/B12037_01/java.101/b10979/urls.htm
+-- jdbc:oracle:thin:@<server_host>:1521:<instance_name>
+select name from V$database;  -- DB Name
+select instance_name from v$instance; --
+select sys_context('userenv','instance_name') from dual; -- Current Instance DB Name
+select sys_context('userenv','db_name') from dual;
+
+select ora_database_name from dual;
+select * from global_name;
+
+-- server_host
+select sys_context('userenv', 'server_host') from dual;
+
+-- User Instance
+select user from dual;  -- User Name of Current User Instance
+
+-- port : (ADDRESS=(PROTOCOL=TCP)(HOST=10.55.72.14)(PORT=1521))
+select * from v$listener_network;
+
+SELECT sys_context('USERENV', 'SID') FROM DUAL;
+```
+
+---
+
+
+#### Procedures and Functions:
+
+```sql
+variable i number;
+variable dbname varchar2(30);
+begin
+    :i:=dbms_utility.get_parameter_value('db_name',:i,:dbname);
+  end;
+-- PL/SQL procedure successfully completed.
+print dbname;
+```
+
+```sql
+-- Package Interface
+create or replace
+PACKAGE PA_SAMPLE
+IS
+TYPE ref_cur IS  REF  CURSOR;
+
+FUNCTION function_test( cur_ref IN OUT ref_cur )   RETURN NUMBER;
+PROCEDURE procedure_test(id IN NUMBER, cur_ref IN OUT ref_cur);	
+END PA_SAMPLE;
+
+-- Package Implementation of Interface
+create or replace
+PACKAGE BODY PA_SAMPLE
+IS
+FUNCTION function_test( cur_ref  IN OUT ref_cur) RETURN NUMBER
+IS
+  returnVal PLS_INTEGER         := 1;
+  duplicateCount number;
+    select count(*) into duplicateCount from YASH_INFO where name like %test%;
+    
+	if duplicateCount<>0 then 
+	  OPEN cur_ref FOR SELECT ID, MSG FROM TABLE_TIME;
+	else 
+	  OPEN cur_ref for select null, null from dual;
+	end if;
+  
+  RETURN returnVal;           
+EXCEPTION
+WHEN OTHERS THEN
+  RETURN 0;  
+END;
+
+PROCEDURE procedure_test ( id IN NUMBER, cur_ref IN OUT ref_cur) 
+AS
+BEGIN
+  OPEN test_OUT FOR SELECT ID, MSG FROM TABLE_TIME;
+  -- CLOSE test_OUT;
+END;
+
+END PA_SAMPLE;  -- Package spec
+```
+
+> Load File form Local Path [`C:/Yash/MyServer.p12`]
+
+```sql
+update YASH_INFO t set t.name = 'MyServer.p12', t.BLOBFILE = empty_blob() where ID = 3;
+commit;
+
+-- PROCEDURE
+DECLARE
+   p_parameter_name   VARCHAR2 (100 BYTE) := 'MyServer.p12';
+   src_file           BFILE;
+   dst_temp_file           BLOB;
+   lgh_file           BINARY_INTEGER;
+BEGIN
+  -- ORA-22285: non-existent directory or file for FILEOPEN operation
+   src_file := BFILENAME ('C:/Yash/', p_parameter_name);
+   SELECT t.BLOBFILE INTO dst_temp_file FROM YASH_INFO t WHERE t.name = p_parameter_name FOR UPDATE;
+   -- open the file
+   DBMS_LOB.fileopen (src_file, DBMS_LOB.file_readonly);
+   -- determine length
+   lgh_file := DBMS_LOB.getlength (src_file);
+   -- read the file
+   DBMS_LOB.loadfromfile (dst_temp_file, src_file, lgh_file);
+   -- update the blob field
+   UPDATE YASH_INFO t SET t.BLOBFILE = dst_temp_file WHERE t.name = p_parameter_name;
+   -- close file
+   DBMS_LOB.fileclose (src_file);
+   COMMIT;
+END;
+/
+```
