@@ -115,3 +115,29 @@ BEGIN
 END;
 /
 ```
+
+----
+
+#### [JPublisher](https://docs.oracle.com/cd/B12037_01/java.101/b10983/intro.htm)
+
+
+This section illustrates a sample JPublisher translation of a simple object type. At this point, do not worry about the details of the code JPublisher generates. You can find more information about JPublisher input and output files, options, datatype mappings, and translation later in this chapter.
+
+Create the object type employee:
+```sql
+CREATE TYPE employee AS OBJECT
+(
+    name       VARCHAR2(30),
+    empno      INTEGER,
+    deptno     NUMBER,
+    hiredate   DATE,
+    salary     REAL
+);
+```
+
+The integer, number, and real types are all stored in the database as NUMBER types, but after translation, they have different representations in the Java program, based on your choice for the value of the -numbertypes option.
+
+ * [JPublisher Examples](https://docs.oracle.com/cd/B10501_01/java.920/a96658/sampcode.htm)
+ * [JPublisher Translations with Different Mappings](https://docs.oracle.com/cd/A87860_01/doc/java.817/a81357/sampcod1.htm)
+ * [Unmarshalling an XML document to Oracle Object Type using JAXB annotations](https://stackoverflow.com/q/18779057/5081877)
+ 
