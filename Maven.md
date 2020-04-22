@@ -6,12 +6,26 @@ Simply put, when we run a Maven build, all the dependencies of our project (jars
 C:\>mvn -version
 Apache Maven 3.6.3 (cecedd343002696d0abb50b32b541b8a6ba2883f)
 
-Manual Downladed file, adding to local repo ${userhome}/.m2/repository
-C:\mvn install:install-file "-Dfile=D:/Yash/jars/ojdbc5.jar" "-DgroupId=org.json" 
-"-DartifactId=json" "-Dversion=20180130" "-Dpackaging=jar" 
-
 Single file download From Cenral Repo:
-C:\mvn dependency:get -Dartifact=org.json:json:20180130
+C:\>mvn dependency:get -Dartifact=org.json:json:20180130
+```
+
+#### [Guide to naming conventions on groupId, artifactId, and version](http://maven.apache.org/guides/mini/guide-naming-conventions.html)
+ * **groupId** uniquely identifies your project across all projects. A group ID should follow Java's package name rules. This means it starts with a reversed domain name you control. For example, `org.apache.maven, org.apache.commons`
+ * **artifactId** is the name of the jar without version. If you created it, then you can choose whatever name you want with lowercase letters and no strange symbols. If it's a third party jar, you have to take the name of the jar as it's distributed. eg. `maven, commons-math`
+ * **version** if you distribute it, then you can choose any typical version with numbers and dots (1.0, 1.1, 1.0.1, ...). Don't use dates as they are usually associated with SNAPSHOT (nightly) builds. If it's a third party artifact, you have to use their version number whatever it is, and as strange as it can look. For example, `2.0, 2.0.1, 1.3.1`
+
+#### [Guide to installing 3rd party JARs](http://maven.apache.org/guides/mini/guide-3rd-party-jars-local.html)
+
+Although rarely, but sometimes you will have 3rd party JARs that you need to put in your local repository for use in your builds, since they don't exist in any public repository like Maven Central.
+
+```cmd
+mvn install:install-file -Dfile=<path-to-file> -DgroupId=<group-id> \
+    -DartifactId=<artifact-id> -Dversion=<version> -Dpackaging=<packaging>
+
+Manual Downladed file, adding to local repo ${userhome}/.m2/repository  `be.elia.nxpro.NXPROB2BClient`
+C:\>mvn install:install-file "-Dfile=D:/Yash/jars/ojdbc5.jar" "-DgroupId=org.json" 
+    "-DartifactId=json" "-Dversion=20180130" "-Dpackaging=jar" 
 ```
 
 > [StackPost](https://stackoverflow.com/a/25128266/5081877): Due to Oracle license restriction, there are no public repositories that provide ojdbc jar. You need to download it and install in your local repository. download it from [`ojdbc6.jar.zip 11.2.0`](http://www.java2s.com/Code/JarDownload/ojdbc6/ojdbc6.jar.zip)
