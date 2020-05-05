@@ -16,6 +16,8 @@
 	all
 ```
 
+> [Java Mail : **Cipher suite**](https://github.com/Yash-777/Java_Mail/wiki)
+
 > [protocols SSLv2Hello](https://tomcat.apache.org/tomcat-8.5-doc/config/http.html#SSL_Support_-_SSLHostConfig)
 Note that SSLv2Hello will be ignored for OpenSSL based secure connectors. If more than one protocol is specified for an OpenSSL based secure connector it will always support SSLv2Hello. If a single protocol is specified it will not support SSLv2Hello.
 
