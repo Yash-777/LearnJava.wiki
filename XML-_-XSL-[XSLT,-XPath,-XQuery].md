@@ -1,13 +1,26 @@
 An XSL file describes how to display an XML document of a given type
 XSL consists of the follwing
- * XSLT  - a language for transforming XML documents.
- * XPath - a language for navigating in XML documents.
- * XQuery - a language for querying XML documents.
+ * **XSLT**   - a language for transforming XML documents.
+ * **XPath**  - a language for navigating in XML documents.
+ * **XQuery** - a language for querying XML documents.
 
 #### XSL Transformer - XSLT <sup>[freeformatter.com](https://www.freeformatter.com/xsl-transformer.html)</sup>
 
 XSLT is used to transform XML document from one form to another form. XSLT uses Xpath to perform matching of nodes to perform these transformation . The result of applying XSLT to XML document could be an another XML document, HTML, text or any another document from technology prespective.
 
+```xml
+Structure of a XML Doc              Structure of a XSL Doc
+<?xml version="1.0"                 <?xml version="1.0"
+    encoding="ISO-8859-1"?>             encoding="ISO-8859-1"?>
+<?xml-stylesheet type="text/xsl"    <xsl:stylesheet version="1.0"
+    href="w3School.xsl" ?>              xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+                                    
+<root_element>                      <!-- Series of template that match items in the source
+  <chile_element>                   tree and define the content to placed in the result tree -->
+                                    <xsl:template match="/root_element">
+  </chile_element>                  
+</root_element>                     </xsl:template>
+```
 
 > XML with XSLT results Transformed XML <sup>[youtube](https://www.youtube.com/watch?v=BujLy71JY1k)</sup>
 
