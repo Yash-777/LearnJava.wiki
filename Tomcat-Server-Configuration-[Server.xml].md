@@ -1,5 +1,18 @@
 #### The HTTP Connector: SSL/TLS Configuration
 
+ * [Tomcat container managed security](https://github.com/Yash-777/SteamingServlet/wiki/Tomcat-container-managed-security)
+ * [Self signed certificates for the TLS communication](https://github.com/Yash-777/Java_Mail/wiki/Setup-Unlimited-Strength-Jurisdiction-Policy-Files) [`Java Cryptography Extension (JCE) provider`](https://docs.oracle.com/cd/E19830-01/819-4712/ablsc/index.html)
+
+#### [Java Platform, Standard Edition Security Developer’s Guide](https://docs.oracle.com/javase/9/security/java-secure-socket-extension-jsse-reference-guide.htm#JSSEC-GUID-93DEEE16-0B70-40E5-BBE7-55C3FD432345)
+
+Secure Sockets Layer (SSL) Protocol Overview
+
+| TCP/IP Layer	| Protocol |
+| :-- | :-- |
+| Application Layer	| HTTP, NNTP, Telnet, FTP, and so on |
+| Secure Sockets Layer | SSL |
+| Transport Layer | TCP |
+| Internet Layer | IP |
 
  * http://tomcat.apache.org/tomcat-7.0-doc/config/http.html#SSL_Support
  * https://tomcat.apache.org/tomcat-8.5-doc/ssl-howto.html
