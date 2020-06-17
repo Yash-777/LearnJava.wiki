@@ -140,4 +140,81 @@ The integer, number, and real types are all stored in the database as NUMBER typ
  * [JPublisher Examples](https://docs.oracle.com/cd/B10501_01/java.920/a96658/sampcode.htm)
  * [JPublisher Translations with Different Mappings](https://docs.oracle.com/cd/A87860_01/doc/java.817/a81357/sampcod1.htm)
  * [Unmarshalling an XML document to Oracle Object Type using JAXB annotations](https://stackoverflow.com/q/18779057/5081877)
+
+------------
+
+#### [Oracle / PLSQL: Creating a View](https://docs.oracle.com/cd/B19306_01/server.102/b14200/statements_8004.htm#i2102873):
+
+```sql
+CREATE OR REPLACE FORCE EDITIONABLE VIEW emp_view AS 
+   SELECT last_name, salary*12 annual_salary
+   FROM employees 
+   WHERE department_id = 20;
+   
+DROP VIEW "emp_view";
+```
+
+> [What is a VIEW in Oracle?](https://www.techonthenet.com/oracle/views.php#:~:text=The%20syntax%20for%20the%20DROP,that%20you%20wish%20to%20drop.)
+An Oracle VIEW, in essence, is a virtual table that does not physically exist. Rather, it is created by a query joining one or more tables.
+
+#### [Granting Object Privileges](https://docs.oracle.com/cd/B19306_01/server.102/b14200/statements_9013.htm)
+
+Use the GRANT statement to grant:
+ * System privileges to users and roles.
+
+ * CREATE USER and CREATE ROLE for definitions of local, global, and external privileges
+ * Oracle Database Security Guide for information about other authorization methods and for information about [privileges](https://docs.oracle.com/cd/B19306_01/network.102/b14266/authoriz.htm#DBSEG124)
+    <br />There are six major categories of privileges, some with significant subcategories:
+	 * System, Schema Object, Table, View, Procedure, Type Privileges
+ * REVOKE for information on revoking grants
+
+
+
+```sql
+SQL>GRANT GRANT ANY OBJECT PRIVILEGE TO u1; 
+SQL> CONNECT u1/u1 
+Connected. 
+SQL> GRANT SELECT ON scott.t2 TO u2; 
+SQL> SELECT GRANTEE, OWNER, GRANTOR, PRIVILEGE, GRANTABLE FROM DBA_TAB_PRIVS 
+ WHERE TABLE_NAME = 'employees'; 
+
+GRANTEE                        OWNER 
+------------------------------ ------------------------------ 
+GRANTOR                        PRIVILEGE                                GRA 
+------------------------------ ---------------------------------------- --- 
+U2                             SCOTT 
+SCOTT                          SELECT                                   NO  
+```
+
+We can only 'execute' Functions/Procedures, Views are handled like tables. <sup>[StackPost ORA-02204](https://stackoverflow.com/a/4920758/5081877)</sup>
+
+
+```sql
+GRANT SELECT on "PMC_TDT_V_APLICACION_EMAIL" to "PMC_TDT_ROL_USR";
+
+GRANT EXECUTE ON SCHEMA.DB_Object_NAME    TO "USER_ROLE";
+
+GRANT DEBUG   ON SCHEMA.PACKAGE_NAME TO "USER_ROLE";
+GRANT EXECUTE ON SCHEMA.PACKAGE_NAME TO "USER_ROLE";
+
+-- ORA-02204: ALTER, INDEX and EXECUTE not allowed for views
+GRANT SELECT  ON SCHEMA.VIEW_NAME TO "USER_ROLE";
+```
+
+------
+
+> [How do I get textual contents from BLOB in Oracle SQL](https://stackoverflow.com/a/59753405/5081877)
+
+Note: This is because, Oracle will not be able to handle the conversion of BLOB that is more than length 2000.
+
+```sql
+SELECT utl_raw.cast_to_varchar2(dbms_lob.substr(<YOUR_BLOB_FIELD>,2000,1)) as Blob2000Chars FROM <YOUR_TABLE>;
+
+CREATE OR REPLACE FORCE EDITIONABLE VIEW <YOUR_TABLE_VIEW> ("Blob2000Chars", "ID")
+AS
+  SELECT
+	UTL_RAW.CAST_TO_VARCHAR2(DBMS_LOB.SUBSTR(<YOUR_BLOB_FIELD>,2000,1)) as Blob2000Chars, ID
+  FROM <YOUR_TABLE> where FILE_TYPE = 'xml'; -- txt,xml,
+```
+
  
