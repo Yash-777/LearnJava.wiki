@@ -217,4 +217,87 @@ AS
   FROM <YOUR_TABLE> where FILE_TYPE = 'xml'; -- txt,xml,
 ```
 
+----
+
+#### [XMLTable](https://docs.oracle.com/cd/B19306_01/server.102/b14200/functions228.htm)
+
+> SQL [XMLTable with multiple namespaces](https://community.oracle.com/thread/2381998)
  
+```sql
+select x.* from
+(select xmltype('<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+   <s:Body>
+      <GetGeoLocationIDByWellTagIDResponse xmlns="http://tempuri.org/">
+         <GetGeoLocationIDByWellTagIDResult xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+            <a:int>9110910</a:int>
+         </GetGeoLocationIDByWellTagIDResult>
+      </GetGeoLocationIDByWellTagIDResponse>
+   </s:Body>
+</s:Envelope>') xml from dual) t,
+xmltable(
+ xmlnamespaces (
+ 'http://tempuri.org/' as "e",
+ 'http://schemas.microsoft.com/2003/10/Serialization/Arrays' as "a"
+ , 'http://schemas.xmlsoap.org/soap/envelope/' as "s"
+ ,default 'http://tempuri.org/'
+ ),
+ --'//e:GetGeoLocationIDByWellTagIDResponse/a:GetGeoLocationIDByWellTagIDResult'
+ 's:Envelope/s:Body/GetGeoLocationIDByWellTagIDResponse/GetGeoLocationIDByWellTagIDResult'
+ passing t.xml
+ columns loc_id number
+ path 'a:int'
+) x;
+
+-- Sample
+
+select x.* from
+(select xmltype('<Acknowledgement_MarketDocument xmlns="urn:iec62325.351:tc57wg16:451-1:acknowledgementdocument:8:0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <mRID>XXXXXXXXXXXXXXX</mRID>
+   <createdDateTime>2020-06-22T06:53:56Z</createdDateTime>
+   <sender_MarketParticipant.mRID codingScheme="A01">XXXXXXXXXXXXXXX</sender_MarketParticipant.mRID>
+   <sender_MarketParticipant.marketRole.type>A04</sender_MarketParticipant.marketRole.type>
+   <receiver_MarketParticipant.mRID codingScheme="A01">XXXXXXXXXXXXXXX</receiver_MarketParticipant.mRID>
+   <receiver_MarketParticipant.marketRole.type>A08</receiver_MarketParticipant.marketRole.type>
+   <received_MarketDocument.mRID>XXXXXXXXXXXXXXX</received_MarketDocument.mRID>
+   <received_MarketDocument.revisionNumber>3</received_MarketDocument.revisionNumber>
+   <received_MarketDocument.type>A01</received_MarketDocument.type>
+   <received_MarketDocument.process.processType>A01</received_MarketDocument.process.processType>
+   <Rejected_TimeSeries>
+      <mRID>1</mRID>
+      <version>1</version>
+      <Reason>
+         <code>Z50</code>
+         <text>A nomination for this date and contract number with version "1" has already been received</text>
+      </Reason>
+   </Rejected_TimeSeries>
+   <Reason>
+      <code>A03</code>
+      <text>Message partially accepted</text>
+   </Reason>
+   <Reason>
+      <code>A01</code>
+      <text>Message fully accepted</text>
+   </Reason>
+</Acknowledgement_MarketDocument>') xml from dual) t,
+xmltable(
+  xmlnamespaces (default 'urn:iec62325.351:tc57wg16:451-1:acknowledgementdocument:8:0'),
+  '/Acknowledgement_MarketDocument/Reason'
+  passing XMLtype ( REPLACE( REPLACE(t.xml, '<?xml version','<!--<?xml version'), '?>','?>-->') )
+  columns
+    POSITION FOR ordinality,
+    codes    VARCHAR2(10 CHAR)  path '//code',
+    codeText VARCHAR2(100 CHAR) path '//text'
+ -- path '//Reason[last][substring(code,1,1)="A"]'
+ -- path '//Reason/code' -- ORA-19279: XPTY0004 - XQuery dynamic type mismatch: expected singleton sequence - got multi-item sequence
+ -- path '//Acknowledgement_MarketDocument/Reason/code'
+) x;
+```
+ * [ORA-19279: XPTY0004](https://stackoverflow.com/questions/42391595/ora-19279-xpty0004-xquery-dynamic-type-mismatch-expected-singleton-sequence)
+ * [XMLTABLE : Convert XML Data into Rows and Columns using SQL](https://oracle-base.com/articles/misc/xmltable-convert-xml-data-into-rows-and-columns-using-sql)
+
+>  PL/SQL XMLTable [stackoverflow.com](https://stackoverflow.com/q/22219076/5081877)
+
+
+```sql
+
+```
