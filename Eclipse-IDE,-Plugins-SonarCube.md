@@ -3,6 +3,41 @@ _Eclipse IDE for [Java EE](http://www.eclipse.org/downloads/packages/eclipse-ide
 
 ---
 
+#### Eclipse Plugins
+
+> Sonar Qube <sup>[My Git Wiki](https://github.com/Yash-777/sonar-java/wiki)</sup>, making Code Analyzers - Quality software comes from quality code
+
+> [FindBugs](https://marketplace.eclipse.org/content/findbugs-eclipse-plugin)
+
+FindBugs (as a project) is dead, but development continues under a new name: SpotBugs.
+
+[How to run Findbugs in eclipse?](https://www.vogella.com/tutorials/Findbugs/article.html#:~:text=3.3.-,Configure%20automatic%20FindBugs%20run,Select%20FindBugs%20Run%20automatically.)
+Configure automatic FindBugs run. You can configure that FindBugs should run automatically for a selected project. For this right-click on a project and select Properties from the popup menu. Select FindBugs Run automatically.
+
+> [SpotBugs](https://marketplace.eclipse.org/content/spotbugs-eclipse-plugin)
+SpotBugs is a program which uses static analysis to look for bugs in Java code. SpotBugs is open source (LGPL).
+
+> [PMD Automated Code Review](https://eclipse-pmd.github.io/)
+
+[PMD](https://pmd.github.io/latest/pmd_userdocs_tools.html) is a source code analyzer. It finds common programming flaws like unused variables, empty catch blocks, unnecessary object creation, and so forth. It supports Java, JavaScript, Salesforce.com Apex and Visualforce, PLSQL, Apache Velocity, XML, XSL.
+
+Additionally it includes CPD, the copy-paste-detector. CPD finds duplicated code in Java, C, C++, C#, Groovy, PHP, Ruby, Fortran, JavaScript, PLSQL, Apache Velocity, Scala, Objective C, Matlab, Python, Go, Swift and Salesforce.com Apex and Visualforce.
+
+Activate
+Use the property dialog of your project(s) to activate eclipse-pmd.
+
+If you don't already have a PMD rule set then [create a new one](https://pmd.github.io/pmd-6.25.0/pmd_userdocs_making_rulesets.html).
+Open the property dialog of your project.
+Select the PMD property page.
+Check the Enable PMD for this project checkbox.
+Add one or more rule sets by clicking the Add... button.
+Close the property dialog. Your project will now be analysed by PMD.
+If you have another project where you want to activate eclipse-pmd, continue with step 2.
+
+ * [Java Rules](https://pmd.github.io/latest/pmd_rules_java.html) 
+
+---
+
 ### _**`To pick the latest modified project name in eclipse, By eclipse server Runtime.`**_
 
 _Note: Select project and press **`CTRL + SHIFT + R`** to open Resource and search for files._
