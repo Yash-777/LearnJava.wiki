@@ -114,9 +114,12 @@ Online UML Diagram Tool:
 
 ----
 
-<img height="25px" src="https://www.diffchecker.com/static/images/logo.png">
+<img height="25px" src="https://www.diffchecker.com/static/images/logo-v3.png"> Diff Checker <img height="50px" src="https://www.diffchecker.com/static/images/text@2x.png"> is an online diff tool to compare text differences between two text files.
 
-Diff Checker is an online diff tool to compare text differences between two text files.
+
+
+
+---
 
 <img height="65px" src="https://www.inetsoftware.de/_media/teaser-files/pdfc/pdfc-7/pdfc-website-teaser_01.jpg?w=850&amp;h=187&amp;tok=ba1692">
 
@@ -138,3 +141,8 @@ DiffNow(TM) lets you compare text files, documents, binary files, and archives u
 
  * [7-Zip](https://www.7-zip.org/) <img width="110" height="63" src="https://www.7-zip.org/7ziplogo.png" alt="7-Zip" border="0">
  * [Beyond Compare](https://www.scootersoftware.com/download.php)
+
+
+----
+
+> <img src="https://www.onlinedoctranslator.com/resources/img/logo-icons.svg" alt="" width="28px" height="28px"> [DocTranslator](https://www.onlinedoctranslator.com/en/)
