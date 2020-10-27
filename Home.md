@@ -139,10 +139,21 @@ Online UML Diagram Tool:
 
 ----
 
-<img height="25px" src="https://www.diffchecker.com/static/images/logo-v3.png"> Diff Checker <img height="50px" src="https://www.diffchecker.com/static/images/text@2x.png"> is an online diff tool to compare text differences between two text files.
+#### Text Compare
+
+Check text uniqueness, compare two texts and show the difference between them in user-friendly view.
+
+ * <img height="25px" src="https://copyleaks.com/assets/images/desktop/square-logo.svg"> [**CopyLeaks**](https://copyleaks.com/text-compar)
+<br />You can now compare two text documents by using the online text compare application. The content that you want to compare can be in different formats, and you get to see the highlighted difference in results within seconds. Now you can know what exactly has been poorly paraphrased, or worse copied between two texts. With our text comparison tool, you can easily check for similarities between two different files.
+
+ * [Text Compare!](https://text-compare.com/)<br />Text Compare! is an online diff tool that can find the difference between two text documents. Just paste and compare.
+ * <img height="25px" src="https://www.diffchecker.com/static/images/logo-v3.png"> Diff Checker <img height="30px" src="https://www.diffchecker.com/static/images/text@2x.png"> is an online diff tool to compare text differences between two text files.
 
 
+#### XML, JSON, SQL, HTML Formatter and Validators online:
 
+ * [FreeFormatter.com](https://www.freeformatter.com/xml-formatter.html) formatter with 2,3,4 spaces on Indentation levels.
+ * ![](https://www.liquid-technologies.com/Content/images/liquid-logo.png) [liquid-technologies](https://www.liquid-technologies.com/online-xml-validator) Online XML, JSON Validator (Well formed)
 
 ---
 
