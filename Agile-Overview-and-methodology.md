@@ -1,4 +1,5 @@
 ```
+
 Manage the flow of work
 •Lead Time
 	–Time for a task to move from “Backlog” to “Done”
@@ -15,15 +16,30 @@ Manage the flow of work
 	–Process: Record every instance of WIP limit breach, retrospect and revisit WIP limit once in every two weeks
 
 
-Applicable•Incoming work is continuous•Can respond to changes faster than scrum•Dynamic prioritization
-Not applicable•Tasks are prone to research or task effort cannot be estimated•Tasks evolve and scope is not defined•Too much dependency between tasks•If all the items across work stages need to be collated then only deployed
-
+Applicable
+•Incoming work is continuous
+•Can respond to changes faster than scrum
+•Dynamic prioritization
+Not applicable
+•Tasks are prone to research or task effort cannot be estimated
+•Tasks evolve and scope is not defined
+•Too much dependency between tasks
+•If all the items across work stages need to be collated then only deployed
 
 Fitment in projects
-•Production support projects•Ticket based systems•IT operations •DevOps•SAFe framework
+•Production support projects
+•Ticket based systems
+•IT operations 
+•DevOps
+•SAFe framework
 
 Benefits of using Kanban
-•Enhanced quality of work•Faster turnaround of work requests•Identification and elimination of bottlenecks•Reduced queue time•Improved teamwork•Reduction of wasted effort
+•Enhanced quality of work
+•Faster turnaround of work requests
+•Identification and elimination of bottlenecks
+•Reduced queue time
+•Improved teamwork
+•Reduction of wasted effort
 
 As Edward Demmingssays “ A bad system will beat a good person every time”. Kanban can be used to improve the system so that the team delivery with a balanced workflow
 
@@ -52,21 +68,7 @@ https://www.scaledagileframework.com/
 
 Agile Teams: Business | Dev | Opps | Support
 
-Kanban (referred in software engineering space) originated from ‘kanban’, a workflow mechanism adapted in Lean manufacturing and the Toyota Production System. It is a signal (visual card) from a downstream entity (person/team/system) to an upstream entity. It tells the upstream entity two things:
 
-The downstream entity has completed something by consuming an input provided by upstream entity
-
-Therefore, the upstream entity should produce a replacement input for the downstream entity for the production to continue
-
-To make this possible, the following principles are followed.
-
-The work is split into multiple stages
-
-Minimize idle inventory for lack of warehouse space
-
-On demand production (as mentioned above)
-
-These principles were found to be useful in software engineering where the tasks can be akin to the assembly line in a manufacturing domain, smoothly flowing from one workstage to another towards completion.  These principles were therefore adopted by the software engineering industry.
 
 
 
