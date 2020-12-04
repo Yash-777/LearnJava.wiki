@@ -1,5 +1,17 @@
 #### [XSL Transformer - XSLT](https://github.com/Yash-777/LearnJava/wiki/XML-_-XSL-%5BXSLT,-XPath,-XQuery%5D)
 
+> [Change language of Excel numbers](https://superuser.com/a/1208511/559653)
+
+**1st (only changes in Excel)** 
+
+- In Excel go to **File** - **Options** - **Advanced**
+- Under **Editing Options** uncheck **Use system separators** and set your own.
+
+**2nd Option**
+
+ - From **Start** button search for **Region** settings.
+ - In the new window, under **Formats** tab change to English then press OK.
+
 -----
 
 #### The Apache™ FOP Project <sup>[`xmlgraphics/fop/trunk`](http://svn.apache.org/viewvc/xmlgraphics/fop/trunk/fop/)</sup>
