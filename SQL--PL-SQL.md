@@ -55,7 +55,7 @@ DBMS_OUTPUT.put_line('Date1:' || v_start_date_of_mont || ', Date2:' || v_end_dat
         v_End_Date_CET := v_End_Date_UTC  - 1/24;
         DBMS_OUTPUT.put_line ('Change end-hour to 2nd hour by -1 hour: ' || v_End_Date_CET);
         
-        SELECT timezoneConverter(v_End_Date_CET, 'UTC', 'CET') into v_DayLight_Date_CET FROM dual;
+        SELECT timezoneConverter(v_End_Date_CET, 'CET', 'UTC') into v_DayLight_Date_CET FROM dual;
         DBMS_OUTPUT.put_line ('v_DayLight_Date_CET End 2nd hour : ' || v_DayLight_Date_CET);
         
         IF (v_DayLight_Date_CET is NULL) then
@@ -69,7 +69,7 @@ DBMS_OUTPUT.put_line('Date1:' || v_start_date_of_mont || ', Date2:' || v_end_dat
         v_Start_Date_CET := v_Start_Date_UTC  - 1/24;
         DBMS_OUTPUT.put_line ('Change first-hour to 2nd hour by -1 hour: ' || v_Start_Date_CET);
         
-        SELECT timezoneConverter(v_Start_Date_CET, 'UTC', 'CET') into v_DayLight_Date_CET FROM dual;
+        SELECT timezoneConverter(v_Start_Date_CET, 'CET', 'UTC') into v_DayLight_Date_CET FROM dual;
         DBMS_OUTPUT.put_line ('v_DayLight_Date_CET Start 2nd hour : ' || v_DayLight_Date_CET);
         
         IF (v_DayLight_Date_CET is NULL) then
@@ -134,9 +134,9 @@ CET Short Month March - Last Sunday 29
 H1:01, H2:03
 Change end-hour to 2nd hour by -1 hour:: 29-MAR-2020 03:50:00
 Change end-hour to 2nd hour by -1 hour: 29-MAR-2020 02:50:00
-v_DayLight_Date_CET End 2nd hour : 29-MAR-2020 04:50:00
+v_DayLight_Date_CET End 2nd hour : 
 v_Start_Date_CET:29-MAR-2020 01:01:00, v_End_Date_CET:29-MAR-2020 02:50:00
-v_Return = 0
+v_Return = 1
 
 Year1:2020, Year2:2020
 Month1:03, Month2:03
@@ -146,9 +146,9 @@ CET Short Month March - Last Sunday 29
 H1:03, H2:03
 Change first-hour to 2nd hour by -1 hour:: 29-MAR-2020 03:15:00
 Change first-hour to 2nd hour by -1 hour: 29-MAR-2020 02:15:00
-v_DayLight_Date_CET Start 2nd hour : 29-MAR-2020 04:15:00
+v_DayLight_Date_CET Start 2nd hour : 
 v_Start_Date_CET:29-MAR-2020 02:15:00, v_End_Date_CET:29-MAR-2020 03:00:00
-v_Return = 0
+v_Return = 1
 ```
 
 #### Oracle Basics
