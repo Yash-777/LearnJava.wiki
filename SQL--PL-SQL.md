@@ -7,27 +7,21 @@
 | 1,2 |	1,2 -> 1,3 | 1,3 -> 3,5 | 3,5 |
 | 2,3 | 2,3 -> 3,3 | 3,3 -> 5,5	| 5,5 |
 
+[timezoneConverter()](https://stackoverflow.com/a/65395441/5081877)
 
 ```sql
 --,v_Start_Date_CET out date, v_End_Date_CET out date)
 --set serveroutput on; -- View -> Dbms Output : set serveroutput on 
-create or replace FUNCTION ShortDays_Interval(v_Start_Date_UTC in date, v_End_Date_UTC in date)
-	return number AS
+create or replace FUNCTION ShortDay_Interval(v_Start_Date_UTC in date, v_End_Date_UTC in date)
+    return number AS
 retcode number := 1;
 
-v_start_month VARCHAR2 (10); -- VARCHAR2 (10), CHAR (2)
-v_end_month VARCHAR2 (10);
+v_start_month VARCHAR2 (10);  v_end_month VARCHAR2 (10);
 v_last_sunday_date VARCHAR2 (10);
-v_start_date_of_mont VARCHAR2 (10); -- https://stackoverflow.com/questions/17531100/oracle-sql-get-last-sunday-and-last-saturday
-v_end_date_of_mont VARCHAR2 (10);
-
-v_start_year VARCHAR2 (10);
-v_end_year VARCHAR2 (10);
-
-v_start_hour VARCHAR2 (10);
-v_end_hour VARCHAR2 (10);
-
-v_Start_Date_CET date; v_End_Date_CET date;
+v_start_date_of_mont VARCHAR2 (10); v_end_date_of_mont VARCHAR2 (10);
+v_start_year VARCHAR2 (10); v_end_year VARCHAR2 (10);
+v_start_hour VARCHAR2 (10); v_end_hour VARCHAR2 (10);
+v_Start_Date_CET date; v_End_Date_CET date; v_DayLight_Date_CET date;
 BEGIN
 v_Start_Date_CET := v_Start_Date_UTC;
 v_End_Date_CET := v_End_Date_UTC;
@@ -40,9 +34,7 @@ DBMS_OUTPUT.put_line('Year1:' || v_start_year || ', Year2:' || v_end_year );
 DBMS_OUTPUT.put_line('Month1:' || v_start_month || ', Month2:' || v_end_month );
 
 -- Month = March(3)
--- Hours Range = 1,3 and StartHour1 + 1hr = 3hr then short day or StartHour1+1 = date to CET leads to null then change endHour = 2hr
--- Hours Range = 3,3 and StartHour3 = endHour3 and startHour-1date convert to CET leads to null then chage startHour = 2hr
-IF (v_start_month = '03' AND v_start_month = v_end_month) -- Check Year also
+IF ( (v_start_month = '03' AND v_start_month = v_end_month) AND (v_start_year = v_end_year) ) -- Check Year also
   THEN
     DBMS_OUTPUT.put_line ('CET Short Month March');   
     
@@ -56,32 +48,50 @@ DBMS_OUTPUT.put_line('Date1:' || v_start_date_of_mont || ', Date2:' || v_end_dat
       
       v_start_hour := to_char(v_Start_Date_UTC, 'HH24');
       v_end_hour := to_char(v_End_Date_UTC, 'HH24');
-  DBMS_OUTPUT.put_line('H1:' || v_start_hour || ', H2:' || v_end_hour );
+      DBMS_OUTPUT.put_line('H1:' || v_start_hour || ', H2:' || v_end_hour );
+      
       IF (v_start_hour = '01' AND v_end_hour = '03') then
-
-  DBMS_OUTPUT.put_line ('Change end-hour to 2nd hour :: ' || v_End_Date_CET);
-  v_End_Date_CET := v_Start_Date_UTC  + 1/24; -- https://stackoverflow.com/a/26510099/5081877
-  DBMS_OUTPUT.put_line ('Change end-hour to 2nd hour : ' || v_End_Date_CET);
-
+        DBMS_OUTPUT.put_line ('Change end-hour to 2nd hour by -1 hour:: ' || v_End_Date_CET);
+        v_End_Date_CET := v_End_Date_UTC  - 1/24;
+        DBMS_OUTPUT.put_line ('Change end-hour to 2nd hour by -1 hour: ' || v_End_Date_CET);
+        
+        SELECT timezoneConverter(v_End_Date_CET, 'UTC', 'CET') into v_DayLight_Date_CET FROM dual;
+        DBMS_OUTPUT.put_line ('v_DayLight_Date_CET End 2nd hour : ' || v_DayLight_Date_CET);
+        
+        IF (v_DayLight_Date_CET is NULL) then
+            retcode := 1;
+        ELSE
+            retcode := 0;
+        END IF;
+        
       ELSIF (v_start_hour = '03' AND v_end_hour = '03') then
-       DBMS_OUTPUT.put_line ('Change first-hour to 2nd hour :: ' || v_Start_Date_CET);
- v_Start_Date_CET := v_Start_Date_UTC  - 1/24;
- DBMS_OUTPUT.put_line ('Change first-hour to 2nd hour : ' || v_Start_Date_CET);
+        DBMS_OUTPUT.put_line ('Change first-hour to 2nd hour by -1 hour:: ' || v_Start_Date_CET);
+        v_Start_Date_CET := v_Start_Date_UTC  - 1/24;
+        DBMS_OUTPUT.put_line ('Change first-hour to 2nd hour by -1 hour: ' || v_Start_Date_CET);
+        
+        SELECT timezoneConverter(v_Start_Date_CET, 'UTC', 'CET') into v_DayLight_Date_CET FROM dual;
+        DBMS_OUTPUT.put_line ('v_DayLight_Date_CET Start 2nd hour : ' || v_DayLight_Date_CET);
+        
+        IF (v_DayLight_Date_CET is NULL) then
+            retcode := 1;
+        ELSE
+            retcode := 0;
+        END IF;
+        
       ELSE 
-
+     
       DBMS_OUTPUT.put_line ('No change in Hours');
       END IF;
       
     ELSE
       DBMS_OUTPUT.put_line ('CET Short Month March - Last Sunday is ' || v_last_sunday_date);
     END IF;
-    
+  
   ELSE
     DBMS_OUTPUT.put_line ('Not Equal');
   END IF;
 
-  DBMS_OUTPUT.put_line('v_Start_Date_CET:' || v_Start_Date_CET || ', v_End_Date_CET:' || v_End_Date_CET );
-      
+DBMS_OUTPUT.put_line('v_Start_Date_CET:' || v_Start_Date_CET || ', v_End_Date_CET:' || v_End_Date_CET ); 
     RETURN retcode;
 EXCEPTION
 when others then
@@ -101,25 +111,51 @@ DECLARE
 BEGIN
   D1 := to_date('2020-03-29T01:01Z', 'yyyy-mm-dd"T"hh24:mi"Z"'); -- 1,3 -> 1,2
   D2 := to_date('2020-03-29T03:50Z', 'yyyy-mm-dd"T"hh24:mi"Z"');
-  D3 := to_date('2020-03-29T03:00Z', 'yyyy-mm-dd"T"hh24:mi"Z"'); -- 3,3 -> 2,3 CET
+  D3 := to_date('2020-03-29T03:15Z', 'yyyy-mm-dd"T"hh24:mi"Z"'); -- 3,3 -> 2,3 CET
   D4 := to_date('2020-03-29T03:00Z', 'yyyy-mm-dd"T"hh24:mi"Z"'); -- 3,3 -> 2,3 CET
 
-  v_Return := ShortDays_Interval(v_Start_Date_UTC => D1, v_End_Date_UTC => D2 );
+  v_Return := ShortDay_Interval(v_Start_Date_UTC => D1, v_End_Date_UTC => D2 );
   DBMS_OUTPUT.PUT_LINE('v_Return = ' || v_Return);
   
-  v_Return := ShortDays_Interval(v_Start_Date_UTC => D3, v_End_Date_UTC => D4 );
+  v_Return := ShortDay_Interval(v_Start_Date_UTC => D3, v_End_Date_UTC => D4 );
   DBMS_OUTPUT.PUT_LINE('v_Return = ' || v_Return);
   
   DBMS_OUTPUT.put_line (UPPER (l_company_name));
 END;
 ```
 
+Log Output:
+```
+Year1:2020, Year2:2020
+Month1:03, Month2:03
+CET Short Month March
+Date1:29, Date2:29, Months Last Sunday:29
+CET Short Month March - Last Sunday 29
+H1:01, H2:03
+Change end-hour to 2nd hour by -1 hour:: 29-MAR-2020 03:50:00
+Change end-hour to 2nd hour by -1 hour: 29-MAR-2020 02:50:00
+v_DayLight_Date_CET End 2nd hour : 29-MAR-2020 04:50:00
+v_Start_Date_CET:29-MAR-2020 01:01:00, v_End_Date_CET:29-MAR-2020 02:50:00
+v_Return = 0
+
+Year1:2020, Year2:2020
+Month1:03, Month2:03
+CET Short Month March
+Date1:29, Date2:29, Months Last Sunday:29
+CET Short Month March - Last Sunday 29
+H1:03, H2:03
+Change first-hour to 2nd hour by -1 hour:: 29-MAR-2020 03:15:00
+Change first-hour to 2nd hour by -1 hour: 29-MAR-2020 02:15:00
+v_DayLight_Date_CET Start 2nd hour : 29-MAR-2020 04:15:00
+v_Start_Date_CET:29-MAR-2020 02:15:00, v_End_Date_CET:29-MAR-2020 03:00:00
+v_Return = 0
+```
 
 #### Oracle Basics
 
 ```sql
 alter session set nls_date_format = 'DD-MON-YYYY HH24:MI:SS';
--- ORA-01810: format code appears twice :: MM is for month, MI is for minute
+-- ORA-01810: format code appears twice:: MM is for a month, MI is for a minute
 
 -- DB_Name/SERVICE NAME/instance_name [XE]
 -- https://docs.oracle.com/cd/B12037_01/java.101/b10979/urls.htm
