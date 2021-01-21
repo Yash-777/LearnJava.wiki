@@ -178,6 +178,7 @@ DiffNow(TM) lets you compare text files, documents, binary files, and archives u
  * [7-Zip](https://www.7-zip.org/) <img width="110" height="63" src="https://www.7-zip.org/7ziplogo.png" alt="7-Zip" border="0">
  * [Beyond Compare](https://www.scootersoftware.com/download.php)
 
+ * <img src="https://winscp-static-746341.c.cdn77.org/assets/images/logos/logo.png?v=6530" width="55" height="54" alt="">  [WinSCP](https://winscp.net/eng/index.php) is a popular SFTP client and FTP client for Microsoft Windows!, [Configuration Storage Import/Export](https://winscp.net/eng/docs/config#import) `WinSCP.ini`.
 
 ----
 
