@@ -202,3 +202,71 @@ public static void xsl(String inFilename, String outFilename, String xslFilename
   </bb>
 </a>
 ```
+
+----
+
+XML Input:
+
+```xml
+<Employee>
+ <name sirname="M">Yash</name>
+ <age>30</age>
+ <dob>20/Aug/1900</dob>
+ <gender>Male</gender>
+</Employee>
+```
+
+XSL Input:
+
+```xml
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"  exclude-result-prefixes="xsl">
+  <xsl:output method="xml" encoding="UTF-8" indent="yes" />
+
+  <xsl:template match="/">
+    <xsl:apply-templates/>
+  </xsl:template>
+
+  <xsl:template match="Employee">
+    <xsl:variable name="sameMonth" select="Aug"/>
+    <Employee>
+    <xsl:attribute name="level">1/Jr Dev</xsl:attribute>
+      
+      <name>
+        <xsl:attribute name="first"> <xsl:value-of select="name/text()" />   </xsl:attribute>
+        <xsl:attribute name="last">  <xsl:value-of select="name/@sirname" /> </xsl:attribute>
+      </name>
+      <age v="{age/text()}"/>
+      <dob>
+        <xsl:attribute name="date"> <xsl:value-of select="substring-before(dob/text(),'/')" />   </xsl:attribute>
+        <xsl:attribute name="month"> <xsl:value-of select="(substring-before(substring-after(dob/text(),'/'), '/'))" />   </xsl:attribute>
+        <xsl:attribute name="year"> <xsl:value-of select="(substring-after(substring-after(dob/text(),'/'), '/'))" />   </xsl:attribute>
+        <xsl:attribute name="text"> <xsl:value-of select="dob/text()" />   </xsl:attribute>
+      </dob>
+      
+      <xsl:choose>
+       <xsl:when test="(substring-before(substring-after(dob/text(),'/'), '/')) = 'Aug'">
+         <samemonth> true </samemonth>
+       </xsl:when>
+       <xsl:otherwise>
+        <samemonth> false </samemonth>
+       </xsl:otherwise>
+       </xsl:choose>
+       
+      <xsl:if test="number((substring-before(dob/text(),'/')))  &gt;= 20">
+        <sameDay> true </sameDay>
+      </xsl:if>
+    </Employee>
+  </xsl:template>
+</xsl:stylesheet>
+```
+Transformed XML:
+
+```xml
+<Employee level="1/Jr Dev">
+  <name first="Yash" last="M"/>
+  <age v="30"/>
+  <dob date="20" month="Aug" year="1900" text="20/Aug/1900"/>
+  <samemonth> true </samemonth>
+  <sameDay> true </sameDay>
+</Employee>
+```
