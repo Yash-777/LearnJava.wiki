@@ -1,3 +1,23 @@
+---
+
+> <img src="https://winscp-static-746341.c.cdn77.org/assets/images/logos/logo.png?v=6530" width="55" height="54" alt=""> [WinSCP-5](https://winscp.net/download/WinSCP-5.17.10-Setup.exe) and [PuTTY](https://www.putty.org/)<sup>[Zip files](https://the.earth.li/~sgtatham/putty/0.74/)</sup>
+
+WinSCP is a popular SFTP client and FTP client for Microsoft Windows!, [Configuration Storage Import/Export](https://winscp.net/eng/docs/config#import) `WinSCP.ini`.
+
+PuTTY is a free (MIT-licensed) Windows Telnet and SSH client. [PuTTY Session Configuration](https://winscp.net/eng/docs/integration_putty#:~:text=If%20WinSCP%20cannot%20find%20the,(if%20known)%20to%20PuTTY.). `Tools > Preferences... > Integration - Applications > ...`
+
+The [Applications Integration Page](https://winscp.net/eng/docs/ui_pref_integration_app) (Preferences Dialog)
+
+![](https://winscp-static-746341.c.cdn77.org/data/media/screenshots/pref_integration_app.png?v=6593)
+
+---
+
+> [TortoiseSVN](https://tortoisesvn.net/)
+
+TortoiseSVN is a really easy to use `Revision control / version control / source control` software for Windows. It is based on Apache™ Subversion (SVN)®; TortoiseSVN provides a nice and easy user interface for Subversion.
+
+-----
+
  * [Native Memory Tracking](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr007.html)
  * [native heap memory and java heap memory](https://developer.ibm.com/answers/questions/235834/what-is-the-difference-between-native-heap-memory/)
  * [off-heap, native heap, direct memory and native memory](https://stackoverflow.com/a/30622973/5081877)
@@ -178,7 +198,7 @@ DiffNow(TM) lets you compare text files, documents, binary files, and archives u
  * [7-Zip](https://www.7-zip.org/) <img width="110" height="63" src="https://www.7-zip.org/7ziplogo.png" alt="7-Zip" border="0">
  * [Beyond Compare](https://www.scootersoftware.com/download.php)
 
- * <img src="https://winscp-static-746341.c.cdn77.org/assets/images/logos/logo.png?v=6530" width="55" height="54" alt="">  [WinSCP](https://winscp.net/eng/index.php) is a popular SFTP client and FTP client for Microsoft Windows!, [Configuration Storage Import/Export](https://winscp.net/eng/docs/config#import) `WinSCP.ini`.
+
 
 ----
 
