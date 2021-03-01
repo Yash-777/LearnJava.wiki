@@ -1,5 +1,10 @@
 ---
 
+ * Java [jre-8](https://www.oracle.com/java/technologies/javase-jre8-downloads.html)
+ * Notepad++ [Portable (zip) | GPG Signature] <sup>[ZIP downloads](https://notepad-plus-plus.org/downloads/)</sup>
+ * [Oracle SQL Developer](https://www.oracle.com/tools/downloads/sqldev-v192-downloads.html)
+
+
 > <img src="https://winscp-static-746341.c.cdn77.org/assets/images/logos/logo.png?v=6530" width="55" height="54" alt=""> [WinSCP-5](https://winscp.net/download/WinSCP-5.17.10-Setup.exe) and [PuTTY](https://www.putty.org/)<sup>[Zip files](https://the.earth.li/~sgtatham/putty/0.74/)</sup>
 
 WinSCP is a popular SFTP client and FTP client for Microsoft Windows!, [Configuration Storage Import/Export](https://winscp.net/eng/docs/config#import) `WinSCP.ini`.
