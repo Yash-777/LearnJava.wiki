@@ -1,7 +1,17 @@
 
-_Eclipse IDE for [Java EE](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon1) Developers:_
+_Eclipse IDE for [**`NEON` Java EE**](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon1) Developers._ 
+
+The Eclipse Installer 2020‑12 R **now includes a JRE** for macOS, Windows and Linux. [`Eclipse IDE for Enterprise Java Developers`](https://www.eclipse.org/downloads/packages/release/2020-12/r/eclipse-ide-enterprise-java-developers)
+
+> HINT:  In order to use Eclipse we need to set `JAVA_HOME` environment variable with Java runtime environment (JRE). Latest packages come with a JRE.
 
 ---
+
+#### Project Explorer [[Nested/Hierarchical view of projects and Packages](https://blogs.eclipse.org/post/wayne-beaton/nestedhierarchical-view-projects)
+
+Hierarchical view of projects can be triggered from the Project Explorer view menu, under the Projects Presentation item.
+
+![](https://www.eclipse.org/eclipse/news/4.5/M5/images/nested-projects-menu.png)
 
 #### Eclipse Plugins
 
