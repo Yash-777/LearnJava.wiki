@@ -1,0 +1,3 @@
+> [KeyStore Explorer](https://github.com/kaikramer/keystore-explorer#keystore-explorer) <sup>[kse-5.3.0.zip](https://github.com/kaikramer/keystore-explorer/releases/download/v5.3/kse-530.zip), [releases](http://keystore-explorer.org/releases.html)</sup>
+
+KeyStore Explorer is an open source GUI replacement for the Java command-line utilities keytool and jarsigner. KeyStore Explorer presents their functionality, and more, via an intuitive graphical user interface.
