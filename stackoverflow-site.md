@@ -1,4 +1,9 @@
+> Stack Exchange related [gist](https://gist.github.com/Yash-777/3cea60e814abe54c54273bd244c0139f)
+
+> Stack Exchange [user all acounts](https://stackexchange.com/users/6575754/yash?tab=accounts)
+
 > [Stack Exchange API](https://api.stackexchange.com/)
+
 
 Get user's full reputation history from [Usage of /users/{id}/reputation-history/full](https://api.stackexchange.com/docs/full-reputation-history) Set the ID Number value as 5081877 for an id String value Yash-777. Get the token and send request to get JSON resposne.
 
