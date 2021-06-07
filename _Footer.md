@@ -2,8 +2,6 @@ In a class-based object-oriented language, in general, state is carried by insta
 
 **Method signature**: It consists of method name and parameter list (number/type/order of the parameters). `methodName(parametersList y)`. An instance method in a subclass with the same `signature` and `return type` as an instance method in the super-class overrides the super-class's method.
 
-
-
 ```java
 Java OOP concepts
 Class  - Collection of a common features of a group of object [static/instance Fields, blocks and Methods]
@@ -35,6 +33,7 @@ final class Employee { // All Wrapper classes, java.util.UUID, java.io.File ...
 Native Java Code for [`Hashtable.h`](http://hg.openjdk.java.net/jdk7/jdk7/jdk/file/9b8c96f96a0f/src/windows/native/sun/windows/Hashtable.h), [`Hashtable.cpp`](http://hg.openjdk.java.net/jdk7/jdk7/jdk/file/9b8c96f96a0f/src/windows/native/sun/windows/Hashtable.cpp)
 [`SQL API`](http://hg.openjdk.java.net/jdk7/jdk7/jdk/file/tip/src/share/classes/java/sql).
 
+---
 
 > You can check your current JDK and JRE versions on your command prompt respectively,
 
@@ -44,3 +43,7 @@ Native Java Code for [`Hashtable.h`](http://hg.openjdk.java.net/jdk7/jdk7/jdk/fi
 **JAVA_HOME** - Must be set to JDK otherwise maven projects leads to compilation error. `[ERROR] No compiler is provided in this environment. Perhaps you are running on a JRE rather than a JDK?` [`C:\Softwares\OpenJDK\`](http://sourceforge.net/projects/openjdkportable/), [`7-zip`](https://portableapps.com/apps/utilities/7-zip_portable)
 
 > Fatal error compiling: invalid target release: JRE and JDK must be of same version `1.8.0.XXX`
+
+---
+
+> [Disable TLS 1.0 and 1.1](https://www.oracle.com/java/technologies/javase/8all-relnotes.html)<sup>`security-libs/javax.net.ssl`</sup>: TLS 1.0 and 1.1 are versions of the TLS protocol that are no longer considered secure and have been superseded by more secure and modern versions (TLS 1.2 and 1.3).
