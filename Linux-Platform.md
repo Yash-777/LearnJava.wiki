@@ -7,6 +7,46 @@ Connected to github.com.       [Firewal enabled]
 telnet: connect to address 10.55.72.14: Connection timed out  [Firewal disabled/not-enabled]
 ```
 
+> How To Kill Process in Linux or Terminate a Process in UNIX / Linux Systems](https://www.cyberciti.biz/faq/kill-process-in-linux-or-terminate-a-process-in-unix-or-linux-systems/)
+
+Syntax
+```
+kill -[signal] PID
+kill -15 PID
+kill -9 PID
+kill -SIGTERM PID
+kill [options] -SIGTERM PID
+```
+
+```cmd
+[Yash777@devappsr001 bin]$ ps -ef|grep java
+
+[Yash777@devappsr001 bin]$ kill -l
+ 1) SIGHUP       2) SIGINT       3) SIGQUIT      4) SIGILL       5) SIGTRAP
+ 6) SIGABRT      7) SIGBUS       8) SIGFPE       9) SIGKILL     10) SIGUSR1
+11) SIGSEGV     12) SIGUSR2     13) SIGPIPE     14) SIGALRM     15) SIGTERM
+
+[Yash777@devappsr001 bin]$ kill -9 2675
+-bash: kill: (2675) - Operation not permitted
+
+-- Switch to a group having permission to kill the process
+[Yash777@devappsr001 bin]$ sudo su - tomcat
+
+[Yash777@devappsr001 bin]$ kill -9 2675
+```
+
+[Give group the right to send kill signals](https://unix.stackexchange.com/questions/171656/give-group-the-right-to-send-kill-signals)
+
+The problem is limiting damage. You can get quite close with sudo. Consider this sudoers entry:
+```
+%group1 ALL = (user1) pkill -HUP <name of process>
+Then members of group1 can do:
+
+sudo -u user1 pkill -HUP <name of process>
+```
+
+---
+
 > [PortQryUI](https://www.microsoft.com/en-us/download/details.aspx?id=24009) - User Interface for the PortQry Command Line Port Scanner. <sup>[support.microsoft](https://support.microsoft.com/en-za/help/310099/description-of-the-portqry-exe-command-line-utility)</sup>
 
 Portqry.exe is a command-line utility that you can use to help troubleshoot TCP/IP connectivity issues. Portqry.exe runs on Windows 2000-based computers, on Windows XP-based computers, and on Windows Server 2003-based computers. The utility reports the port status of TCP and UDP ports on a computer that you select.
