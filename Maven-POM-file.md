@@ -248,9 +248,22 @@ For example, the following sample sets
  * [Guide to installing 3rd party JARs](https://maven.apache.org/guides/mini/guide-3rd-party-jars-local.html)
 
       Although rarely, but sometimes you will have 3rd party JARs that you need to put in your local repository for use in your builds, since they don't exist in any public repository like Maven Central.
+
 ```cmd
 mvn install:install-file -Dfile=<path-to-file> -DgroupId=<group-id> \
     -DartifactId=<artifact-id> -Dversion=<version> -Dpackaging=<packaging>
+```
+> https://stackoverflow.com/questions/4955635/how-to-add-local-jar-files-to-a-maven-project
+```cmd
+mvn install:install-file
+    -Dfile=awesomeapp-1.0.1.jar \
+    -DpomFile=awesomeapp-1.0.1.pom \
+    -Dsources=awesomeapp-1.0.1-sources.jar \
+    -Djavadoc=awesomeapp-1.0.1-javadoc.jar \
+    -DgroupId=com.example \
+    -DartifactId=awesomeapp \
+    -Dversion=1.0.1 \
+    -Dpackaging=jar
 ```
 
 > Important note: This is marked deprecated.
@@ -281,3 +294,60 @@ mvn install:install-file -Dfile=<path-to-file> -DgroupId=<group-id> \
     </executions>
 </plugin>
 ```
+-----
+
+To add resources files to Build.
+```xml
+<properties>
+  <common.config.profile.directory>profileConfig/common</common.config.profile.directory>
+  <config.profile.directory>profileConfig/dev</config.profile.directory>
+</properties>
+
+<build>
+<resources>
+  <resource>
+    <directory>${config.profile.directory}</directory>
+  </resource>
+  <resource>
+    <directory>${basedir}/src/main/resources</directory>
+  </resource>
+  <resource>
+    <directory>src/main/resources</directory>
+    <filtering>false</filtering>
+  </resource>
+</resources>
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-war-plugin</artifactId>
+  <configuration>
+    <archiveClasses>true</archiveClasses>
+    <classifier>${war.projectname.suffix}</classifier>
+    <webResources>
+      <resource> <!-- Common resources for all environments (OR) directly we can place in 
+          resources folder -->
+        <directory>${common.config.profile.directory}</directory>
+        <targetPath>WEB-INF/classes</targetPath>
+      </resource>
+      <resource>
+        <directory>${config.profile.directory}</directory>
+        <targetPath>WEB-INF/classes</targetPath>
+        <includes>
+          <include>*.properties</include> <!-- **/**/*.properties -->
+          <include>*.xml</include> <!-- context.xml : we can skip this -->
+        </includes>
+      </resource>
+      <resource>
+        <directory>${config.profile.directory}</directory>
+        <targetPath>META-INF</targetPath>
+        <includes>
+          <include>ReadMe.txt</include>
+          <include>context.xml</include>
+        </includes>
+      </resource>
+    </webResources>
+  </configuration>
+</plugin>
+</build>
+```
+
+
