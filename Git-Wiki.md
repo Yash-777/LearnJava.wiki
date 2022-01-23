@@ -12,7 +12,27 @@
      * Sub bullets
 </details>
 
-NB: Make sure you have an empty line after the closing </summary> tag, otherwise the markdown/code blocks won't show correctly.
+> NB: Make sure you have an empty line after the closing </summary> tag, otherwise the markdown/code blocks won't show correctly.
+
+<details>
+  <summary>Click to expand!</summary>
+  
+```javascript
+function logSometing(something) {
+   console.log(`Logging: ${something}`);
+}
+```
+</details>
+
+<details open>
+  <summary>Click to close! - Already open...</summary>
+  
+```javascript
+function logSometing(something) {
+   console.log(`Logging: ${something}`);
+}
+```
+</details>
 
 
 #### [Show Some Code then Expand](https://gist.github.com/ImminentFate/931bd780de7fb2aecc376e7af446c5df#file-readme-md)
