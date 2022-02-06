@@ -1,3 +1,23 @@
+#### [Maven Central Repository](https://maven.apache.org/repository/index.html)
+
+<img src="https://maven.apache.org/repository/maven-repositories.png" width="764" height="450" alt="">
+
+> [Maven CLI Options Reference]()
+
+| Options | Description |
+| :-- | :-- |
+| `-D,--define <arg>` | Define a system property |
+| `-emp,--encrypt-master-password <arg>` | Encrypt master security password |
+| `-ep,--encrypt-password <arg>` | Encrypt server password |
+| `-f,--file <arg>` | Force the use of an alternate POM file (or directory with pom.xml). |
+| `-gs,--global-settings <arg>` | Alternate path for the global settings file |
+| `-s,--settings <arg>` | Alternate path for the user settings file |
+| `-v,--version` | Display version information |
+
+> [Available Plugins](https://maven.apache.org/plugins/index.html)
+
+---
+
 This quick write up will focus on where Maven stores all the local dependencies locally – which is in the Maven local repository.
 
 Simply put, when we run a Maven build, all the dependencies of our project (jars, plugin jars, other artifacts) are all stored locally for later use.
