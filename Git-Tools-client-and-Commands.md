@@ -11,17 +11,87 @@ One of the nicest features of any Distributed SCM, Git included, is that it's di
 
 ----
 
-#### Git Commands
+#### Configuration - Git Commands
 
-> Git Status: Inspecting a repository
+To start using Git from your computer, you must enter your credentials to identify yourself as the author of your work. The username and email address should match the ones you use in GitLab.
+
+ 1. In your shell, add your user name: `git config --global user.name "your_username"`
+ 2. Add your email address: `git config --global user.email "your_email_address@example.com"`
+ 3. To check the configuration, run: `git config --global --list`
+ 4. To add SSL cert: `git config --global http.sslCAInfo "Self signed SSL cert  *.crt"
+
+To unset user/password of Git/Bitbucket use following commands referred form [stackoverflow](https://stackoverflow.com/a/20195558/5081877)
+
+```
+# Set
+git config --global user.name "your_username"
+
+# Unset
+git config --global --unset user.name
+git config --global user.name "your_username2"
+
+# Set and Reset
+git config --global --unset user.password
+git push (will prompt you for the password)
+git status (will not prompt for password again)
+
+# Git GUI
+git config --global credential.helper wincred
+```
+
+----
+
+#### Clone a repository
+
+When you clone a repository, the files from the remote repository are downloaded to your computer, and a connection is created.
+
+This connection requires you to add credentials. You can either use SSH or HTTPS. SSH is recommended.
+
+Clone with SSH/HTTPS:
+```
+SSH:   git clone git@gitlab.com:gitlab-tests/sample-project.git
+HTTPS: git clone https://gitlab.com/gitlab-tests/sample-project.git
+```
+
+Clone to Specific Branch
+```
+git clone -b <feature-branch-Name> https://gitlab.com/gitlab-tests/sample-project.git
+
+# With user as `Yash-777`
+git clone -b <feature-branch-Name> https://Yash-777@gitlab.com/gitlab-tests/sample-project.git
+```
+
+----
+
+#### Staging Area - Git Commands on Local Repository
+
+Unlike the other systems, Git has something called the "staging area" or "index". This is an intermediate area where commits can be formatted and reviewed before completing the commit.
+
+One thing that sets Git apart from other tools is that it's possible to quickly stage some of your files and commit them without committing all of the other modified files in your working directory or having to list them on the command line during the commit.
+
+<img src="https://git-scm.com/images/about/index1@2x.png" width="336" height="194" alt="Index 1">
+
+
+> Git Status: Inspecting a repository `List the files you've changed and those you still need to add or commit`
 
 The `git status` command displays the state of the working directory and the staging area. It lets you see which changes have been staged, which haven’t, and which files aren’t being tracked by Git. Status output does not show you any information regarding the committed project history. For this, you need to use `git log`.
 
 The `git log` command displays committed snapshots. It lets you list the project history, filter it, and search for specific changes. While git status lets you inspect the working directory and the staging area, git log only operates on the committed history.
 
-<img src="https://wac-cdn.atlassian.com/dam/jcr:52d530ce-7f51-48e3-920b-a18f776048d3/01.svg?cdnVersion=346" loading="lazy" alt="Git Tutorial: git status vs. git log" width="525px" height="195px">
+```
+$ git log
 
-> Stage Changes as 
+commit 0000011111222223333344444555556666677777
+Merge: 88888999999 aaaaabbbbbb
+Author: user@example.com
+Date:   Tue Aug 31 21:19:41 2021 +0000
+```
+
+| Stage | Commit | Stage + Commit |
+| :--: | :--: | :--: |
+| <img alt="Git add staging" src="https://wac-cdn.atlassian.com/dam/jcr:dbf0c59f-848d-4814-bfd5-6b190a092963/03.svg?cdnVersion=346" height="280px"> | <img alt="Git commit" src="https://wac-cdn.atlassian.com/dam/jcr:d5f60ca0-b606-4e7c-b3a2-430165bc0672/04.svg?cdnVersion=346"  height="280px"> | <img src="https://wac-cdn.atlassian.com/dam/jcr:52d530ce-7f51-48e3-920b-a18f776048d3/01.svg?cdnVersion=346" loading="lazy" alt="Git Tutorial: git status vs. git log" width="525px" height="195px">  |
+
+> Add one or more files to staging (index) `git add <file-name OR folder-name>`
 
  * The `git add` command adds a change in the working directory to the staging area. It tells Git that you want to include updates to a particular file in the next commit. However, git add doesn't really affect the repository in any significant way—changes are not actually recorded until you run `git commit`.
 
@@ -32,12 +102,120 @@ git add <directory>        git add .
 
 The `git add` command is used to promote or 'stage' changes to the project that will be stored in a commit. These two commands `git commit` and `git add` are two of the most frequently used.
 
+> Commit changes to head (but not yet to the remote repository) `git commit -m "Commit message of Staged files"`
+
  * The `git commit` command captures a snapshot of the project's currently staged changes. 
 
-<img src="https://wac-cdn.atlassian.com/dam/jcr:75f75cb6-a6ab-4f0b-ab29-e366914f513c/hero.svg?cdnVersion=346" loading="lazy" alt="Saving changes" width="930px" height="258px">
- * The `git reset` command is used to undo a commit or staged snapshot `git add`.
+> Unstage all changes that have been added to the staging area. The `git reset` command is used to undo a commit or staged snapshot `git add`.
+
+ * `git reset` To unstage (remove) all files that have not been committed
+ * `git reset HEAD~1` To undo the most recent commit
+
+----
+
+#### Git Push: Send your committed changes from Local to Remote Repositories
+
+<img src="https://wac-cdn.atlassian.com/dam/jcr:a226d62e-3f0f-4c7e-8d99-c3c73188f9f6/01.svg?cdnVersion=346" loading="lazy" alt="Central Repo to Local Repo" width="525px" height="320px">
+
+For example, to push your local commits to the main branch of the origin remote:
+```
+git push
+git push origin feature-branch-main            git push <remote> <name-of-branch>
+```
+
+----
+
+#### Git Merge
+
+ * BitBucket/GitHub Create a pull request form `feature-branch` to `develop-branch`. This generates a Merge request by clicking on Merge changes get updated `Feature to Develop branch`.
+
+Before merging you can view the differences by using the command `git diff [source branch] [target branch]`
+
+##### Rebase vs Merge
+
+> * Use Rebase when updating your branch with main
+> * Use Merge when bringing changes from feature to main
+
+##### Git Rebase
+
+When you [rebase](https://docs.gitlab.com/ee/topics/git/git_rebase.html):
+
+Git imports all the commits submitted to main after the moment you created your feature branch until the present moment.
+Git puts the commits you have in your feature branch on top of all the commits imported from main:
+
+```
+git stash
+git pull --rebase origin develop-branch
+git push -f origin feature-branch
+git stash pop
+```
+
+<img src="https://docs.gitlab.com/ee/topics/git/img/git_rebase_v13_5.png" alt="Git rebase illustration" width="846px" height="393px">
+
+> Force-push
+
+When you perform more complex operations, for example, squash commits, reset or rebase your branch, you must force an update to the remote branch. These operations imply rewriting the commit history of the branch. To force an update, pass the flag --force or -f to the push command. For example:
+`git push --force origin my-feature-branch`
+
+Forcing an update is not recommended when you’re working on shared branches.
+
+Alternatively, you can pass the flag --force-with-lease instead, as it is safer. This flag preserves any new commits added to the remote branch by other people: `git push --force-with-lease origin my-feature-branch`
+
+##### [Git Stash](https://docs.gitlab.com/ee/topics/git/stash.html)
+
+We use git stash to store our changes when they are not ready to be committed, but we must change to a different branch.
+
+```
+# Use any Stash command.
+git stash
+git stash save
+git stash save "this is a message to display on the list"
+
+# Apply stash to keep working on it:
+git stash apply
+
+# To clean our stack, manually remove them
+git stash drop
+
+# Apply and drop on one command:
+git stash pop
+```
 
 
+----
+
+#### Rollback commits
+
+```
+git checkout feature-branch
+git cherry-pick commit-id-of-repository    [get particular commit changes to the branch]
+git commit -amend --reset-author           [change the identity of this commit to your name and current date]
+git push                                   [push changes to current branch]
+```
+
+##### [Cherry-pick a Git commit](https://docs.gitlab.com/ee/topics/git/cherry_picking.html)
+
+In Git, you can cherry-pick a commit (a set of changes) from an existing branch, and apply those changes to another branch. Cherry-picks can help you
+
+ * [Cherry-pick a commit](https://docs.gitlab.com/ee/user/project/merge_requests/cherry_pick_changes.html#cherry-pick-a-commit)
+    ```
+    git cherry-pick -m 2 7a39eb0
+    ```
+
+
+
+ * Git [Clone](http://git-scm.com/docs/git-clone) vs [Check](http://git-scm.com/docs/git-checkout) out [stackoverflow](https://stackoverflow.com/a/7298621/5081877)
+ * Git Fetch vs Pull vs Push
+
+----
+
+#### [Shrink git folder](https://stackoverflow.com/a/64585925/5081877)
+
+Shrink a Git Repository by removing some files log history from the .git Folder based on their last updated time.
+
+```
+$ git remote prune origin && git repack && git prune-packed && git reflog expire --expire=1.month.ago && git gc --aggressive
+```
 
 ----
 
@@ -52,8 +230,11 @@ Git Tutorial: git status vs. git log
 
  * [Git SCM](https://git-scm.com/about)
 
- * [Git Bash](https://www.atlassian.com/git/tutorials/git-bash)
+ * <img src="https://gitforwindows.org/favicon.ico" alt="Git Logo" width="25px" height="25px"> [Git Bash](https://www.atlassian.com/git/tutorials/git-bash)
 
      At its core, Git is a set of command line utility programs that are designed to execute on a Unix style command-line environment. Modern operating systems like Linux and macOS both include built-in Unix command line terminals. This makes Linux and macOS complementary operating systems when working with Git. Microsoft Windows instead uses Windows command prompt, a non-Unix terminal environment.
 
+    1. To Stage only selected files use `Ctrl + T` form Git GUI.
+    2. If the password is saved and want to change password of your user-Repository the use `git config --global credential.helper wincred`
 
+ * <img src="https://wac-cdn.atlassian.com/dam/jcr:f32681c1-355d-4806-b29c-319b0c6ecb06/Sourcetree-blue.svg?cdnVersion=346" loading="lazy" height="30px" alt="Sourcetree logo">
