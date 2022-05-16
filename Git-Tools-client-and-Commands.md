@@ -21,17 +21,25 @@ The `git log` command displays committed snapshots. It lets you list the project
 
 <img src="https://wac-cdn.atlassian.com/dam/jcr:52d530ce-7f51-48e3-920b-a18f776048d3/01.svg?cdnVersion=346" loading="lazy" alt="Git Tutorial: git status vs. git log" width="525px" height="195px">
 
-Staging
+> Stage Changes as 
 
- * `git add`
-```
-git add <file>
-git add <directory>
+ * The `git add` command adds a change in the working directory to the staging area. It tells Git that you want to include updates to a particular file in the next commit. However, git add doesn't really affect the repository in any significant way—changes are not actually recorded until you run `git commit`.
 
 ```
+git add <file>             git add hello.py
+git add <directory>        git add .
+```
+
+The `git add` command is used to promote or 'stage' changes to the project that will be stored in a commit. These two commands `git commit` and `git add` are two of the most frequently used.
+
+ * The `git commit` command captures a snapshot of the project's currently staged changes. 
+
+<img src="https://wac-cdn.atlassian.com/dam/jcr:75f75cb6-a6ab-4f0b-ab29-e366914f513c/hero.svg?cdnVersion=346" loading="lazy" alt="Saving changes" width="930px" height="258px">
+ * The `git reset` command is used to undo a commit or staged snapshot `git add`.
 
 
 
+----
 
 Git Tutorial: git status vs. git log
 
