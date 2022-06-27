@@ -1,24 +1,6 @@
 #### Example Collapsible Content
 
-| Gson | Jackson |
-| :-- | :-- |
-|
-```java
-//With Gson
-Gson gson = new Gson();
-String gsonJson = gson.toJson(article);
 
-//Prints {"id":1,"title":"Test Article","tags":["Test Tag"]}
-System.out.println(gsonJson); 
-```
-
-|
-
-```java
-
-```
-
-|
 #### A [collapsible section with markdown](https://gist.github.com/pierrejoubert73/902cc94d79424356a8d20be2b382e1ab)
 
 <details>
