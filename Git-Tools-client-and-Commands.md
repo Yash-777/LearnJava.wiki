@@ -22,6 +22,17 @@ To start using Git from your computer, you must enter your credentials to identi
 
 To unset user/password of Git/Bitbucket use following commands referred form [stackoverflow](https://stackoverflow.com/a/20195558/5081877)
 
+#### [Setting your Git username for every repository on your computer](https://docs.github.com/en/get-started/getting-started-with-git/setting-your-username-in-git#setting-your-git-username-for-every-repository-on-your-computer)
+
+ * Open Git Bash.
+
+ * Set a Git username: `$ git config --global user.name "Mona Lisa"`
+ * Confirm that you have set the Git username correctly: 
+    ```
+    $ git config --global user.name
+    > Mona Lisa
+    ```
+
 ```
 # Set
 git config --global user.name "your_username"
@@ -37,6 +48,41 @@ git status (will not prompt for password again)
 
 # Git GUI
 git config --global credential.helper wincred
+```
+
+
+```cmd
+$ git remote add origin https://github.com/Yash-777/SpringBoot_MicroService.git
+	error: remote origin already exists.
+$ git branch -M main
+$ git push -u origin main
+	remote: Permission to Yash-777/SpringBoot_MicroService.git denied to gitAdminSri.
+	fatal: unable to access 'https://github.com/Yash-777/SpringBoot_MicroService.git/': The requested URL returned error: 403
+	Pushing to https://github.com/Yash-777/SpringBoot_MicroService.git
+$ git push https://Yash-777:**%40***@github.com/Yash-777/SpringBoot_MicroService.git --all
+	remote: Support for password authentication was removed on August 13, 2021.
+	remote: Please see https://docs.github.com/en/get-started/getting-started-with-git/about-remote-repositories#cloning-with-https-urls for information on currently recommended modes of authentication.
+	fatal: Authentication failed for 'https://github.com/Yash-777/SpringBoot_MicroService.git/'
+```
+
+For anyone having issues with passwords with special chars just omit the password and it will prompt you for it: [Username and password in command for git push](https://stackoverflow.com/questions/29776439/username-and-password-in-command-for-git-push)
+
+```cmd
+$ git push https://Yash-777@github.com/Yash-777/SpringBoot_MicroService.git --all
+	Enumerating objects: 168, done.
+	Counting objects: 100% (168/168), done.
+	Delta compression using up to 8 threads
+	Compressing objects: 100% (132/132), done.
+	Writing objects: 100% (168/168), 107.50 KiB | 4.67 MiB/s, done.
+	Total 168 (delta 23), reused 0 (delta 0), pack-reused 0
+	remote: Resolving deltas: 100% (23/23), done.
+	To https://github.com/Yash-777/SpringBoot_MicroService.git
+	 * [new branch]      main -> main
+```
+
+For [Windows 10](https://stackoverflow.com/a/65348900/5081877) it is:
+```
+Control Panel > User Accounts > Manage your Credentials > Windows Credentials > Generic Credentials, search for the git credentials and edit
 ```
 
 ----
