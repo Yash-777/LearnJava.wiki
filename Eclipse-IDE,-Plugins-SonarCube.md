@@ -5,6 +5,25 @@ The Eclipse Installer 2020‑12 R **now includes a JRE** for macOS, Windows and 
 
 > HINT:  In order to use Eclipse we need to set `JAVA_HOME` environment variable with Java runtime environment (JRE). Latest packages come with a JRE.
 
+#### [List of key bindings](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Freference%2Fref-keybindings.htm)
+
+**Extract Local Variable**:	Starts the Extract Variable refactoring dialog. Creates a new variable assigned to the expression currently selected and replaces the selection with a reference to the new variable. This refactoring is available on text selections that resolve to local variables. You can use Expand Selection from the Edit menu to get a valid selection range. `https://www.codejava.net/ides/eclipse/8-eclipse-shortcut-keys-for-code-refactoring`
+
+```
+EclipseMenu -> Refactor -> Extract local variable
+Alt + Shift + L
+```
+
+Increase Eclipse toolbar icon size<br/>
+Tweaking SWT's auto-scaling: VM argument in [`eclipse.ini`](https://www.eclipse.org/eclipse/news/4.6/platform.php#swt-autoscale-tweaks) `-Dswt.autoScale=false`
+
+following added in the eclipse.ini file, making the icons normal:
+```
+-Dswt.enable.autoScale=true
+-Dswt.autoScale=180
+-Dswt.autoScale.method=nearest
+```
+
 ---
 
 #### Project Explorer [[Nested/Hierarchical view of projects and Packages](https://blogs.eclipse.org/post/wayne-beaton/nestedhierarchical-view-projects)
