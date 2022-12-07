@@ -5,6 +5,39 @@ The Eclipse Installer 2020‑12 R **now includes a JRE** for macOS, Windows and 
 
 > HINT:  In order to use Eclipse we need to set `JAVA_HOME` environment variable with Java runtime environment (JRE). Latest packages come with a JRE.
 
+----
+
+#### Spring Tool Suite [`4`](https://spring.io/tools/), [`3.9.12`](https://dist.springsource.com/release/STS/index.html)
+```
+Spring new Starter Project
+App -> R.c -> Spring - Add Starter
+
+App -> R.c -> Run as - Spring Boot application
+App -> R.c -> Run as - Run configuration - Spring Boot application Arguments[--server.port=0] Dynamically assign the port at runtime
+
+applicaiton.properties -> R.C Open with Generic Editor
+```
+
+> Monitor HTTP requests and responses using [TCP/IP Monitor in Eclipse/STS](https://www.codejava.net/ides/eclipse/monitoring-http-requests-and-responses-using-tcpip-monitor-in-eclipse)
+
+```
+show View->TCP/IP Monitor view->: Property->Add Property
+	Local Monitoring Port:9999[Host:www.eclipse.org Port:80 Type:HTTP] Start
+		Chrome:localhost:9999 Redirect:www.eclipse.org  PROXY:Monitor all N/W calls
+	Local Monitoring Port:9999[Host:www.eclipse.org Port:80 Type:HTTP] Start
+	Chrome:localhost:9999 Redirect:www.eclipse.org
+```
+
+![image](https://user-images.githubusercontent.com/17373064/205982519-011f704c-2f62-4e08-adaa-e4437743702c.png)
+
+Boot Dashboard
+```
+ - SpringBootApp[8080] - R.C Duplicate Config to run new instance with different port
+ - SpringBootApp - R.C Open Config - Change Name:8082 with Arguments[--server.port=8082] Apply, close, Restart server
+```
+
+----
+
 #### [List of key bindings](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Freference%2Fref-keybindings.htm)
 
 **Extract Local Variable**:	Starts the Extract Variable refactoring dialog. Creates a new variable assigned to the expression currently selected and replaces the selection with a reference to the new variable. This refactoring is available on text selections that resolve to local variables. You can use Expand Selection from the Edit menu to get a valid selection range. `https://www.codejava.net/ides/eclipse/8-eclipse-shortcut-keys-for-code-refactoring`
