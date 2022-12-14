@@ -90,31 +90,6 @@ perfect number, a positive integer that is equal to the sum of its proper diviso
 
  ##### Core Java
 
- * [String, StringBuffer, and StringBuilder](https://stackoverflow.com/a/47454051/5081877)
-
-**intern()** « Before saving in String Constant Pool(SCP) it invokes intern() method to check object availability with same content in pool using equals method. If String-copy is available in the Pool then returns the reference. Otherwise, String object is added to the pool and returns the reference.
-<br />**hash()** « String @override hash() of Object class to generate same hash code for sequence of characters.
-<br />**`equals and ==`** « `==` operator is to check the hash code where as `equals()` method is to check the content of a String.
-<br />**immutable** « 
-
-<br /> [What's the difference between length and length()](https://stackoverflow.com/questions/8675629/whats-the-difference-between-length-and-length)
-```java
-int[] myArray = new int[10];
-String myString = "hello world!";
-List<int> myList = new ArrayList<int>();
-
-myArray.length    //gives the length of the array
-myString.length() //gives the length of the string
-myList.size()     //gives the length of the list
-```
-
-> String reverse program.
-```java
-char[] charArray = reverse.toCharArray();
-IntStream.range(0, charArray.length).map(i -> charArray[charArray.length - 1 - i]).toArray();
-System.out.println("Reverse Stream Array : "+ Arrays.toString(charArray));
-```
-
  * Collections
  HashMap, ConcurentHashMap, SynchronisedHashMap, UnmodifiableHashMap
 <br />HashTable
