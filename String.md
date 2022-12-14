@@ -14,6 +14,45 @@ String[Aa], Hash[2112], System Hash[366712642]
 String[BB], Hash[2112], System Hash[1829164700]
 ```
 
+----
+
+ * [String, StringBuffer, and StringBuilder](https://stackoverflow.com/a/47454051/5081877)
+
+**intern()** « Before saving in String Constant Pool(SCP) it invokes intern() method to check object availability with same content in pool using equals method. If String-copy is available in the Pool then returns the reference. Otherwise, String object is added to the pool and returns the reference.
+<br />**hash()** « String @override hash() of Object class to generate same hash code for sequence of characters.
+<br />**`equals and ==`** « `==` operator is to check the hash code where as `equals()` method is to check the content of a String.
+<br />**immutable** « 
+
+<br /> [What's the difference between length and length()](https://stackoverflow.com/questions/8675629/whats-the-difference-between-length-and-length)
+```java
+int[] myArray = new int[10];
+String myString = "hello world!";
+List<int> myList = new ArrayList<int>();
+
+myArray.length    //gives the length of the array
+myString.length() //gives the length of the string
+myList.size()     //gives the length of the list
+```
+
+> String reverse program.
+```java
+public static String reverseStr(String str) {
+    //String str = "Yashwanth"; //https://stackoverflow.com/a/59166517/5081877
+    String collect = IntStream.range(0, str.length())
+            .boxed().sorted(Collections.reverseOrder())
+            .map(i -> { 
+                System.out.println(i);
+                return String.valueOf(str.charAt(i)); 
+                })
+            .distinct().collect(Collectors.joining("")); //htnawsY
+            //.collect(Collectors.joining("")); //htnawhsaY
+            //.collect(Collectors.joining(".")); //h.t.n.a.w.h.s.a.Y
+    System.out.println("Reverse Str:"+collect);
+    return collect;
+}
+```
+
+
 ---
 
 #### String
