@@ -1,5 +1,36 @@
-#### Example Collapsible Content
 
+#### Tables
+> Single line code
+
+| Code| Information |
+| :-- | :-- |
+| `String s = "Yash";` | String literal |
+
+> Multi-Line Code
+<table>
+  <tr>
+    <th>Stream</th>
+    <th>Stream in Detail <sup><a href="https://www.oracle.com/technical-resources/articles/java/ma14-java-se-8-streams.html" rel="nofollow">oracle article</a></sup></th>
+  </tr>
+  <tr>
+<td><pre><code>
+List<Integer> transactionsIds = 
+    transactions.stream()
+                .filter(t -> t.getType() == Transaction.GROCERY)
+                .sorted(comparing(Transaction::getValue).reversed())
+                .map(Transaction::getId)
+                .collect(toList());
+</code></pre></td>
+<td>
+<img src="https://user-images.githubusercontent.com/17373064/224510169-6b318147-4bb0-4cb3-a7b4-a180502d21b9.png" alt="image">
+</td>
+  </tr>
+
+</table>
+
+-----------------
+
+#### Example Collapsible Content
 
 #### A [collapsible section with markdown](https://gist.github.com/pierrejoubert73/902cc94d79424356a8d20be2b382e1ab)
 
@@ -65,3 +96,8 @@ var myChart = new Chart(ctx, data);
 ```
 </details></td></tr></tbody>
 </table>
+
+------
+
+
+
