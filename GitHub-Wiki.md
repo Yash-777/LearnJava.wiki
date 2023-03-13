@@ -6,6 +6,30 @@
 | :-- | :-- |
 | `String s = "Yash";` | String literal |
 
+```html
+<table>
+  <tr>
+    <th>Header 1</th>
+    <th>Header 2</th>
+  </tr>
+
+<tr>
+<td><pre><code>
+
+Java code
+
+</code></pre></td>
+<td>
+
+<img src="https://user-images.githubusercontent.com/17373064/224510169-6b318147-4bb0-4cb3-a7b4-a180502d21b9.png" alt="image">
+
+</td>
+</tr>
+
+</table>
+
+```
+
 > Multi-Line Code
 <table>
   <tr>
