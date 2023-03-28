@@ -4,7 +4,12 @@ XMLHttpRequest ([XHR](https://en.wikipedia.org/wiki/XMLHttpRequest)) is an API i
 
 Cross-Origin Resource Sharing ([CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)) is a W3C spec that allows cross-domain communication from the browser.
 
-<img src="https://mdn.mozillademos.org/files/14295/CORS_principle.png" height='305px' width='540px' alt="CORS_principle">
+```
+https://mdn.mozillademos.org/files/14295/CORS_principle.png
+https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS/cors_principle.png
+```
+
+<img src="https://user-images.githubusercontent.com/17373064/228287384-596ba325-cb65-404d-afe7-abf4780aaa13.png" height='305px' width='540px' alt="CORS_principle">
 
 Creating the XMLHttpRequest object [Client | Browser](https://developer.mozilla.org/en/docs/Web/HTTP/Access_control_CORS) [Example:](https://www.html5rocks.com/en/tutorials/cors/):
 
@@ -42,6 +47,10 @@ JAVA Response headers:
 
 Unlike simple requests (discussed above), **`"preflighted"`** requests first send an HTTP request by the OPTIONS method to the resource on the other domain, in order to determine whether the actual request is safe to send. 
 
+```
+https://www.html5rocks.com/static/images/cors_flow.png
+```
+
 ![CORS support](https://www.html5rocks.com/static/images/cors_flow.png)
 
 [Server Example:](http://stackoverflow.com/a/16380492/5081877)
@@ -71,4 +80,11 @@ public void sendResponse( String text ) {
     pw.print( text );
 }
 ```
-![CORS support Client & Server](https://mdn.mozillademos.org/files/14289/prelight.png)
+
+```
+https://mdn.mozillademos.org/files/14289/prelight.png
+https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS/preflight_correct.png
+```
+
+
+![CORS support Client & Server](https://user-images.githubusercontent.com/17373064/228288942-cae955c1-4f6d-490a-a4ff-8a0f8241c07f.png)
