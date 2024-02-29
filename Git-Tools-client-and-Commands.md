@@ -1,6 +1,6 @@
 
 
-##### Distributed SCM
+##### Distributed SCM <sup>[`GIT CHEAT SHEET`](https://education.github.com/git-cheat-sheet-education.pdf)</sup>
 One of the nicest features of any Distributed SCM, Git included, is that it's distributed. This means that instead of doing a "checkout" of the current tip of the source code, you do a "clone" of the entire repository.
 
   **Feature Based Workflow**. Create new branches for each new feature you're working on so you can seamlessly switch back and forth between them, then delete each branch when that feature gets merged into your main line.
@@ -11,7 +11,7 @@ One of the nicest features of any Distributed SCM, Git included, is that it's di
 
 ----
 
-#### Configuration - Git Commands
+#### Configuration - Git Commands <sup>[GIT CHEAT SHEET](https://education.github.com/git-cheat-sheet-education.pdf)</sup>
 
 To start using Git from your computer, you must enter your credentials to identify yourself as the author of your work. The username and email address should match the ones you use in GitLab.
 
@@ -28,12 +28,12 @@ To unset user/password of Git/Bitbucket use following commands referred form [st
 
  * Set a Git username: `$ git config --global user.name "Mona Lisa"`
  * Confirm that you have set the Git username correctly: 
-    ```
+    ```sh
     $ git config --global user.name
     > Mona Lisa
     ```
 
-```
+```shell
 # Set
 git config --global user.name "your_username"
 
