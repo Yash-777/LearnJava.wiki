@@ -248,7 +248,8 @@ In Git, you can cherry-pick a commit (a set of changes) from an existing branch,
     git cherry-pick -m 2 7a39eb0
     ```
 
-
+> [!IMPORTANT]
+> **_Cherry picking is the act of picking a commit from a branch and applying it to another_**. git cherry-pick can be useful for undoing changes. For example, say a commit is accidently made to the wrong branch. You can switch to the correct branch and cherry-pick the commit to where it should belong.
 
  * Git [Clone](http://git-scm.com/docs/git-clone) vs [Check](http://git-scm.com/docs/git-checkout) out [stackoverflow](https://stackoverflow.com/a/7298621/5081877)
  * Git Fetch vs Pull vs Push
