@@ -1,4 +1,16 @@
 
+> [!IMPORTANT]
+> In a **`.gitignore`** file, you can add comments by starting a line with a `# character`. Git ignores any line that begins with `#`, considering it as a comment. Here's an example:
+
+```
+# Ignore compiled files
+*.exe
+*.class
+# Ignore log files
+*.log
+```
+
+---
 
 ##### Distributed SCM <sup>[`GIT CHEAT SHEET`](https://education.github.com/git-cheat-sheet-education.pdf)</sup>
 One of the nicest features of any Distributed SCM, Git included, is that it's distributed. This means that instead of doing a "checkout" of the current tip of the source code, you do a "clone" of the entire repository.
@@ -207,7 +219,40 @@ Forcing an update is not recommended when you’re working on shared branches.
 
 Alternatively, you can pass the flag --force-with-lease instead, as it is safer. This flag preserves any new commits added to the remote branch by other people: `git push --force-with-lease origin my-feature-branch`
 
+----
+
+```
+project/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── example/
+│   │   │           └── MyClass.java
+│   │   └── resources/
+│   │       └── config/
+│   │           └── config.properties
+│
+└── docs/
+    └── README.md
+```
+
+#### Checkout specific files
+
+Checkout changes made to specific files from the `current branch` or `specified branch`.
+
+| couple of common methods | commands |
+| :-- | :-- |
+| Checkout specific files from another branch | `git checkout <branch_name> -- <file_path>`<br />`git checkout MyWorld -- src/main/java/com/example/MyClass.java` |
+| Reset specific files to the state in the last commit | `git checkout -- <file_path>`<br />`git checkout -- src/main/java/com/example/MyClass.java` |
+
 ##### [Git Stash](https://docs.gitlab.com/ee/topics/git/stash.html)
+
+> [!IMPORTANT]
+> `# To check out a specific file from a stash in Git. Replace <stash_index> with the index of the stash you want to access (e.g., 0 for the most recent stash, 1 for the second most recent, and so on). Replace <file_path> with the path to the file you want to retrieve from the stash.`<br/>
+> `git checkout stash@{<stash_index>} -- <file_path>`<br/>
+> `git checkout stash@{0} -- src/main/java/com/example/MyClass.java`
 
 We use git stash to store our changes when they are not ready to be committed, but we must change to a different branch.
 
