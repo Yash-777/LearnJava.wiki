@@ -250,9 +250,11 @@ Checkout changes made to specific files from the `current branch` or `specified 
 ##### [Git Stash](https://docs.gitlab.com/ee/topics/git/stash.html)
 
 > [!IMPORTANT]
-> `# To check out a specific file from a stash in Git. Replace <stash_index> with the index of the stash you want to access (e.g., 0 for the most recent stash, 1 for the second most recent, and so on). Replace <file_path> with the path to the file you want to retrieve from the stash.`<br/>
+> `# To check out a specific file from a stash in Git. Replace `<stash_index>` with the index of the stash you want to access (e.g., 0 for the most recent stash, 1 for the second most recent, and so on). Replace `<file_path>` with the path to the file you want to retrieve from the stash.`<br/>
+> 
 > `git checkout stash@{<stash_index>} -- <file_path>`<br/>
-> `git checkout stash@{0} -- src/main/java/com/example/MyClass.java`
+> **`git checkout stash@{0} -- src/main/java/com/example/MyClass.java`**
+> **`git checkout stash@{4} -- src/main/java/com/example/MyClass.java`**
 
 We use git stash to store our changes when they are not ready to be committed, but we must change to a different branch.
 
@@ -272,6 +274,20 @@ git stash drop
 git stash pop
 ```
 
+----
+
+> [!IMPORTANT]
+> Discard Local Changes: Use git reset `--hard HEAD` to discard all local changes and revert your working directory to the state of the last commit. `This command will move the HEAD pointer of your current branch back two commits, effectively resetting your working directory to the state it was in at the second last commit. It will also discard any local changes you have made since that commit.`
+
+Ensure Clean State: Use git `clean -fd` to remove untracked files and directories from the working tree. This will ensure that your working directory is clean and matches the HEAD revision of the branch.
+
+```bash
+git reset HEAD --hard # To remove all not committed changes!
+git clean -fd         # To remove all untracked (non-git) files and folders!
+
+// To reset your working directory to the state of the second last commit (HEAD~2)
+git reset --hard HEAD~2
+```
 
 ----
 
