@@ -1,7 +1,17 @@
+#### [Eclipse Packaging Project (EPP) Releases](https://www.eclipse.org/downloads/packages/release) <sup>[Build Types](https://download.eclipse.org/eclipse/downloads/build_types.html)(`P,M,I,S, and R`)</sup>
 
-_Eclipse IDE for [**`NEON` Java EE**](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neon1) Developers._ 
+Eclipse is a Java-based application and, as such, requires a Java Runtime Environment or Java Development Kit (JRE or JDK) in order to run.
 
-The Eclipse Installer 2020‑12 R **now includes a JRE** for macOS, Windows and Linux. [`Eclipse IDE for Enterprise Java Developers`](https://www.eclipse.org/downloads/packages/release/2020-12/r/eclipse-ide-enterprise-java-developers)
+[Eclipse/Installation](https://wiki.eclipse.org/Eclipse/Installation/)
+
+ * [`Eclipse 4.28 (2023-06)`](https://www.eclipse.org/downloads/packages/release/2023-06) A `Java 17 or newer JRE/JDK is required, LTS release are preferred` to run all Eclipse 2023-06 packages based on Eclipse 4.28
+ * [Eclipse 4.18 (2020-12)](https://wiki.eclipse.org/Eclipse/Installation/#Eclipse_4.18_.282020-12.29), [`2020‑12 R`](https://www.eclipse.org/downloads/packages/release/2020-12/r/eclipse-ide-enterprise-java-developers)
+ * [Eclipse 4.8 (Photon)](https://wiki.eclipse.org/Eclipse/Installation/#Eclipse_4.8_.28Photon.29)
+ * [Eclipse 4.7 (Oxygen)](https://wiki.eclipse.org/Eclipse/Installation/#Eclipse_4.7_.28Oxygen.29)
+ * [Eclipse 4.6 (Neon)](https://wiki.eclipse.org/Eclipse/Installation/#Eclipse_4.6_.28Neon.29)
+ * [Eclipse 4.5 (Mars)](https://wiki.eclipse.org/Eclipse/Installation/#Eclipse_4.5_.28Mars.29)
+ * [Eclipse 4.4 (Luna)](https://wiki.eclipse.org/Eclipse/Installation/#Eclipse_4.4_.28Luna.29)
+ * [Eclipse 4.3 (Kepler)](https://wiki.eclipse.org/Eclipse/Installation/#Eclipse_4.3_.28Kepler.29)
 
 > HINT:  In order to use Eclipse we need to set `JAVA_HOME` environment variable with Java runtime environment (JRE). Latest packages come with a JRE.
 
