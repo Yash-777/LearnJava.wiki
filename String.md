@@ -16,6 +16,143 @@ String[BB], Hash[2112], System Hash[1829164700]
 
 ----
 
+#### String Trim special chars <sup>Unicodes [1.1](https://www.fileformat.info/info/unicode/version/1.1/index.htm), [general_punctuation](https://www.fileformat.info/info/unicode/block/general_punctuation/images.htm), [invisible-characters-unwanted](https://community.notepad-plus-plus.org/topic/14045/invisible-characters-unwanted/24)</sup>
+
+
+<details>
+  <summary>Trim example with Unicodes chars</summary>
+  
+```java
+public class StringUtil {
+  public static void main(String[] args) {
+    //String text = "  Hello World!  \uFEFF\u200B\u00A0 "; // Example string with various spaces
+    String text = "    Hello   World! -  "+getUnicodeSpaces(); // \u2060-\u237D-\uFEFF
+    
+    // Print the original and trimmed text
+    System.out.println("Original text: \"" + text + "\"");
+    System.out.println("Original text: \"" + text.trim() + "\""); // Space, TabSpace
+    System.out.println("Trimmed text: \"" + trimSpaces(text) + "\"");
+    System.out.println("Trimmed text: \"" + trimAdvanced(text, getUnicodeSpaces()) + "\"");
+    
+  }
+  
+  //@Data - Only supported on the class, @Setter - On Class/Fields
+  @AllArgsConstructor @NoArgsConstructor @Getter
+  enum Unicodes {
+    WHITESPACE("\u0020", ".", "SP - WhiteSpace"),
+    
+    // # FORMAT chars
+    ENSP ("\u2002", "ENSP", "EN SPACE"),
+    EMSP ("\u2003", "EMSP", "EM SPACE"),
+    EMSP3("\u2004", "3/EMSP", "THREE-PER-EM SPACE"),
+    EMSP4("\u2005", "4/EMSP", "FOUR-PER-EM SPACE"),
+    EMSP6("\u2006", "6/EMSP", "SIX-PER-EM SPACE"),
+    FSP  ("\u2007", "FSP", "FIGURE SPACE"),
+    PSP  ("\u2008", "PSP", "PUNCTUATION SPACE"),
+    THSP ("\u2009", "THSP", "THIN SPACE"),
+    
+    HSP  ("\u200A", "HSP", "HAIR SPACE"),
+    ZWSP ("\u200B", "ZWSP", "ZERO WIDTH SPACE"),
+    ZWNJ ("\u200C", "ZWNJ", "ZERO WIDTH NON-JOINER"),
+    ZWJ  ("\u200D", "ZWJ", "ZERO WIDTH JOINER"),
+    LRM  ("\u200E", "LRM", "LEFT-TO-RIGHT MARK"),
+    RLM  ("\u200F", "RLM", "RIGHT-TO-LEFT MARK"),
+    
+    LS  ("\u2028", "LS", "LINE SEPARATOR"),
+    PS  ("\u2029", "PS", "PARAGRAPH SEPARATOR"),
+    LRE ("\u202A", "LRE", "LEFT-TO-RIGHT EMBEDDING"),
+    RLE ("\u202B", "RLE", "RIGHT-TO-LEFT EMBEDDING"),
+    PDF ("\u202C", "PDF", "POP DIRECTIONAL FORMATTING"),
+    LRO ("\u202D", "LRO", "LEFT-TO-RIGHT OVERRIDE"),
+    RLO ("\u202E", "RLO", "RIGHT-TO-LEFT EMBEDDING"),
+    NNBSP("\u202F", "NNBSP", "ZERO WIDTH SPACE"),
+    
+    MMSP("\u205F", "MMSP", "MEDIUM MATHEMATICAL SPACE"),
+    WJ  ("\u2060", "WJ",   "WORD JOINER"),
+    ZWNBSP("\uFEFF", "ZWNBSP", "ZERO WIDTH NO-BREAK SPACE"),
+    
+    // # INVISIBLE chars
+    FA  ("\u2061", "(FA)",   "Function application"),
+    IT  ("\u2062", "(IT)",   "invisible times"),
+    IS  ("\u2063", "(IS)",   "invisible separator"),
+    IP  ("\u2064", "(IP)",   "invisible plus"),
+    
+    // # DEPRECATED chars
+    ISS  ("\u206A", "ISS",   "INHIBIT SYMMETRIC SWAPPING"),
+    ASS  ("\u206B", "ASS",   "ACTIVATE SYMMETRIC SWAPPING"),
+    IAFS ("\u206C", "IAFS",   "INHIBIT ARABIC FORM SHAPING"),
+    AAFS ("\u206D", "AAFS",   "ACTIVATE ARABIC FORM SHAPING"),
+    NADS ("\u206E", "NADS",   "NATIONAL DIGIT SHAPES"),
+    NODS ("\u206F", "NODS",   "NOMINAL DIGIT SHAPES"),
+    
+    NBSP ("\u00A0", "NBSP", "NO-BREAK SPACE (&nbsp;)"),
+    
+    BACKSPACE1("\u0008", "BKSP", "BACKSPACE"),
+    BACKSPACE("\u2408", "BS", "SYMBOL FOR BACKSPACE (␈)"),
+    SPACE("\u2420", "SP", "SYMBOL FOR SPACE (␠)"),
+    
+    IDSP("\u3000", "IDSP", "IDEOGRAPHIC SPACE"),
+    
+    IHSPACE("\u303F", "ZWSP", "IDEOGRAPHIC HALF FILL SPACE"),
+    TAB("  ", "TAB", "TAB SPACE"),
+    ;
+    
+    private String CODE, NAME, DESCRIPTION;
+  }
+  
+  public static String getUnicodeSpaces() {
+    // Get the size of the enum
+    //System.out.println("Size of enum: " + Unicodes.values().length);
+    
+    // Append all CODE values to a string
+    StringBuilder codesStringBuilder = new StringBuilder();
+    for (Unicodes unicode : Unicodes.values()) {
+      codesStringBuilder.append(unicode.getCODE());
+    }
+    String allCodes = codesStringBuilder.toString();
+    //System.out.println("All codes: " + allCodes);
+    return allCodes;
+  }
+  
+  // Define a regular expression to match all kinds of spaces
+  public static String trimSpaces(String text) {
+    //String spaceTrimRegexLeading = "^["+ Pattern.quote(getUnicodeSpaces()) +"]+"; // 
+    // Match leading and trailing spaces
+    String spaceTrimRegex = "^[" + Pattern.quote(getUnicodeSpaces()) + "]+|[" + Pattern.quote(getUnicodeSpaces()) + "]+$";
+    return text.replaceAll(spaceTrimRegex, "");
+  }
+  public static String trimAdvanced(String value, String skipString) {
+    Objects.requireNonNull(value);
+    
+    int strLength = value.length();
+    if (strLength == 0) return value;
+    
+    int len = value.length();
+    int st = 0;
+    char[] val = value.toCharArray();
+    
+    // Trim leading characters specified in skipString
+    while ((st < len) && (skipString.indexOf(val[st]) >= 0)) {
+      st++;
+    }
+    
+    // Trim trailing characters specified in skipString
+    while ((st < len) && (skipString.indexOf(val[len - 1]) >= 0)) {
+      len--;
+    }
+    
+    // Return trimmed substring
+    return (st > len) ? "" : ((st > 0) || (len < strLength)) ? value.substring(st, len) : value;
+  }
+}
+```
+
+</details>
+
+
+
+----
+
  * [String, StringBuffer, and StringBuilder](https://stackoverflow.com/a/47454051/5081877)
 
 **intern()** « Before saving in String Constant Pool(SCP) it invokes intern() method to check object availability with same content in pool using equals method. If String-copy is available in the Pool then returns the reference. Otherwise, String object is added to the pool and returns the reference.
@@ -65,85 +202,90 @@ A pool of strings, initially empty, is maintained privately by the class String.
 
 When the intern method is invoked, if the pool already contains a string equal to this String object as determined by the [equals(Object)](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#equals-java.lang.Object-) method, then the string from the pool is returned. Otherwise, this String object is added to the pool and a reference to this String object is returned.
 
+<details>
+  <summary>String ReverseObject, memory address, {equals (==)}</summary>
+  
 ```java
 public class ReverseObject {
-    public static void main(String[] args) {
-        // String is immutable Object, once created we cannot change the object
-        //The SCP is an area inside the heap memory. It contains the unique strings. 
-        //In order to put the strings in the string pool, one needs to call the intern().
-        String s1_scp = "Yash";
-        System.out.println("SCP intern():"+s1_scp.intern());
-        String s2_scp = "Yash";
-        System.out.println("SCP intern():"+s2_scp.intern());
-        
-        String s3_h = new String("Yash");
-        String s4_h = new String("Yash");
-        
-        System.out.println("Memory Address & Content :"+ (s1_scp == s2_scp));
-        System.out.println("Memory Address & Content :"+ (s3_h   == s4_h));
-        
-        System.out.println("Content :"+ s1_scp.equals(s2_scp) );
-        System.out.println("Content :"+ s3_h.equals(s4_h));
-        
-        String str = "Yashwanth";
-        stringReverse(str, false);
-        stringReverse(str, true);
-        
-        int num = 1234;
-        reverseNumberString(num);
-        reverseNumber(num);
-        
-        StringBuffer buff = new StringBuffer(str);
-        System.out.println("String Buffer : "+ buff.reverse());
-        
-        // Use List interface to reverse string.
-        char[] ch = str.toCharArray();
-        List<Character> reverse = new LinkedList<>();
-        for (int i = ch.length - 1; i >= 0; i--) {
-            reverse.add(ch[i]);
-        }
-        System.out.println("Reverse of a String with LIST : "+ reverse);
-    }
+  public static void main(String[] args) {
+    // String is immutable Object, once created we cannot change the object
+    //The SCP is an area inside the heap memory. It contains the unique strings. 
+    //In order to put the strings in the string pool, one needs to call the intern().
+    String s1_scp = "Yash";
+    System.out.println("SCP intern():"+s1_scp.intern());
+    String s2_scp = "Yash";
+    System.out.println("SCP intern():"+s2_scp.intern());
     
-    public static String stringReverse(String str, boolean isDistinct) {
-        char[] ch = str.toCharArray();
-        String reverse = "";
-        for (int i = ch.length - 1; i >= 0; i--) {
-            if ( isDistinct && !(reverse.indexOf(ch[i]) > -1) ) // Remove duplicates
-                reverse += ch[i];
-            if (!isDistinct) reverse += ch[i];
-        }
-        System.out.println("Reverse of a String: "+ reverse +", DISTINCT:"+isDistinct);
-        return reverse;
+    String s3_h = new String("Yash");
+    String s4_h = new String("Yash");
+    
+    System.out.println("Memory Address & Content :"+ (s1_scp == s2_scp));
+    System.out.println("Memory Address & Content :"+ (s3_h   == s4_h));
+    
+    System.out.println("Content :"+ s1_scp.equals(s2_scp) );
+    System.out.println("Content :"+ s3_h.equals(s4_h));
+    
+    String str = "Yashwanth";
+    stringReverse(str, false);
+    stringReverse(str, true);
+    
+    int num = 1234;
+    reverseNumberString(num);
+    reverseNumber(num);
+    
+    StringBuffer buff = new StringBuffer(str);
+    System.out.println("String Buffer : "+ buff.reverse());
+    
+    // Use List interface to reverse string.
+    char[] ch = str.toCharArray();
+    List<Character> reverse = new LinkedList<>();
+    for (int i = ch.length - 1; i >= 0; i--) {
+      reverse.add(ch[i]);
     }
+    System.out.println("Reverse of a String with LIST : "+ reverse);
+  }
+  
+  public static String stringReverse(String str, boolean isDistinct) {
+    char[] ch = str.toCharArray();
+    String reverse = "";
+    for (int i = ch.length - 1; i >= 0; i--) {
+      if ( isDistinct && !(reverse.indexOf(ch[i]) > -1) ) // Remove duplicates
+        reverse += ch[i];
+      if (!isDistinct) reverse += ch[i];
+    }
+    System.out.println("Reverse of a String: "+ reverse +", DISTINCT:"+isDistinct);
+    return reverse;
+  }
 
-    public static int reverseNumberString(int num) {
-        String str = new Integer(num).toString();
-        char[] ch = str.toCharArray();
-        String reverse = "";
-        for (int i = ch.length - 1; i >= 0; i--) {
-                reverse += ch[i];
-        }
-        System.out.println("Reverse of a String Number : "+ reverse);
-        return Integer.parseInt(reverse);
+  public static int reverseNumberString(int num) {
+    String str = new Integer(num).toString();
+    char[] ch = str.toCharArray();
+    String reverse = "";
+    for (int i = ch.length - 1; i >= 0; i--) {
+        reverse += ch[i];
     }
+    System.out.println("Reverse of a String Number : "+ reverse);
+    return Integer.parseInt(reverse);
+  }
 
-    public static int reverseNumber(int num) {
-        int temp = num;
-        int rev = 0;
-        int sum = 0; // sumOfDigits
-        while (temp > 0 ) {
-            rev = (rev * 10) + temp % 10;
-            sum += temp % 10;
-            temp = temp / 10;
-        }
-        System.out.println("Reverse of a Number : "+ rev);
-        System.out.println("Sum of Digits of a Number : "+ sum);
-        
-        if(rev == num) {
-            System.out.println("Polyndrome Number : [121 = 121]");
-        }
-        return rev;
+  public static int reverseNumber(int num) {
+    int temp = num;
+    int rev = 0;
+    int sum = 0; // sumOfDigits
+    while (temp > 0 ) {
+      rev = (rev * 10) + temp % 10;
+      sum += temp % 10;
+      temp = temp / 10;
     }
+    System.out.println("Reverse of a Number : "+ rev);
+    System.out.println("Sum of Digits of a Number : "+ sum);
+    
+    if(rev == num) {
+      System.out.println("Polyndrome Number : [121 = 121]");
+    }
+    return rev;
+  }
 }
 ```
+
+</details>
