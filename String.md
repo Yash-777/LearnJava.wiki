@@ -1,4 +1,105 @@
+#### String
 
+The String class represents character strings. All string literals in Java programs, such as "abc", are implemented as instances of this class.
+
+> public [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html) intern()
+
+A pool of strings, initially empty, is maintained privately by the class String.
+
+When the intern method is invoked, if the pool already contains a string equal to this String object as determined by the [equals(Object)](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#equals-java.lang.Object-) method, then the string from the pool is returned. Otherwise, this String object is added to the pool and a reference to this String object is returned.
+
+<details>
+  <summary>String ReverseObject, memory address, {equals (==)}</summary>
+  
+```java
+public class ReverseObject {
+  public static void main(String[] args) {
+    // String is immutable Object, once created we cannot change the object
+    //The SCP is an area inside the heap memory. It contains the unique strings. 
+    //In order to put the strings in the string pool, one needs to call the intern().
+    String s1_scp = "Yash";
+    System.out.println("SCP intern():"+s1_scp.intern());
+    String s2_scp = "Yash";
+    System.out.println("SCP intern():"+s2_scp.intern());
+    
+    String s3_h = new String("Yash");
+    String s4_h = new String("Yash");
+    
+    System.out.println("Memory Address & Content :"+ (s1_scp == s2_scp));
+    System.out.println("Memory Address & Content :"+ (s3_h   == s4_h));
+    
+    System.out.println("Content :"+ s1_scp.equals(s2_scp) );
+    System.out.println("Content :"+ s3_h.equals(s4_h));
+    
+    String str = "Yashwanth";
+    stringReverse(str, false);
+    stringReverse(str, true);
+    
+    int num = 1234;
+    reverseNumberString(num);
+    reverseNumber(num);
+    
+    StringBuffer buff = new StringBuffer(str);
+    System.out.println("String Buffer : "+ buff.reverse());
+    
+    // Use List interface to reverse string.
+    char[] ch = str.toCharArray();
+    List<Character> reverse = new LinkedList<>();
+    for (int i = ch.length - 1; i >= 0; i--) {
+      reverse.add(ch[i]);
+    }
+    System.out.println("Reverse of a String with LIST : "+ reverse);
+  }
+  
+  public static String stringReverse(String str, boolean isDistinct) {
+    char[] ch = str.toCharArray();
+    String reverse = "";
+    for (int i = ch.length - 1; i >= 0; i--) {
+      if ( isDistinct && !(reverse.indexOf(ch[i]) > -1) ) // Remove duplicates
+        reverse += ch[i];
+      if (!isDistinct) reverse += ch[i];
+    }
+    System.out.println("Reverse of a String: "+ reverse +", DISTINCT:"+isDistinct);
+    return reverse;
+  }
+
+  public static int reverseNumberString(int num) {
+    String str = new Integer(num).toString();
+    char[] ch = str.toCharArray();
+    String reverse = "";
+    for (int i = ch.length - 1; i >= 0; i--) {
+        reverse += ch[i];
+    }
+    System.out.println("Reverse of a String Number : "+ reverse);
+    return Integer.parseInt(reverse);
+  }
+
+  public static int reverseNumber(int num) {
+    int temp = num;
+    int rev = 0;
+    int sum = 0; // sumOfDigits
+    while (temp > 0 ) {
+      rev = (rev * 10) + temp % 10;
+      sum += temp % 10;
+      temp = temp / 10;
+    }
+    System.out.println("Reverse of a Number : "+ rev);
+    System.out.println("Sum of Digits of a Number : "+ sum);
+    
+    if(rev == num) {
+      System.out.println("Polyndrome Number : [121 = 121]");
+    }
+    return rev;
+  }
+}
+```
+
+</details>
+
+```
+String[Aa], Hash[2112], System Hash[366712642]
+String[BB], Hash[2112], System Hash[1829164700]
+```
 
 ASCII Codes Table <sup>[`ascii.cl`](https://ascii.cl/)</sup>
 
@@ -9,14 +110,7 @@ ASCII Codes Table <sup>[`ascii.cl`](https://ascii.cl/)</sup>
 | 97 | 61 | a |
 | 98 | 62 | b |
 
-```
-String[Aa], Hash[2112], System Hash[366712642]
-String[BB], Hash[2112], System Hash[1829164700]
-```
-
-----
-
-#### String Trim special chars <sup>Unicodes [1.1](https://www.fileformat.info/info/unicode/version/1.1/index.htm), [general_punctuation](https://www.fileformat.info/info/unicode/block/general_punctuation/images.htm), [invisible-characters-unwanted](https://community.notepad-plus-plus.org/topic/14045/invisible-characters-unwanted/24)</sup>
+#### String Trim special chars <sup>Unicode's [1.1](https://www.fileformat.info/info/unicode/version/1.1/index.htm), [general_punctuation](https://www.fileformat.info/info/unicode/block/general_punctuation/images.htm), [invisible-characters-unwanted](https://community.notepad-plus-plus.org/topic/14045/invisible-characters-unwanted/24)</sup>
 
 
 <details>
@@ -149,7 +243,100 @@ public class StringUtil {
 
 </details>
 
+<details>
+  <summary>String PayLoad Validation</summary>
+  
+```xml
+<dependency>
+    <groupId>org.json</groupId>
+    <artifactId>json</artifactId>
+    <version>20240303</version>
+</dependency>
+```
 
+PayLoad
+
+```xml
+{
+  "employees": {
+    "employee": {
+        "id": "1",
+        "firstName": "Yash",
+
+        "address": {  // Comment
+          "pin": "123"
+        },
+        
+        "lastName": "M"
+      }
+  }
+}
+```
+
+```java
+import org.apache.commons.lang3.StringUtils;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+public class StringPayload {
+  public static void main(String[] args) {
+    
+    String payload = "";
+
+    // Convert payload string to byte array
+    byte[] bytes = payload.getBytes(StandardCharsets.UTF_8);
+
+    // Create ByteArrayInputStream from byte array
+    ByteArrayInputStream inputStream = new ByteArrayInputStream(bytes);
+
+    // Create InputStreamReader from ByteArrayInputStream
+    InputStreamReader reader = new InputStreamReader(inputStream, StandardCharsets.UTF_8);
+
+    // Now you can use the reader for further processing
+    String requestBody = new BufferedReader(reader).lines()
+        .reduce(String::concat).get();
+    System.out.println(requestBody.length() +" - requestBody :"+requestBody);
+    
+    // Replace multiple spaces with a single space using regular expression
+    String result = requestBody.replaceAll("\\s+", " ");
+    System.out.println(result.length() +" - Replace multiple spaces :"+result);
+    
+    System.out.println("isValidJson(json1): " + isValidPayload(result));
+    System.out.println("getJsonString(json1): " + getJsonString(result));
+  }
+  
+  public static boolean isValidPayload(String payload) {
+    ObjectMapper objectMapper = new com.fasterxml.jackson.databind.ObjectMapper();
+    objectMapper.configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    try {
+      objectMapper.readTree(payload);
+      return Boolean.TRUE;
+    } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+      return Boolean.FALSE;
+    }
+  }
+
+  private static String getJsonString(String payload) {
+    Object json;
+    try {
+      json = new org.json.JSONObject( payload );
+    } catch (org.json.JSONException e) {
+      try {
+        System.out.println("=======::"+ e.getLocalizedMessage());
+        json = new org.json.JSONArray( payload );
+      } catch (org.json.JSONException ex) {
+        //throw new IllegalArgumentException("Invalid JSON format");
+        return payload;
+      }
+    }
+    return json.toString();
+  }
+
+}
+```
+
+</details>
 
 ----
 
@@ -192,100 +379,3 @@ public static String reverseStr(String str) {
 
 ---
 
-#### String
-
-The String class represents character strings. All string literals in Java programs, such as "abc", are implemented as instances of this class.
-
-> public [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html) intern()
-
-A pool of strings, initially empty, is maintained privately by the class String.
-
-When the intern method is invoked, if the pool already contains a string equal to this String object as determined by the [equals(Object)](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#equals-java.lang.Object-) method, then the string from the pool is returned. Otherwise, this String object is added to the pool and a reference to this String object is returned.
-
-<details>
-  <summary>String ReverseObject, memory address, {equals (==)}</summary>
-  
-```java
-public class ReverseObject {
-  public static void main(String[] args) {
-    // String is immutable Object, once created we cannot change the object
-    //The SCP is an area inside the heap memory. It contains the unique strings. 
-    //In order to put the strings in the string pool, one needs to call the intern().
-    String s1_scp = "Yash";
-    System.out.println("SCP intern():"+s1_scp.intern());
-    String s2_scp = "Yash";
-    System.out.println("SCP intern():"+s2_scp.intern());
-    
-    String s3_h = new String("Yash");
-    String s4_h = new String("Yash");
-    
-    System.out.println("Memory Address & Content :"+ (s1_scp == s2_scp));
-    System.out.println("Memory Address & Content :"+ (s3_h   == s4_h));
-    
-    System.out.println("Content :"+ s1_scp.equals(s2_scp) );
-    System.out.println("Content :"+ s3_h.equals(s4_h));
-    
-    String str = "Yashwanth";
-    stringReverse(str, false);
-    stringReverse(str, true);
-    
-    int num = 1234;
-    reverseNumberString(num);
-    reverseNumber(num);
-    
-    StringBuffer buff = new StringBuffer(str);
-    System.out.println("String Buffer : "+ buff.reverse());
-    
-    // Use List interface to reverse string.
-    char[] ch = str.toCharArray();
-    List<Character> reverse = new LinkedList<>();
-    for (int i = ch.length - 1; i >= 0; i--) {
-      reverse.add(ch[i]);
-    }
-    System.out.println("Reverse of a String with LIST : "+ reverse);
-  }
-  
-  public static String stringReverse(String str, boolean isDistinct) {
-    char[] ch = str.toCharArray();
-    String reverse = "";
-    for (int i = ch.length - 1; i >= 0; i--) {
-      if ( isDistinct && !(reverse.indexOf(ch[i]) > -1) ) // Remove duplicates
-        reverse += ch[i];
-      if (!isDistinct) reverse += ch[i];
-    }
-    System.out.println("Reverse of a String: "+ reverse +", DISTINCT:"+isDistinct);
-    return reverse;
-  }
-
-  public static int reverseNumberString(int num) {
-    String str = new Integer(num).toString();
-    char[] ch = str.toCharArray();
-    String reverse = "";
-    for (int i = ch.length - 1; i >= 0; i--) {
-        reverse += ch[i];
-    }
-    System.out.println("Reverse of a String Number : "+ reverse);
-    return Integer.parseInt(reverse);
-  }
-
-  public static int reverseNumber(int num) {
-    int temp = num;
-    int rev = 0;
-    int sum = 0; // sumOfDigits
-    while (temp > 0 ) {
-      rev = (rev * 10) + temp % 10;
-      sum += temp % 10;
-      temp = temp / 10;
-    }
-    System.out.println("Reverse of a Number : "+ rev);
-    System.out.println("Sum of Digits of a Number : "+ sum);
-    
-    if(rev == num) {
-      System.out.println("Polyndrome Number : [121 = 121]");
-    }
-    return rev;
-  }
-}
-```
-
-</details>
