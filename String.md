@@ -243,6 +243,7 @@ public class StringUtil {
 
 </details>
 
+
 <details>
   <summary>String PayLoad Validation</summary>
   
@@ -261,13 +262,15 @@ PayLoad
   "employees": {
     "employee": {
         "id": "1",
-        "firstName": "Yash",
-
-        "address": {  // Comment
+        "firstName": "Tom",
+        "postalCode": [
+          10
+          ],
+        "address": {
           "pin": "123"
         },
         
-        "lastName": "M"
+        "lastName": "Cruise"
       }
   }
 }
@@ -276,67 +279,99 @@ PayLoad
 ```java
 import org.apache.commons.lang3.StringUtils;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 public class StringPayload {
-  public static void main(String[] args) {
-    
-    String payload = "";
 
-    // Convert payload string to byte array
+  public static String payLoadInSingleLine(String payload) {
+    // Convert payLoad string to byte array
     byte[] bytes = payload.getBytes(StandardCharsets.UTF_8);
-
     // Create ByteArrayInputStream from byte array
     ByteArrayInputStream inputStream = new ByteArrayInputStream(bytes);
-
     // Create InputStreamReader from ByteArrayInputStream
     InputStreamReader reader = new InputStreamReader(inputStream, StandardCharsets.UTF_8);
-
     // Now you can use the reader for further processing
-    String requestBody = new BufferedReader(reader).lines()
-        .reduce(String::concat).get();
+    String requestBody = new BufferedReader(reader).lines().reduce(String::concat).get();
+    return requestBody;
+  }
+  public static void main(String[] args) {
+    String payload = "";
+
+    String requestBody = payLoadInSingleLine(payload);
     System.out.println(requestBody.length() +" - requestBody :"+requestBody);
     
     // Replace multiple spaces with a single space using regular expression
     String result = requestBody.replaceAll("\\s+", " ");
     System.out.println(result.length() +" - Replace multiple spaces :"+result);
     
-    System.out.println("isValidJson(json1): " + isValidPayload(result));
-    System.out.println("getJsonString(json1): " + getJsonString(result));
+    System.out.println("isValidJson(jsonStr): " + isValidPayload(result));
+    System.out.println("getJsonString(jsonStr): " + getJsonString(result));
+    System.out.println("validateAndConvertJsonToMap(jsonStr): " + validateAndConvertJsonToMap(result));
+  }
+
+  public static Map<String, Object> validateAndConvertJsonToMap(String json) { // readValue
+    try {
+      if(json != null)
+        return new com.fasterxml.jackson.databind.ObjectMapper()
+            .readValue(json, 
+            new com.fasterxml.jackson.core.type.TypeReference<java.util.HashMap<String, Object>>() {});
+    } catch (Exception e) {
+      System.err.println("Invalid JSON: " + e.getMessage());
+    }
+    return null; // Return null if the JSON is invalid
   }
   
-  public static boolean isValidPayload(String payload) {
+  public static boolean isValidPayload(String payload) { // readTree
     ObjectMapper objectMapper = new com.fasterxml.jackson.databind.ObjectMapper();
     objectMapper.configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     try {
       objectMapper.readTree(payload);
-      return Boolean.TRUE;
+      return true; // Valid JSON
     } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
-      return Boolean.FALSE;
+      System.out.println("--- JsonProcessingException:"+ e.getLocalizedMessage());
+      return Boolean.FALSE; // Invalid JSON
     }
   }
-
   private static String getJsonString(String payload) {
+    System.out.println("Parse the JSON string to either JSONObject or JSONArray");
     Object json;
     try {
       json = new org.json.JSONObject( payload );
     } catch (org.json.JSONException e) {
       try {
-        System.out.println("=======::"+ e.getLocalizedMessage());
+        System.out.println("===== JSON-Object::"+ e.getLocalizedMessage());
         json = new org.json.JSONArray( payload );
       } catch (org.json.JSONException ex) {
+        System.out.println("===== JSON-Array::"+ ex.getLocalizedMessage());
         //throw new IllegalArgumentException("Invalid JSON format");
+        System.err.println("=== Invalid JSON Ex:"+ payload);
         return payload;
       }
     }
     return json.toString();
   }
+}
+```
 
+```javascript
+function isValidJson(jsonString) {
+    try {
+        JSON.parse(jsonString);
+        return { isValid: true, errorMessage: null }; // JSON is valid
+    } catch (error) {
+        return { isValid: false, errorMessage: error.message }; // JSON is invalid
+    }
+}
+
+const payload = ``;
+
+const validationResult = isValidJson(payload);
+console.log("Is valid JSON:", validationResult.isValid);
+if (!validationResult.isValid) {
+    console.log("Error message:", validationResult.errorMessage);
 }
 ```
 
 </details>
+
 
 ----
 
@@ -375,7 +410,6 @@ public static String reverseStr(String str) {
     return collect;
 }
 ```
-
 
 ---
 
