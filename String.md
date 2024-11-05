@@ -112,6 +112,15 @@ ASCII Codes Table <sup>[`ascii.cl`](https://ascii.cl/)</sup>
 
 #### String Trim special chars <sup>Unicode's [1.1](https://www.fileformat.info/info/unicode/version/1.1/index.htm), [general_punctuation](https://www.fileformat.info/info/unicode/block/general_punctuation/images.htm), [invisible-characters-unwanted](https://community.notepad-plus-plus.org/topic/14045/invisible-characters-unwanted/24)</sup>
 
+ * String equals Unicodes chars <sup>["My Sample Space Data"](https://stackoverflow.com/a/46118158/5081877)</sup></summary>
+
+```java
+String s1 = "My Sample Space Data", s2 = "My Sample Space Data";
+System.out.format("S1: %s\n", java.util.Arrays.toString(s1.getBytes()));
+System.out.format("S2: %s\n", java.util.Arrays.toString(s2.getBytes()));
+```
+
+ * [View non-printable unicode characters](https://www.soscisurvey.de/tools/view-chars.php) - `All codes:           ​‌‍‎‏  ‪‫‬‭‮  ⁠﻿⁡⁢⁣⁤⁪⁫⁬⁭⁮⁯ ␈␠　〿	`
 
 <details>
   <summary>Trim example with Unicodes chars</summary>
