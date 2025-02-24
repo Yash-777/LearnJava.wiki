@@ -57,6 +57,7 @@
 | :-- | :-- |
 | `String s = "Yash";` | String literal |
 
+
 ```html
 <table>
   <tr>
@@ -76,7 +77,13 @@ Java code
 
 </td>
 </tr>
+<tr>
+<td colspan="2"><pre><code>
 
+Java code
+
+</code></pre></td>
+</tr>
 </table>
 
 ```
@@ -100,7 +107,13 @@ List<Integer> transactionsIds =
 <img src="https://user-images.githubusercontent.com/17373064/224510169-6b318147-4bb0-4cb3-a7b4-a180502d21b9.png" alt="image">
 </td>
   </tr>
+<tr>
+<td colspan="2"><pre><code>
 
+Java code
+
+</code></pre></td>
+</tr>
 </table>
 
 -----------------
