@@ -1,4 +1,29 @@
 
+
+
+#### Branch Naming Convention
+
+To manage branches in SVN and Git based on Jira tickets, you can use a simple naming convention that includes the Jira issue key. This helps keep track of the work related to specific Jira tasks.
+
+Here’s a simple naming pattern for branches:
+
+```
+Feature Branch: feature/<Jira-issue-key>-<short-description>
+Bugfix Branch: bugfix/<Jira-issue-key>-<short-description>
+Hotfix Branch: hotfix/<Jira-issue-key>-<short-description>
+```
+
+For example: This keeps it clear and organized.
+```
+Jira issue key: PROJ-1234
+Task: Adding a login feature
+The branch name would be:  feature/PROJ-1234-login
+```
+
+
+
+----
+
 > [!IMPORTANT]
 > In a **`.gitignore`** file, you can add comments by starting a line with a `# character`. Git ignores any line that begins with `#`, considering it as a comment. Here's an example:
 
