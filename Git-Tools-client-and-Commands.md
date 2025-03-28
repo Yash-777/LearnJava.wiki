@@ -329,16 +329,34 @@ git push                                   [push changes to current branch]
 
 In Git, you can cherry-pick a commit (a set of changes) from an existing branch, and apply those changes to another branch. Cherry-picks can help you
 
- * [Cherry-pick a commit](https://docs.gitlab.com/ee/user/project/merge_requests/cherry_pick_changes.html#cherry-pick-a-commit)
-    ```
-    git cherry-pick -m 2 7a39eb0
-    ```
+[Cherry-pick a commit](https://docs.gitlab.com/ee/user/project/merge_requests/cherry_pick_changes.html#cherry-pick-a-commit)
+```bash
+git cherry-pick commitId123
+
+git cherry-pick -m 2 7a39eb0
+```
 
 > [!IMPORTANT]
 > **_Cherry picking is the act of picking a commit from a branch and applying it to another_**. git cherry-pick can be useful for undoing changes. For example, say a commit is accidently made to the wrong branch. You can switch to the correct branch and cherry-pick the commit to where it should belong.
 
  * Git [Clone](http://git-scm.com/docs/git-clone) vs [Check](http://git-scm.com/docs/git-checkout) out [stackoverflow](https://stackoverflow.com/a/7298621/5081877)
  * Git Fetch vs Pull vs Push
+
+
+**Notes**:
+
+ * If you're cherry-picking a commit across different branches, make sure that the changes in the commit are not heavily dependent on other changes in the branch, as this could lead to merge conflicts or inconsistencies.
+ * Cherry-picking only applies the changes made in a single commit, **so it doesn't bring over any history** or other commits from oldBranch.
+
+Discard the Cherry-Pick Changes:
+
+Abort the Cherry-Pick: Git provides a simple way to abort the cherry-pick operation if you're in the middle of a conflict. This will revert the changes and bring the repository back to the state it was in before you started the cherry-pick.
+
+```bash
+git cherry-pick --abort
+```
+
+**Handling Merge Conflicts**: Cherry-picking a merge commit can lead to conflicts, especially if there are changes in both parents that affect the same parts of the code. You'll need to manually resolve these conflicts and then commit the result.
 
 ----
 
@@ -370,4 +388,10 @@ Git Tutorial: git status vs. git log
     1. To Stage only selected files use `Ctrl + T` form Git GUI.
     2. If the password is saved and want to change password of your user-Repository the use `git config --global credential.helper wincred`
 
- * <img src="https://wac-cdn.atlassian.com/dam/jcr:f32681c1-355d-4806-b29c-319b0c6ecb06/Sourcetree-blue.svg?cdnVersion=346" loading="lazy" height="30px" alt="Sourcetree logo">
+
+  | <img src="https://wac-cdn.atlassian.com/dam/jcr:f32681c1-355d-4806-b29c-319b0c6ecb06/Sourcetree-blue.svg?cdnVersion=346" loading="lazy" height="30px" alt="Sourcetree logo"> |
+  | :-- |
+  | The File Status tab shows all changes as observed by Git. Additionally, you can filter this tab & check your current filter. |
+  | ![](https://i.sstatic.net/KmOQK.png) |
+  | Change The Maximum Lines And Size In Options:<br/>`Tools > Options > Diff` - `Change Max Diff Line Count And Change Size Limit (Text)` |
+  | ![image](https://github.com/user-attachments/assets/482200c0-5d24-48d5-b82f-35b287ed0f17) |
