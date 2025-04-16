@@ -1,3 +1,12 @@
+Images [💪 🧬  🔢  ]
+
+✅ Yes, 💡 Idea, 🔍 search
+📚 Summary
+🧪 Sample
+🔑 Key, 🔐 Author/Secure
+📦 Package, 🧾 Full JavaDoc, ⚙️ Setting / .java file, 🛠 Refactored
+
+
 #### [Task lists](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#task-lists)
 ```
 - [x] #739
