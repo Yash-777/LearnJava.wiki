@@ -1,3 +1,4 @@
+
 Images [💪 🧬  🔢  ]
 
 ✅ Yes, 💡 Idea, 🔍 search
@@ -6,58 +7,7 @@ Images [💪 🧬  🔢  ]
 🔑 Key, 🔐 Author/Secure
 📦 Package, 🧾 Full JavaDoc, ⚙️ Setting / .java file, 🛠 Refactored
 
-
-#### [Task lists](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#task-lists)
-```
-- [x] #739
-- [ ] Add delight to the experience when all tasks are complete :tada:
-```
-
-- [x] #739
-- [ ] Add delight to the experience when all tasks are complete :tada:
-
-#### [Using emojis](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#using-emojis)
-
-```
-@octocat :+1: This PR looks great - it's ready to merge! :shipit:
-```
-
-@octocat :+1: This PR looks great - it's ready to merge! :shipit:
-
-
-#### [Alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts)
-
-```
-> [!NOTE]
-> Useful information that users should know, even when skimming content.
-
-> [!TIP]
-> Helpful advice for doing things better or more easily.
-
-> [!IMPORTANT]
-> Key information users need to know to achieve their goal.
-
-> [!WARNING]
-> Urgent info that needs immediate user attention to avoid problems.
-
-> [!CAUTION]
-> Advises about risks or negative outcomes of certain actions.
-```
-
-> [!NOTE]
-> Useful information that users should know, even when skimming content.
-
-> [!TIP]
-> Helpful advice for doing things better or more easily.
-
-> [!IMPORTANT]
-> Key information users need to know to achieve their goal.
-
-> [!WARNING]
-> Urgent info that needs immediate user attention to avoid problems.
-
-> [!CAUTION]
-> Advises about risks or negative outcomes of certain actions.
+-----
 
 #### Tables
 > Single line code
@@ -66,64 +16,160 @@ Images [💪 🧬  🔢  ]
 | :-- | :-- |
 | `String s = "Yash";` | String literal |
 
+💡 A blank/empty line that contains only whitespace (such as tabs or spaces) inside a `<pre>` block can cause formatting or rendering issues, like:
+ * Collapsed formatting
+ * Misaligned indentation
+ * Extra spacing or unexpected behavior in GitHub Wiki
 
-```html
 <table>
   <tr>
     <th>Header 1</th>
     <th>Header 2</th>
   </tr>
 
-<tr>
-<td><pre><code>
-
-Java code
-
-</code></pre></td>
-<td>
-
-<img src="https://user-images.githubusercontent.com/17373064/224510169-6b318147-4bb0-4cb3-a7b4-a180502d21b9.png" alt="image">
-
-</td>
-</tr>
-<tr>
-<td colspan="2"><pre><code>
-
-Java code
-
-</code></pre></td>
-</tr>
-</table>
-
-```
-
-> Multi-Line Code
-<table>
   <tr>
+    <td>
+      <pre lang="java">
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, world!");
+    }
+}
+      </pre>
+    </td>
+    <td>
+      <pre lang="java">
+public class Calculator {
+    public int add(int a, int b) {
+        return a + b;
+    }
+}
+      </pre>
+    </td>
+  </tr>
+<tr>
     <th>Stream</th>
     <th>Stream in Detail <sup><a href="https://www.oracle.com/technical-resources/articles/java/ma14-java-se-8-streams.html" rel="nofollow">oracle article</a></sup></th>
   </tr>
-  <tr>
-<td><pre><code>
+ <tr>
+<td><pre lang="java">
 List<Integer> transactionsIds = 
     transactions.stream()
                 .filter(t -> t.getType() == Transaction.GROCERY)
                 .sorted(comparing(Transaction::getValue).reversed())
                 .map(Transaction::getId)
                 .collect(toList());
-</code></pre></td>
+</pre></td>
 <td>
 <img src="https://user-images.githubusercontent.com/17373064/224510169-6b318147-4bb0-4cb3-a7b4-a180502d21b9.png" alt="image">
 </td>
   </tr>
+
+
+<tr><td colspan="2"> 
+
+[Task lists](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#task-lists) 
+
+</td></tr>
 <tr>
-<td colspan="2"><pre><code>
+    <td>
+- [x] #739<br/>
+- [ ] Add delight to the experience when all tasks are complete :tada:</td>
+    <td>
 
-Java code
+- [x] #739
+- [ ] Add delight to the experience when all tasks are complete :tada:
 
-</code></pre></td>
-</tr>
+</td>
+  </tr>
+
+<tr><td >
+
+[Using emojis](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#using-emojis)
+
+</td></tr>
+
+<tr>
+    <td><pre>
+@octocat :+1: This PR looks great - it's ready to merge! :shipit:
+</pre></td>
+    <td>
+
+@octocat :+1: This PR looks great - it's ready to merge! :shipit:
+
+</td>
+  </tr>
+
 </table>
+
+
+----
+
+#### [Alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts)
+
+<table>
+  <tr>
+    <th>Header 1</th>
+    <th>Header 2</th>
+  </tr>
+
+  <tr> <td> <pre>
+&gt; [!NOTE]
+&gt; Useful information that users should know, even when skimming content.
+</pre> </td>
+    <td>
+
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+
+</td> </tr>
+
+<tr> <td> <pre>
+&gt; [!TIP]
+&gt; Helpful advice for doing things better or more easily.
+</pre> </td>
+    <td>
+
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+</td> </tr>
+
+<tr> <td> <pre>
+&gt; [!IMPORTANT]
+&gt; Key information users need to know to achieve their goal.
+</pre> </td>
+    <td>
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+</td> </tr>
+
+<tr> <td> <pre>
+&gt; [!WARNING]
+&gt; Urgent info that needs immediate user attention to avoid problems.
+</pre> </td>
+    <td>
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+</td> </tr>
+
+<tr> <td> <pre>
+&gt; [!CAUTION]
+&gt; Advises about risks or negative outcomes of certain actions.
+</pre> </td>
+    <td>
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+
+</td> </tr>
+
+</table>
+
 
 -----------------
 
