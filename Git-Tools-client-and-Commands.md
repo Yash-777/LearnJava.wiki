@@ -314,6 +314,53 @@ git clean -fd         # To remove all untracked (non-git) files and folders!
 git reset --hard HEAD~2
 ```
 
+> 🐞 Error: Untracked working tree file would be overwritten by merge
+
+📌 Problem : When switching branches or pulling changes, you might see:
+
+```csharp
+error: Untracked working tree file 'src/example.js' would be overwritten by merge
+```
+🛠 Cause : Git sees an untracked file in your working directory that would be overwritten by a file in the branch you're trying to check out or pull.
+
+✅ Solution : Clean Untracked Files
+
+ * Check the untracked files:
+```bash
+git status
+```
+ * Remove or stash them:
+```bash
+# Be careful—this deletes all untracked files
+$ git clean -f
+
+# Or to delete untracked directories too
+$ git clean -fd   # WARNING: This deletes all untracked files and directories!
+```
+
+> 🐞 Error: Filename too long in Git
+
+📌 Problem : When cloning a repository or checking out a branch, you might encounter:
+
+```swift
+fatal: cannot create directory at 'some/very/long/path/to/file': Filename too long
+
+error: cannot stat 'some/very/long/path/to/file': Filename too long
+```
+🛠 Cause
+Windows has a maximum file path length of 260 characters by default, and Git may fail when a file path exceeds that limit.
+
+✅ Solution : Enable Long Paths in Git
+
+If you are using Windows and `Git >= 2.10`, you can enable long paths:
+
+```bash
+$ git config --system core.longpaths true
+(or)
+$ git config --global core.longpaths true
+```
+⚠️ Requires administrative privileges.
+
 ----
 
 #### Rollback commits
