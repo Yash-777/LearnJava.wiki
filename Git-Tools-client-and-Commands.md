@@ -314,7 +314,18 @@ git clean -fd         # To remove all untracked (non-git) files and folders!
 git reset --hard HEAD~2
 ```
 
-> 🐞 Error: Untracked working tree file would be overwritten by merge
+----
+
+#### Discard the files
+
+```bash
+git -c diff.mnemonicprefix=false -c core.quotepath=false --no-optional-locks checkout -- myworld-*/.classpath
+```
+
+----
+
+> [!IMPORTANT]
+>  🐞 Error: Untracked working tree file would be overwritten by merge
 
 📌 Problem : When switching branches or pulling changes, you might see:
 
@@ -338,7 +349,10 @@ $ git clean -f
 $ git clean -fd   # WARNING: This deletes all untracked files and directories!
 ```
 
-> 🐞 Error: Filename too long in Git
+----
+
+> [!IMPORTANT]
+>  🐞 Error: Filename too long in Git
 
 📌 Problem : When cloning a repository or checking out a branch, you might encounter:
 
