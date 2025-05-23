@@ -96,11 +96,92 @@ public class ReverseObject {
 
 </details>
 
-```
+<table ><tbody ><tr></tr><tr><td><details ><summary><b>Hash Code Collision in Java Strings</b> - The behavior of String's hashCode(), equals(), and == operator — specifically using a known hash code collision.
+
+```java
 String[Aa], Hash[2112], System Hash[366712642]
 String[BB], Hash[2112], System Hash[1829164700]
 ```
+</summary>
 
+<br/>
+📄 Java Class: **`StringHashCollisionExample.java`**
+
+This example illustrates how Java's String class behaves when comparing strings using:
+
+ * **`==`** (reference equality) **`== checks memory address (identity)`**.
+ * `.equals()` (logical equality) **`.equals() checks logical equality (content)`**
+ * `.hashCode()` (hashing logic used in collections) **`.hashCode() is used mainly for hashing (e.g. in HashMap, HashSet), and can collide for different objects.`**
+
+```java
+/**
+ * Demonstrates the difference between ==, equals(), and hashCode() using Strings in Java.
+ * Also shows an example of a hash code collision between two distinct strings: "Aa" and "BB".
+ *
+ * Key Concepts:
+ * - `==` checks reference equality (same object in memory)
+ * - `equals()` checks logical/content equality
+ * - `hashCode()` provides a numeric representation used in hash-based collections like HashMap
+ *
+ * ⚠️ Even if two strings have the same hash code, they may not be equal.
+ *
+ * Usage:
+ * - Run this class as a Java application to see the behavior printed in the console.
+ * 
+ * @author 🔐 Yash
+ */
+public class StringHashCollisionExample {
+
+  public static void main(String[] args) {
+    String s1 = "Aa";
+    String s2 = "BB";
+    
+    System.out.println("String s1 = \"Aa\";");
+    System.out.println("String s2 = \"BB\";\n");
+    
+    System.out.println("s1 == s2: " + (s1 == s2));
+    System.out.println("s1.equals(s2): " + s1.equals(s2));
+    System.out.println("s1.hashCode(): " + s1.hashCode());
+    System.out.println("s2.hashCode(): " + s2.hashCode());
+    
+    System.out.println("\nSummary:");
+    if (s1.hashCode() == s2.hashCode()) {
+      System.out.println("- Hash codes are equal (collision): " + s1.hashCode());
+    }
+    if (!s1.equals(s2)) {
+      System.out.println("- But strings are not equal: \"" + s1 + "\" != \"" + s2 + "\"");
+    }
+  }
+}
+```
+
+⚠️ Important Notes:
+
+ * `"Aa"` and `"BB"` have the same hash code: 2112.
+ * They are not equal by content (**`equals()`** returns false).
+ * They are not the same object in memory (**`==`** returns false).
+ * This is a classic example of a `hash collision` in Java.
+
+> 🔬 Why does it happen?
+
+Java computes the hash code for a string like this:
+
+```java
+// s[0]*31^(n-1) + s[1]*31^(n-2) + ... + s[n-1]
+public int hashCode() {
+    int h = 0;
+    for (int i = 0; i < value.length; i++) {
+        h = 31 * h + value[i];
+    }
+    return h;
+}
+```
+Using this logic:
+```
+"Aa" → 65*31 + 97 = 2112
+
+"BB" → 66*31 + 66 = 2112
+```
 ASCII Codes Table <sup>[`ascii.cl`](https://ascii.cl/)</sup>
 
 | ASCII (Decimal) | Hex | ASCII Character |
@@ -109,6 +190,13 @@ ASCII Codes Table <sup>[`ascii.cl`](https://ascii.cl/)</sup>
 | 66 | 42 | B |
 | 97 | 61 | a |
 | 98 | 62 | b |
+
+❗ Important Note: Even if two objects have the same hash code, they are not guaranteed to be equal, and == doesn’t care about hash codes at all. It’s only about whether they’re the exact same object.
+
+
+</details></td></tr></tbody>
+</table>
+
 
 #### String Trim special chars <sup>Unicode's [1.1](https://www.fileformat.info/info/unicode/version/1.1/index.htm), [general_punctuation](https://www.fileformat.info/info/unicode/block/general_punctuation/images.htm), [invisible-characters-unwanted](https://community.notepad-plus-plus.org/topic/14045/invisible-characters-unwanted/24)</sup>
 
