@@ -298,8 +298,30 @@ git stash drop
 # Apply and drop on one command:
 git stash pop
 ```
-
 ----
+
+
+> 🧩 Git Actions in SourceTree
+
+🔁 Rebase `git rebase <target-branch>`
+ * **Purpose**: Move your commits to start from another base (e.g. update from develop)
+ * **Effect**: Rewrites history (new commit hashes)
+ * **Use When**: Cleaning up commit history or syncing with upstream
+ * **SourceTree**:
+   * Checkout your branch
+   * Right-click target branch (e.g., develop) → **Rebase current changes onto...**
+ * **Safe on Shared Branches?** ❌ No
+
+🔄 Reset
+ * **Purpose**: Move the branch pointer to a previous commit
+ * **Types**:
+    * **Soft**: Keeps all changes staged  `git reset --soft <commit>`
+    * **Mixed**: Keeps changes, unstaged (default) `git reset <commit>`
+    * **Hard**: Discards all changes `git reset --hard <commit>`
+ * **Use When**: Undo commits locally
+ * **SourceTree**:
+    * Right-click target commit → **Reset current branch to this commit**
+ * **Safe on Shared Branches?** ❌ No (unless local only)
 
 > [!IMPORTANT]
 > Discard Local Changes: Use git reset `--hard HEAD` to discard all local changes and revert your working directory to the state of the last commit. `This command will move the HEAD pointer of your current branch back two commits, effectively resetting your working directory to the state it was in at the second last commit. It will also discard any local changes you have made since that commit.`
@@ -313,6 +335,22 @@ git clean -fd         # To remove all untracked (non-git) files and folders!
 // To reset your working directory to the state of the second last commit (HEAD~2)
 git reset --hard HEAD~2
 ```
+
+🔙 Revert `git revert <commit>`
+ * **Purpose**: Create a new commit that undoes a previous commit (without deleting history)
+ * **Effect**: Keeps commit history intact
+ * **Use When**: Safely undo changes, especially on shared branches
+ * **SourceTree**:
+    * Right-click the commit → **Reverse commit**
+ * **Safe on Shared Branches?** ✅ Yes
+
+✅ Summary Table
+
+Action | Rewrites History | Keeps Changes | Safe on Shared Branches | Use For
+-- | -- | -- | -- | --
+Rebase | ✅ Yes | ✅ Yes | ❌ No | Reordering / syncing
+Reset | ✅ Yes | ✅/❌ (type-based) | ❌ No | Undo commits (local only)
+Revert | ❌ No | ✅ Yes (via new commit) | ✅ Yes | Undo commit (safe/remote)
 
 ----
 
@@ -419,15 +457,6 @@ git cherry-pick --abort
 
 **Handling Merge Conflicts**: Cherry-picking a merge commit can lead to conflicts, especially if there are changes in both parents that affect the same parts of the code. You'll need to manually resolve these conflicts and then commit the result.
 
-----
-
-#### [Shrink git folder](https://stackoverflow.com/a/64585925/5081877)
-
-Shrink a Git Repository by removing some files log history from the .git Folder based on their last updated time.
-
-```
-$ git remote prune origin && git repack && git prune-packed && git reflog expire --expire=1.month.ago && git gc --aggressive
-```
 
 ----
 
@@ -437,6 +466,123 @@ Git Tutorial: git status vs. git log
  * rebase the patches (`git rebase -i --onto <component>-<new-version> <component>-<version>`)
 
 ----
+
+
+
+#### 🧩 Git Maintenance & Cleanup
+
+🧹 1. git prune
+ * Purpose: Remove unreachable (dangling) Git objects.
+ * Command: `git prune`
+Use With: Typically used after repack or reflog expire.
+
+---
+
+🔧 2. Remove Stale Remote Branch Info
+ * Purpose: Clean up deleted remote branches from local tracking.
+ * Command: `git remote prune origin`
+
+---
+
+🗑️ 3. Delete Local Branches
+ * Purpose: Remove unused or outdated local branches.
+ * Command: `git branch -D <branch-name>`
+
+---
+
+🔹 4. Empty `.git/objects/pack` Trash Files
+ * Sometimes Git leaves behind temp files.
+ * Run this from your repo root: `rm -f .git/objects/pack/tmp_pack_*`
+
+---
+
+🔍 Dangling/Unreachable Objects Not Removed
+
+If `.git/objects` is massive (like >10 GB), run:
+```
+$ git fsck --unreachable
+Checking object directories: 100% (256/256), done.
+Checking objects:   0% (216064/127797252)
+```
+
+The output confirms a **massive number of objects (over 127 million!) in your Git repository**. That's extremely abnormal unless:
+ * You've imported a huge monorepo,
+ * Accidentally committed a massive build artifact or log directory repeatedly over time,
+ * Or have deep history with frequent, large changes.
+
+Even without large media files, **this level of object count is enough to bloat the `.git` directory to 100+ GB**. The issue is clearly not just file size — it’s object count and history complexity.
+
+🧼 5. [**Shrink git folder**](https://stackoverflow.com/a/64585925/5081877), Full Deep Cleanup, You Must Free Up Significant Disk Space: 
+ * Purpose: Optimize and shrink the repository.
+
+🔥 **"out of disk space"** errors during Git's background cleanup process:
+```
+$ git fetch --all --prune
+remote: Enumerating objects: 198978, done.
+remote: Counting objects: 100% (198959/198959), done.
+remote: Compressing objects: 100% (40422/40422), done.
+fatal: write error: No space left on device
+fatal: fetch-pack: invalid index-pack output
+```
+
+Shrink a Git Repository by removing some files log history from the `.git` Folder based on their last updated time.
+
+```bash
+$ git remote prune origin && git repack && git prune-packed && git reflog expire --expire=1.month.ago && git gc --aggressive
+
+$ git reflog expire --expire-unreachable=now --all && git repack -Ad && git prune && git gc --aggressive --prune=now
+```
+🔥 **"out of disk space"** errors during Git's background cleanup process:
+```vbnet
+$ git fetch --all --prune
+remote: Enumerating objects: 198978, done.
+remote: Counting objects: 100% (198959/198959), done.
+remote: Compressing objects: 100% (40422/40422), done.
+remote: Total 198978 (delta 99069), reused 197305 (delta 98028), pack-reused 19 (from 1)
+Receiving objects: 100% (198978/198978), 251.27 MiB | 1.64 MiB/s, done.
+Resolving deltas: 100% (99069/99069), completed with 2182 local objects.
+From gitlab.myComp.net:vorward/commissionengine/myworld
+  ...
+Auto packing the repository for optimum performance.
+See "git help gc" for manual housekeeping.
+Enumerating objects: 733171, done.
+Counting objects: 100% (109658/109658), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (27855/27855), done.
+fatal: sha1 file '.git/objects/pack/tmp_pack_vMihHz' write error. Out of diskspace
+fatal: failed to run repack
+error: task 'gc' failed
+```
+
+---
+
+🧼 6. Remove the Broken Remote Reference
+
+**Error**: means that Git is trying to access a broken or corrupt reference (`refs/remotes/origin/ES/SNOW/INC1208213`), and it’s halting the entire process.
+
+```
+$ git reflog expire --expire-unreachable=now --all && git repack -Ad && git prune && git gc --aggressive --prune=now
+fatal: bad object refs/remotes/origin/ES/SNOW/INC1208213
+```
+**Fix**: **manually delete the broken reference** so Git can continue.
+
+```
+rm -f .git/refs/remotes/origin/ES/SNOW/INC1208213
+```
+
+---
+
+💣 7. Force-Delete `.git` Folder (Unversion Entire Project)
+ * Purpose: Remove Git tracking completely.
+ * Command (run from repo root): **`rm -rf .git`**
+ * Effect: Deletes all version history. Project remains, but is no longer a Git repo.
+
+⚠️ WARNING:
+ * This removes all Git tracking, history, branches, remotes, reflogs, etc.
+ * Your code will remain, but it will no longer be a Git repository.
+ * This is irreversible unless you backed up or cloned it elsewhere.
+
+---
 
 #### GUI As a Client
 
@@ -456,3 +602,4 @@ Git Tutorial: git status vs. git log
   | ![](https://i.sstatic.net/KmOQK.png) |
   | Change The Maximum Lines And Size In Options:<br/>`Tools > Options > Diff` - `Change Max Diff Line Count And Change Size Limit (Text)` |
   | ![image](https://github.com/user-attachments/assets/482200c0-5d24-48d5-b82f-35b287ed0f17) |
+
