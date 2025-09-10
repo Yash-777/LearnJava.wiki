@@ -1,11 +1,19 @@
 
-Images [💪 🧬  🔢  ]
+Images [💪 🧬  🔢 🔚 🧑‍💻 🚦  ➤ ✔ → ]
 
-✅ Yes, 💡 Idea, 🔍 search
-📚 Summary
-🧪 Sample
-🔑 Key, 🔐 Author/Secure
-📦 Package, 🧾 Full JavaDoc, ⚙️ Setting / .java file, 🛠 Refactored
+<ul>
+<li>✅ Correct/Yes, 💡 Idea/Explanation,  🔍 search, 📌 Pin, , 🛑 Warning, ⚠️ warn, 🔁 , 🚨 Note, 🚫 Not used
+ <li> ❓ Why, ✔, ❌ Worng/Problem, ➕
+<li>📚 Summary, 📘 , 🧠 Explanation, 📊 , 📅
+<li>🧪 Sample
+<li> 🧮 Quick Comparison, 📐 Estimated, 🧰 Optional
+<li>🔑 Key, 🔐 Author/Secure Authenticated endpoints, 🔓 Publicly accessible endpoints
+<li>📦 📁 Package, 🧾🧾 Full JavaDoc, ⚙️ Setting / 📋 `.java file`, 🛠️ Fix, 🛠 Refactored
+<li>🏷️ Branch Naming Convention Based on Jira Tickets :: 🪪 Jira Ticket Types → 🔧 Git Branch Prefix
+<li>🐬 MySQL-only field
+
+</ul>
+
 
 -----
 
