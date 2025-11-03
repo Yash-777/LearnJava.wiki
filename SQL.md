@@ -273,3 +273,87 @@ update YASH_INFO t
 set t.name=replace(t.name, 'Sample', '_Sample')
 where ID = 1;
 ```
+
+-----
+
+#### `SQL Error: 0, SQLState: S1009  - Zero date value prohibited`
+
+> [onecompiler - **mysql zero-dates like `0000-00-00 00:00:00`**](https://onecompiler.com/mysql/442rz5bsu)
+
+ * ERROR 1292 (22007) at line 33: Incorrect date value
+ * Error Code: 1525. Incorrect TIMESTAMP value: `'0000-00-00 00:00:00'`
+ * Replaces invalid datetime values (`'0000-00-00', '0000-00-00 00:00:00', '0000-00-00 00:00:00.000000'`) with NULL
+
+```sql
+-- 🧹 Bonus — Detect & Clean Existing Zero Dates
+SELECT id, product_name, manufactured_date, created_on
+FROM products
+WHERE CAST(manufactured_date AS CHAR) LIKE '0000-00%'
+   OR CAST(created_on AS CHAR) LIKE '0000-00%';
+
+-- SQL Error: 0, SQLState: S1009  - Zero date value prohibited
+-- Replaces invalid datetime values ('0000-00-00', '0000-00-00 00:00:00', '0000-00-00 00:00:00.000000') with NULL
+UPDATE products
+SET
+    manufactured_date = CASE WHEN CAST(manufactured_date AS CHAR) LIKE '0000-00%' THEN NULL ELSE manufactured_date END,
+    created_on = CASE WHEN CAST(created_on AS CHAR) LIKE '0000-00%' THEN NULL ELSE created_on END
+WHERE
+    CAST(manufactured_date AS CHAR) LIKE '0000-00%'
+ OR CAST(created_on AS CHAR) LIKE '0000-00%';
+```
+
+----
+
+#### [MySQL table-based sequence](https://onecompiler.com/mysql/443jd3fmn)
+
+> ☕ Related Java Entity (for documentation)
+
+```java
+@Entity
+@Table(name = "Audit")
+public class Audit implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seqAudit")
+    @SequenceGenerator(name = "seqAudit", sequenceName = "Audit_Sequence")
+    @Column(name = "Id")
+    private Long id;
+
+    // other fields...
+}
+```
+
+> 👏 : Java entity configuration for using a table-based sequence generator with Hibernate (Audit_Sequence).
+
+```sql
+DROP TABLE IF EXISTS `Audit_Sequence`;
+
+CREATE TABLE `Audit_Sequence` (
+  `next_val` BIGINT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `audit_sequence` WRITE;
+INSERT INTO `Audit_Sequence` (`next_val`) VALUES (1);
+UNLOCK TABLES;
+
+SELECT MAX(id) AS max_id FROM `audit`;
+
+UPDATE `Audit_Sequence`
+SET `next_val` = (SELECT IFNULL(MAX(id), 0) + 1 FROM `audit`);
+
+SELECT `next_val` FROM `Audit_Sequence`;
+
+UPDATE `Audit_Sequence` SET `next_val` = `next_val` + 1;
+
+
+-- =========================================================================================
+-- 8️⃣ Verify final sequence value
+-- -----------------------------------------------------------------------------------------
+-- This should reflect the increment.
+-- =========================================================================================
+SELECT * FROM `Audit_Sequence`;
+```
+
+ 
