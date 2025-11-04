@@ -302,9 +302,86 @@ WHERE
  OR CAST(created_on AS CHAR) LIKE '0000-00%';
 ```
 
+List `date`/`datetime`/`timestamp` columns from a table
+```sql
+SET @table = 'Account';
+SELECT COLUMN_NAME
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = DATABASE()
+  AND TABLE_NAME = @table
+  AND DATA_TYPE IN ('date', 'datetime', 'timestamp');
+```
+
+<details>
+  <summary>Procedure to find ZeroDateColumns</summary>
+
+```sql
+DROP PROCEDURE IF EXISTS FindZeroDateColumns_ByLetter;
+DELIMITER //
+
+-- CREATE PROCEDURE FindZeroDateColumns_ByLetter()
+CREATE PROCEDURE FindZeroDateColumns_ByLetter(IN firstLetter CHAR(1))
+BEGIN
+  DECLARE done INT DEFAULT 0;
+  DECLARE tbl VARCHAR(255);
+  DECLARE col VARCHAR(255);
+  DECLARE sql_stmt TEXT;
+  DECLARE results TEXT DEFAULT '';
+  -- Edit the variable inside the procedure before running:
+  -- DECLARE firstLetter CHAR(1) DEFAULT 'A';  -- Change this as needed
+  
+  
+  DECLARE cur CURSOR FOR
+    SELECT table_name, column_name
+    FROM information_schema.columns
+    WHERE table_schema = DATABASE()
+      AND data_type IN ('date', 'datetime', 'timestamp')
+      -- AND table_name LIKE 'A%';
+      AND table_name LIKE CONCAT(firstLetter, '%');  -- dynamic letter filter
+
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+
+  OPEN cur;
+  read_loop: LOOP
+    FETCH cur INTO tbl, col;
+    IF done THEN
+      LEAVE read_loop;
+    END IF;
+
+    SET @query = CONCAT(
+      'SELECT COUNT(*) INTO @cnt FROM `', tbl, 
+      '` WHERE `', col, '` IN (''0000-00-00'', ''0000-00-00 00:00:00'', ''0000-00-00 00:00:00.000000'')'
+    );
+
+    PREPARE stmt FROM @query;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+
+    IF @cnt > 0 THEN
+      SET results = CONCAT(results, tbl, '.', col, '\n');
+    END IF;
+  END LOOP;
+
+  CLOSE cur;
+
+  SELECT results AS ZeroDateColumns;
+END //
+
+DELIMITER ;
+
+-- ✅ Run it:
+-- CALL FindZeroDateColumns_ByLetter();
+CALL FindZeroDateColumns_ByLetter('A');
+```
+
+</details>
+
 ----
 
 #### [MySQL table-based sequence](https://onecompiler.com/mysql/443jd3fmn)
+
+<details>
+  <summary>☕ Java entity configuration for using a table-based sequence generator with Hibernate (Audit_Sequence)</summary>
 
 > ☕ Related Java Entity (for documentation)
 
@@ -356,4 +433,5 @@ UPDATE `Audit_Sequence` SET `next_val` = `next_val` + 1;
 SELECT * FROM `Audit_Sequence`;
 ```
 
+</details>
  
