@@ -197,6 +197,15 @@ List<Integer> transactionsIds =
 
 > NB: Make sure you have an empty line after the closing </summary> tag, otherwise the markdown/code blocks won't show correctly.
 
+```html
+<details>
+  <summary>Click to expand!</summary>
+
+  ...
+
+</details>
+```
+
 <details>
   <summary>Click to expand!</summary>
   
@@ -206,6 +215,15 @@ function logSometing(something) {
 }
 ```
 </details>
+
+```html
+<details open>
+  <summary>Click to close! - Already open...</summary>
+  
+  ...
+
+</details>
+```
 
 <details open>
   <summary>Click to close! - Already open...</summary>
@@ -219,6 +237,24 @@ function logSometing(something) {
 
 
 #### [Show Some Code then Expand](https://gist.github.com/ImminentFate/931bd780de7fb2aecc376e7af446c5df#file-readme-md)
+
+```html
+<table ><tbody ><tr></tr>
+        <tr><td>
+<details ><summary><sub><b>Click to see more:</b></sub><h6> Given the following python code </h6>
+
+  ...
+
+  </summary>
+  <hr>
+
+  ...
+
+</details>
+        </td></tr>
+</tbody>
+</table>
+```
 
 <table ><tbody ><tr></tr><tr><td><details ><summary><sub><b>Click to see more:</b></sub><h6> Given the following python code </h6>
 
@@ -247,6 +283,8 @@ var myChart = new Chart(ctx, data);
 ```
 </details></td></tr></tbody>
 </table>
+
+
 
 ------
 
