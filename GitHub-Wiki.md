@@ -29,6 +29,36 @@ Images [💪 🧬  🔢 🔚 🧑‍💻 🚦  ➤ ✔ → ]
  * Misaligned indentation
  * Extra spacing or unexpected behavior in GitHub Wiki
 
+```html
+<table>
+  <tr>
+    <th>Header 1</th>
+    <th>Header 2</th>
+  </tr>
+
+  <tr>
+    <td>
+      <pre lang="java">
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, world!");
+    }
+}
+      </pre>
+    </td>
+    <td>
+      <pre lang="java"> <!-- Dont leave any spaces or new lines at the start and end of pre-tag -->
+public class Calculator {
+    public int add(int a, int b) {
+        return a + b;
+    }
+}
+      </pre>
+    </td>
+  </tr>
+</table>
+```
+
 <table>
   <tr>
     <th>Header 1</th>
