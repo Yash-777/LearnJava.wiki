@@ -32,30 +32,45 @@ Images [💪 🧬  🔢 🔚 🧑‍💻 🚦  ➤ ✔ → ]
 ```html
 <table>
   <tr>
-    <th>Header 1</th>
-    <th>Header 2</th>
+    <th>Interface 1 <code>default print():void</code></th>
+    <th>Interface 2 <code>default print():void</code></th>
   </tr>
-
-  <tr>
-    <td>
-      <pre lang="java">
-public class HelloWorld {
+<tr>
+<td><pre lang="java">
+interface I1 {
+    static void i1() {
+        System.out.println("I1 static function");
+    }
+    default void print() {
+        System.out.println("I1 print");
+    }
+}
+</pre></td>
+<td><pre lang="java">
+interface I2 {
+    static void i2() {
+        System.out.println("I2 static function");
+    }
+    default void print() {
+        System.out.println("I2 print");
+    }
+}
+</pre></td>
+</tr>
+<tr>
+<td colspan="2"><pre lang="java">
+public class MultipleInheritance implements I1, I2 {
     public static void main(String[] args) {
-        System.out.println("Hello, world!");
+        System.out.println("Main Thread start...");
+        (new MultipleInheritance()).print();
+    }
+    @Override
+    public void print() {
+        I1.super.print(); // Calling print of I1 interface
     }
 }
-      </pre>
-    </td>
-    <td>
-      <pre lang="java"> <!-- Dont leave any spaces or new lines at the start and end of pre-tag -->
-public class Calculator {
-    public int add(int a, int b) {
-        return a + b;
-    }
-}
-      </pre>
-    </td>
-  </tr>
+</pre></td>
+</tr>
 </table>
 ```
 
