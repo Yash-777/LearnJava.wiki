@@ -2,6 +2,74 @@
 
 The String class represents character strings. All string literals in Java programs, such as "abc", are implemented as instances of this class.
 
+---
+
+<table>
+  <tr>
+    <th><code>String Spaces</code></th>
+    <th>Output</th>
+  </tr>
+<tr>
+<td><pre lang="java">
+String stt = " "; // ➩ https://stackoverflow.com/a/46118158/5081877
+System.out.println(":"+stt.length()+":");
+System.out.println("isEmpty() [@since 1.6]:" + stt.isEmpty());
+System.out.println("isBlank() [@since  11]:" + stt.isBlank());
+System.out.println("trim() .length() [@since  1]:" + stt.trim().length());
+System.out.println("strip().length() [@since 11]:" + stt.strip().length());
+</pre></td>
+<td><pre lang="java">
+:1:
+isEmpty() [@since 1.6]:false
+isBlank() [@since  11]:true
+trim() .length() [@since  1]:1
+strip().length() [@since 11]:0
+</pre></td>
+</tr>
+</table>
+
+<table>
+  <tr>
+    <th>Number ➩ String Reverse</th>
+    <th>Number Reverse</th>
+  </tr>
+<tr>
+<td><pre lang="java">
+public static int reverseNumberString(int num) {
+  String str = new Integer(num).toString();
+  char[] ch = str.toCharArray();
+  String reverse = "";
+  for (int i = ch.length - 1; i >= 0; i--) {
+      reverse += ch[i];
+  }
+  System.out.println("Reverse of a String Number : "+ reverse);
+  return Integer.parseInt(reverse);
+}
+</pre></td>
+<td><pre lang="java">
+public static int reverseNumber(int num) {
+  int temp = num;
+  int rev = 0;
+  int sum = 0; // sumOfDigits
+  while (temp > 0 ) {
+    rev = (rev * 10) + temp % 10;
+    sum += temp % 10;
+    temp = temp / 10;
+  }
+  System.out.println("Reverse of a Number : "+ rev);
+  System.out.println("Sum of Digits of a Number : "+ sum);
+  <br/>
+  if(rev == num) {
+    System.out.println("Polyndrome Number : [121 = 121]");
+  }
+  return rev;
+}
+</pre></td>
+</tr>
+</table>
+
+---
+
 > public [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html) intern()
 
 A pool of strings, initially empty, is maintained privately by the class String.
