@@ -45,38 +45,6 @@ In Java 5 introduced ConcurrentMap Interface: ConcurrentHashMap - a highly concu
 
 ---
 
-#### Comparable and Comparator interfaces to [sort collections](https://stackoverflow.com/a/31244596/5081877)
-
-`java.lang.Comparable: int compareTo(Object o1)` « A comparable object is capable of comparing itself with another object. The class itself must implements the java.lang.Comparable interface in order to be able to compare its instances.
-
-* Capable of comparing current object with the provided object.
-* By using this we can implement **`only one sort sequence`** based on the instances properties.
-EX: `Person.id`
-* Some of the Predefined Classes like String, Wrapper classes, Date, Calendar has implemented Comparable<T> interface.
-
-`java.util.Comparator: int compare(Object o1, Object o2)` « A comparator object is capable of comparing two different objects. The class is not comparing its instances, but some other class’s instances. This comparator class must implement the java.util.Comparator interface.
-
-* Capable of comparing any two Objects of Same Type.
-* By using this we can implement **`many sort sequence`** and name each, based on the instances properties.
-EX: `Person.id, Person.name, Person.age`
-* We can implement Comparator<T> interface to our Pre-defined classes for Customized sorting.
-
-> java.util.Collections is a utility class consists exclusively of static methods that operate on or return collections.
-
-If we need to sort an array of Objects, we can use Arrays.sort(). If we need to sort a list of objects, we can use Collections.sort(). Both these classes have overloaded sort() methods for natural sorting (using Comparable) or sorting based on criteria (using Comparator).
-
-```java
-List<Integer> list1 = Arrays.asList(5, 2, 3, 4, 1);
-Collections.sort(list1);
-System.out.println("Ascending Order: "+ list1 ); // [1, 2, 3, 4, 5]
-
-List<Integer> list2 = Arrays.asList(5, 2, 3, 4, 1);
-Collections.sort(list2, (a, b) -> b - a);
-System.out.println("Descending Order:"+ list2 ); // [5, 4, 3, 2, 1]
-```
-
----
-
 #### LinkedList and ArrayList
 
 LinkedList is a doubly-linked list: single elements are put into Node objects that have references to previous and next Node.
