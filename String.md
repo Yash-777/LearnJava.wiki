@@ -1,3 +1,133 @@
+> Java String Concatenation with + Operator
+
+The `+` operator in Java is evaluated **strictly left to right**, and its behavior depends on the **types of operands** at each step
+
+<table>
+  <tr>
+    <th><code>String Concatenation with + Operator</code></th>
+    <th>Result</th>
+  </tr>
+<tr>
+<td><table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Expression</th>
+      <th>Evaluation Order</th>
+      <th>Output</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SC1</td>
+      <td><code>1 + 2 + "Hi"</code></td>
+      <td>Addition → Concatenation</td>
+      <td><code>3Hi</code></td>
+    </tr>
+    <tr>
+      <td>SC2</td>
+      <td><code>"Hi" + 1 + 2</code></td>
+      <td>Concat → Concat</td>
+      <td><code>Hi12</code></td>
+    </tr>
+    <tr>
+      <td>Bonus</td>
+      <td><code>"Hi" + (1 + 2)</code></td>
+      <td>Addition (forced) → Concat</td>
+      <td><code>Hi3</code></td>
+    </tr>
+  </tbody>
+</table>
+</td>
+<td>
+<pre lang="java">
+String numThenText  = 1 + 2 + "Hi"; 
+    // "3Hi"  — numbers first, addition happens
+String textThenNums = "Hi" + 1 + 2;
+    // "Hi12" — string first, all concatenation
+String forced = "Hi" + (1 + 2);
+    // "Hi3" — parentheses force addition first
+</pre>
+🧠 Wrapping (1 + 2) in parentheses forces arithmetic first, then concatenates the result 3 with "Hi".
+</td>
+</tr>
+</table>
+
+
+<table>
+  <tr>
+    <th><code>== vs equals()</code>, <code>hashCode()</code></th>
+    <th>Result</th>
+  </tr>
+<tr>
+<td><pre lang="java">
+String s1 = "Aa", s2 = "BB";
+System.out.println("objects in memory ➩ ["
+    +System.identityHashCode(s1) +", " + System.identityHashCode(s2)+ "]");
+if (s1.hashCode() == s2.hashCode()) {
+	System.out.println(" - Hash codes are equal (collision): " + s1.hashCode());
+}
+if (!s1.equals(s2)) {
+	System.out.println(" - But strings are not equal: \"" + s1 + "\" != \"" + s2 + "\"");
+}
+</pre></td>
+<td>
+<pre lang="java">
+/* Key Concepts:
+ * - `==` checks reference equality (same object in memory)
+ * - `equals()` checks logical/content equality
+ * - `hashCode()` provides a numeric representation used in hash-based collections like HashMap
+ *
+ * ⚠️ Even if two strings have the same hash code, they may not be equal. */
+Output:
+   objects in memory ➩ [2018699554, 1311053135]
+    - Hash codes are equal (collision): 2112
+    - But strings are not equal: "Aa" != "BB"
+</pre></td>
+</tr>
+</table>
+
+----
+
+<table>
+  <tr>
+    <th><code>Integer cache</code></th>
+    <th>Result</th>
+  </tr>
+<tr>
+<td><pre lang="java">
+// Integer Cache
+Integer i = 120, j = 120;
+<br/>
+//Reason: Java caches Integer objects from -128 to 127 (Integer cache). Both i and j point to the same object.
+System.out.println("objects in memory ➩ "+System.identityHashCode(i) 
+		+ ": == → compares reference   :"+ (i == j) );        // true
+System.out.println("objects in memory ➩ "+System.identityHashCode(j) 
+		+ ": equals() → compares value :"+ i.equals(j));   // true
+<br/>
+// 129 is outside cache range (-128 to 127).
+Integer k = 129, l = 129;
+System.out.println("objects in memory ➩ "+System.identityHashCode(k) 
+		+ ": == → compares reference   :"+ (k == l) );        // false
+System.out.println("objects in memory ➩ "+System.identityHashCode(l) 
+		+ ": equals() → compares value :"+ k.equals(l));   // true
+</pre></td>
+<td>
+<pre lang="java">
+objects in memory ➩ 705927765: == → compares reference   :true
+objects in memory ➩ 705927765: equals() → compares value :true
+objects in memory ➩ 366712642: == → compares reference   :false
+objects in memory ➩ 1829164700: equals() → compares value :true
+</pre></td>
+</tr>
+</table>
+
+----
+
+
+
+
+
 #### String
 
 The String class represents character strings. All string literals in Java programs, such as "abc", are implemented as instances of this class.
