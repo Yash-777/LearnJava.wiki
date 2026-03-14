@@ -159,111 +159,131 @@ public class MultipleInheritance implements I1, I2 {
 ---
 
 
-#### A [collapsible section with markdown](https://gist.github.com/pierrejoubert73/902cc94d79424356a8d20be2b382e1ab)
+#### 📂 Collapsible Sections — [`<details>` & `<summary>`](https://gist.github.com/pierrejoubert73/902cc94d79424356a8d20be2b382e1ab)
 
-📂 Collapsible Sections : Use `<details>` and `<summary>` to hide/show content.
+Use `<details>` and `<summary>` to hide/show content.
 
 > [!IMPORTANT]
-> Always leave an empty line after the closing `</summary>` tag, otherwise `markdown/code` blocks won't render correctly.
-
-> [Show Some Code then Expand](https://gist.github.com/ImminentFate/931bd780de7fb2aecc376e7af446c5df#file-readme-md)
+> Always leave an **empty line** after the closing `</summary>` tag, otherwise `markdown/code` blocks won't render correctly.
 
 <table>
   <tr>
-    <th><code>Code sample HTML</code></th>
-    <th><code>Code Preview HTML</code></th>
+    <th><code>Code Sample</code></th>
+    <th><code>Preview</code></th>
+  </tr>
+
+  <!-- Row 1: Basic collapsed -->
+  <tr>
+    <td>Collapsed by default — click to expand</td>
+    <td>✅ Hidden until user clicks</td>
   </tr>
 <tr>
 <td><pre lang="xml">
 &lt;details&gt;
-  &lt;summary&gt;Click to expand!&lt;/summary&gt;
+  &lt;summary&gt;Show greet() method&lt;/summary&gt;
 <br/>
-&lt;pre lang=&quot;javascript&quot;&gt;
-function logSometing(something) {
-   console.log(`Logging: ${something}`);
+&lt;pre lang="java"&gt;
+public String greet(String name) {
+    return "Hello, " + name + "!";
 }
 &lt;/pre&gt;
 <br/>
 &lt;/details&gt;
 </pre></td>
 <td><details>
-  <summary>Click to expand!</summary>
-  
-<pre lang="javascript">
-function logSometing(something) {
-   console.log(`Logging: ${something}`);
+  <summary>Show greet() method</summary>
+
+<pre lang="java">
+public String greet(String name) {
+    return "Hello, " + name + "!";
 }
 </pre>
 
 </details></td>
 </tr>
+
+  <!-- Row 2: Open by default -->
+  <tr>
+    <td>Open by default — click to collapse</td>
+    <td>✅ Visible until user closes</td>
+  </tr>
 <tr>
 <td><pre lang="xml">
 &lt;details open&gt;
-  &lt;summary&gt;Click to close! - Already open...&lt;/summary&gt;
+  &lt;summary&gt;Hide greet() method&lt;/summary&gt;
 <br/>
-&lt;pre lang=&quot;javascript&quot;&gt;
-function logSometing(something) {
-   console.log(`Logging: ${something}`);
+&lt;pre lang="java"&gt;
+public String greet(String name) {
+    return "Hello, " + name + "!";
 }
 &lt;/pre&gt;
 <br/>
 &lt;/details&gt;
 </pre></td>
 <td><details open>
-  <summary>Click to close! - Already open...</summary>
-  
-<pre lang="javascript">
-function logSometing(something) {
-   console.log(`Logging: ${something}`);
+  <summary>Hide greet() method</summary>
+
+<pre lang="java">
+public String greet(String name) {
+    return "Hello, " + name + "!";
 }
 </pre>
+
 </details></td>
 </tr>
+
+  <!-- Row 3: Preview inside summary + full content inside body -->
+  <tr>
+    <td>Preview snippet inside <code>&lt;summary&gt;</code> — full content revealed on expand</td>
+    <td>✅ Shows a hint, expands to full detail</td>
+  </tr>
 <tr>
-<td><pre lang="html">
-&lt;table &gt;&lt;tbody &gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;
-&lt;details &gt;
-&lt;summary&gt;&lt;sub&gt;&lt;b&gt;Click to see more:&lt;/b&gt;
-&lt;/sub&gt;&lt;h6&gt; Given the following python code &lt;/h6&gt;
+<td><pre lang="xml">
+&lt;details&gt;
+  &lt;summary&gt;Show greet() method
+&amp;nbsp;&lt;pre lang="java"&gt;
+public String greet(String name) {
+    return "Hello, " + name + "!";
+}
+&lt;/pre&gt;
+  &lt;/summary&gt;
 <br/>
-&lt;pre lang=&quot;python&quot;&gt;
-from pychartjs import BaseChart
-class myChart(BaseChart):
-chartJSON = myChart().get()
+&lt;pre lang="java"&gt;
+// Full implementation with validation
+public String greet(String name) {
+    if (name == null || name.isEmpty()) {
+        return "Hello, Stranger!";
+    }
+    return "Hello, " + name + "!";
+}
 &lt;/pre&gt;
-&lt;/summary&gt;
-&lt;hr&gt;
-&lt;h6&gt;Write the following JS&lt;/h6&gt;
-&lt;pre lang=&quot;js&quot;&gt;
-var data = {{ chartJSON | safe }}
-var ctx = document.getElementById(&quot;myChart&quot;).getContext('2d');
-var myChart = new Chart(ctx, data);
-&lt;/pre&gt;
-&lt;/details&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
-&lt;/table&gt;
+<br/>
+&lt;/details&gt;
 </pre></td>
-<td><table ><tbody ><tr></tr><tr><td><details ><summary>
-<sub><b>Click to see more:</b></sub><h6> Given the following python code </h6>
-
-<pre lang="python">
-from pychartjs import BaseChart
-class myChart(BaseChart):
-chartJSON = myChart().get()
+<td><details>
+  <summary>Show greet() method
+&nbsp;<pre lang="java">
+public String greet(String name) {
+    return "Hello, " + name + "!";
+}
 </pre>
-</summary><hr>
-<h6>Write the following JS</h6>
+  </summary>
 
-<pre lang="js">
-var data = {{ chartJSON | safe }}
-var ctx = document.getElementById("myChart").getContext('2d');
-var myChart = new Chart(ctx, data);
+<pre lang="java">
+// Full implementation with validation
+public String greet(String name) {
+    if (name == null || name.isEmpty()) {
+        return "Hello, Stranger!";
+    }
+    return "Hello, " + name + "!";
+}
 </pre>
-</details></td></tr></tbody>
-</table></td>
+
+</details></td>
 </tr>
 
 </table>
+
 
 ----
 
