@@ -125,7 +125,132 @@ objects in memory ➩ 1829164700: equals() → compares value :true
 ----
 
 
+<details><summary> <b><kbd>String Text Block</kbd> — Java 15 (Preview Java 13, 14)</b>
+&nbsp;<pre lang="java">
+String s = """Hello""";   // ❌ compile error — no newline after opening """
+String s = """
+           Hello""";      // ✅ ← no trailing newline
+// closing """ position decides how much indent is stripped
+String json = """
+              Hello
+              """;   // ← closing here — strips leading spaces ✅
+</pre></summary>
 
+<table>
+  <tr>
+    <th><code>Normal String Concatenation — Messy ❌</code></th>
+    <th><code>Text Block — Clean ✅ (Java 15+)</code></th>
+  </tr>
+  <tr>
+<td colspan="2">
+<ul>Purpose:
+<li> Write multi-line strings without escape characters
+<li> Improves readability — looks exactly like the content
+<li> No need for <kbd>\n</kbd>, <kbd>\"</kbd>, <kbd>+</kbd> concatenation
+</ul>
+</td>
+</tr>
+<tr><td colspan="2">JSON String</td></tr>
+<tr>
+<td>
+<pre lang="java">
+// hard to read, escape characters(\n) everywhere ❌
+String json = "{\n" +
+              "    \"name\": \"John\",\n" +
+              "    \"age\": 25,\n" +
+              "    \"email\": \"john@gmail.com\",\n" +
+              "    \"address\": {\n" +
+              "        \"city\": \"Chennai\",\n" +
+              "        \"country\": \"India\"\n" +
+              "    }\n" +
+              "}";
+</pre></td>
+<td><pre lang="java">
+// no escape chars, no concatenation, readable ✅
+String json = """
+              {
+                  "name": "John",
+                  "age": 25,
+                  "email": "john@gmail.com",
+                  "address": {
+                      "city": "Chennai",
+                      "country": "India"
+                  }
+              }
+              """;
+</pre></td>
+</tr>
+<tr><td colspan="2">JSON String : Text Block with Dynamic Values
+<pre lang="java">
+String name    = "John";
+int age        = 25;
+String city    = "Chennai";
+<pre>
+</td></tr>
+<tr>
+<td>
+<pre lang="java">
+// normal string — messy ❌
+String json = "{\n" +
+              "    \"name\": \"" + name + "\",\n" +
+              "    \"age\": " + age + ",\n" +
+              "    \"city\": \"" + city + "\"\n" +
+              "}";
+</pre></td>
+<td><pre lang="java">
+// text block + formatted() — clean ✅ (Java 15+)
+String json = """
+              {
+                  "name": "%s",
+                  "age": %d,
+                  "city": "%s"
+              }
+              """.formatted(name, age, city);  // ✅ String.formatted()
+</pre></td>
+</tr>
+<tr><td colspan="2">HTML/XML/SQL - String</td></tr>
+<tr>
+<td>
+<pre lang="java">
+// normal ❌
+String html = "<html>\n" +
+              "    <body>\n" +
+              "        <h1>Hello World</h1>\n" +
+              "    </body>\n" +
+              "</html>";
+</pre><pre lang="java">
+// normal ❌
+String sql = "SELECT u.name, u.email, o.amount " +
+             "FROM users u " +
+             "JOIN orders o ON u.id = o.user_id " +
+             "WHERE u.country = 'India' " +
+             "AND o.status = 'ACTIVE'";
+</pre></td>
+<td><pre lang="java">
+// text block ✅
+String html = """
+              <html>
+                  <body>
+                      <h1>Hello World</h1>
+                  </body>
+              </html>
+              """;
+</pre><pre lang="java">
+// text block ✅
+String sql = """
+             SELECT u.name, u.email, o.amount
+             FROM users u
+             JOIN orders o ON u.id = o.user_id
+             WHERE u.country = 'India'
+             AND o.status = 'ACTIVE'
+             """;
+</pre></td>
+</tr>
+</table>
+
+</details>
+
+----
 
 
 #### String
