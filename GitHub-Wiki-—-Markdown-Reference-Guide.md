@@ -154,9 +154,10 @@ public class MultipleInheritance implements I1, I2 {
 </pre></td>
 </tr>
 </table>
-
+```
 
 ---
+
 
 #### A [collapsible section with markdown](https://gist.github.com/pierrejoubert73/902cc94d79424356a8d20be2b382e1ab)
 
@@ -165,106 +166,106 @@ public class MultipleInheritance implements I1, I2 {
 > [!IMPORTANT]
 > Always leave an empty line after the closing `</summary>` tag, otherwise `markdown/code` blocks won't render correctly.
 
-<details>
-  <summary>Click to expand!</summary>
-  
-  ## Heading
-  1. A numbered
-  2. list
-     * With some
-     * Sub bullets
-</details>
+> [Show Some Code then Expand](https://gist.github.com/ImminentFate/931bd780de7fb2aecc376e7af446c5df#file-readme-md)
 
-> NB: Make sure you have an empty line after the closing </summary> tag, otherwise the markdown/code blocks won't show correctly.
-
-```html
-<details>
-  <summary>Click to expand!</summary>
-
-  ...
-
-</details>
-```
-
-<details>
-  <summary>Click to expand!</summary>
-  
-```javascript
+<table>
+  <tr>
+    <th><code>Code sample HTML</code></th>
+    <th><code>Code Preview HTML</code></th>
+  </tr>
+<tr>
+<td><pre lang="xml">
+&lt;details&gt;
+  &lt;summary&gt;Click to expand!&lt;/summary&gt;
+<br/>
+&lt;pre lang=&quot;javascript&quot;&gt;
 function logSometing(something) {
    console.log(`Logging: ${something}`);
 }
-```
-</details>
-
-```html
-<details open>
-  <summary>Click to close! - Already open...</summary>
+&lt;/pre&gt;
+<br/>
+&lt;/details&gt;
+</pre></td>
+<td><details>
+  <summary>Click to expand!</summary>
   
-  ...
-
-</details>
-```
-
-<details open>
-  <summary>Click to close! - Already open...</summary>
-  
-```javascript
+<pre lang="javascript">
 function logSometing(something) {
    console.log(`Logging: ${something}`);
 }
-```
-</details>
+</pre>
 
-
-#### [Show Some Code then Expand](https://gist.github.com/ImminentFate/931bd780de7fb2aecc376e7af446c5df#file-readme-md)
-
-```html
-<table ><tbody ><tr></tr>
-        <tr><td>
-<details ><summary><sub><b>Click to see more:</b></sub><h6> Given the following python code </h6>
-
-  ...
-
-  </summary>
-  <hr>
-
-  ...
-
-</details>
-        </td></tr>
-</tbody>
-</table>
-```
-
-<table ><tbody ><tr></tr><tr><td><details ><summary><sub><b>Click to see more:</b></sub><h6> Given the following python code </h6>
-
-```python
+</details></td>
+</tr>
+<tr>
+<td><pre lang="xml">
+&lt;details open&gt;
+  &lt;summary&gt;Click to close! - Already open...&lt;/summary&gt;
+<br/>
+&lt;pre lang=&quot;javascript&quot;&gt;
+function logSometing(something) {
+   console.log(`Logging: ${something}`);
+}
+&lt;/pre&gt;
+<br/>
+&lt;/details&gt;
+</pre></td>
+<td><details open>
+  <summary>Click to close! - Already open...</summary>
+  
+<pre lang="javascript">
+function logSometing(something) {
+   console.log(`Logging: ${something}`);
+}
+</pre>
+</details></td>
+</tr>
+<tr>
+<td><pre lang="html">
+&lt;table &gt;&lt;tbody &gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;
+&lt;details &gt;
+&lt;summary&gt;&lt;sub&gt;&lt;b&gt;Click to see more:&lt;/b&gt;
+&lt;/sub&gt;&lt;h6&gt; Given the following python code &lt;/h6&gt;
+<br/>
+&lt;pre lang=&quot;python&quot;&gt;
 from pychartjs import BaseChart
-
 class myChart(BaseChart):
-    pass
 chartJSON = myChart().get()
+&lt;/pre&gt;
+&lt;/summary&gt;
+&lt;hr&gt;
+&lt;h6&gt;Write the following JS&lt;/h6&gt;
+&lt;pre lang=&quot;js&quot;&gt;
+var data = {{ chartJSON | safe }}
+var ctx = document.getElementById(&quot;myChart&quot;).getContext('2d');
+var myChart = new Chart(ctx, data);
+&lt;/pre&gt;
+&lt;/details&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+</pre></td>
+<td><table ><tbody ><tr></tr><tr><td><details ><summary>
+<sub><b>Click to see more:</b></sub><h6> Given the following python code </h6>
 
-```
+<pre lang="python">
+from pychartjs import BaseChart
+class myChart(BaseChart):
+chartJSON = myChart().get()
+</pre>
 </summary><hr>
-<h6>Write the following HTML</h6>
+<h6>Write the following JS</h6>
 
- ```html
-<div class="container">
-    <canvas id="myChart"></canvas>
-</div>
-```
-<h6>... and JS</h6>
-
-```js
+<pre lang="js">
 var data = {{ chartJSON | safe }}
 var ctx = document.getElementById("myChart").getContext('2d');
 var myChart = new Chart(ctx, data);
-```
+</pre>
 </details></td></tr></tbody>
+</table></td>
+</tr>
+
 </table>
 
-```
+----
 
 <table>
   <tr>
@@ -272,26 +273,6 @@ var myChart = new Chart(ctx, data);
     <th>Header 2</th>
   </tr>
 
-  <tr>
-    <td>
-      <pre lang="java">
-public class HelloWorld {
-    public static void main(String[] args) {
-        System.out.println("Hello, world!");
-    }
-}
-      </pre>
-    </td>
-    <td>
-      <pre lang="java">
-public class Calculator {
-    public int add(int a, int b) {
-        return a + b;
-    }
-}
-      </pre>
-    </td>
-  </tr>
 <tr>
     <th>Stream</th>
     <th>Stream in Detail <sup><a href="https://www.oracle.com/technical-resources/articles/java/ma14-java-se-8-streams.html" rel="nofollow">oracle article</a></sup></th>
