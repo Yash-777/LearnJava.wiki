@@ -272,34 +272,8 @@ Checkout changes made to specific files from the `current branch` or `specified 
 | Checkout specific files from another branch | `git checkout <branch_name> -- <file_path>`<br />`git checkout MyWorld -- src/main/java/com/example/MyClass.java` |
 | Reset specific files to the state in the last commit | `git checkout -- <file_path>`<br />`git checkout -- src/main/java/com/example/MyClass.java` |
 
-##### [Git Stash](https://docs.gitlab.com/ee/topics/git/stash.html)
 
-> [!IMPORTANT]
-> `# To check out a specific file from a stash in Git. Replace `<stash_index>` with the index of the stash you want to access (e.g., 0 for the most recent stash, 1 for the second most recent, and so on). Replace `<file_path>` with the path to the file you want to retrieve from the stash.`<br/>
-> 
-> `git checkout stash@{<stash_index>} -- <file_path>`<br/>
-> **`git checkout stash@{0} -- src/main/java/com/example/MyClass.java`**
-> **`git checkout stash@{4} -- src/main/java/com/example/MyClass.java`**
-
-We use git stash to store our changes when they are not ready to be committed, but we must change to a different branch.
-
-```
-# Use any Stash command.
-git stash
-git stash save
-git stash save "this is a message to display on the list"
-
-# Apply stash to keep working on it:
-git stash apply
-
-# To clean our stack, manually remove them
-git stash drop
-
-# Apply and drop on one command:
-git stash pop
-```
 ----
-
 
 > 🧩 Git Actions in SourceTree
 
@@ -602,4 +576,95 @@ rm -f .git/refs/remotes/origin/ES/SNOW/INC1208213
   | ![](https://i.sstatic.net/KmOQK.png) |
   | Change The Maximum Lines And Size In Options:<br/>`Tools > Options > Diff` - `Change Max Diff Line Count And Change Size Limit (Text)` |
   | ![image](https://github.com/user-attachments/assets/482200c0-5d24-48d5-b82f-35b287ed0f17) |
+
+
+-------------
+--------------
+
+
+## Restore a Single File from a Git Stash
+
+If you want to restore only one file from a stash, use `git restore` or `git checkout` instead of `git stash apply`.
+
+### Syntax
+
+```bash
+git checkout 'stash@{<stash_index>}' -- <file_path>
+git restore --source='stash@{<stash_index>}' --worktree -- <file_path>
+```
+
+- `<stash_index>` – The stash you want to restore from.
+- `<file_path>` – The file you want to restore.
+- `stash@{0}` – Most recent stash.
+- `stash@{1}` – Previous stash.
+
+> [!IMPORTANT]
+> Replace the stash index and file path with your actual values.
+
+### 1. Restore a file to the Working Tree (Unstaged)
+
+```bash
+git restore --source='stash@{0}' --worktree -- src/config.yml
+```
+
+This restores the file from the stash without staging it.
+
+Review the changes:
+
+```bash
+git diff -- src/config.yml
+```
+
+### 2. Restore a file to the Staged Area
+
+```bash
+git restore --source='stash@{0}' --staged --worktree -- src/config.yml
+```
+
+This restores the file and stages it.
+
+Review the staged changes:
+
+```bash
+git diff --cached -- src/config.yml
+```
+
+### 3. Alternative: Restore using `git checkout`
+
+```bash
+git checkout 'stash@{0}' -- src/config.yml
+```
+
+This restores the file and stages it in the index.
+
+### 4. View a File's Changes in a Stash
+
+To inspect the stash changes before restoring the file:
+
+```bash
+git stash show -p 'stash@{0}' -- src/config.yml
+```
+
+### 5. Find and Use a Specific Stash
+
+List your available stashes:
+
+```bash
+git stash list
+```
+
+Example: Restore a file from the previous stash.
+
+```bash
+git restore --source='stash@{1}' --worktree -- src/config.yml
+```
+
+### Important Notes
+
+- These commands do not remove the stash.
+- `git restore --worktree` restores the file without staging it.
+- `git restore --staged --worktree` restores the file and stages it.
+- `git checkout` also stages the restored file.
+- Review your local changes before restoring, as existing changes to the file may be overwritten.
+- If the stash contains untracked files (saved using `git stash -u`), check the stash contents and destination carefully before restoring them.
 
