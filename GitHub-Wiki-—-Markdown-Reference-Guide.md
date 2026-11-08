@@ -1,5 +1,28 @@
 # 📘 GitHub Wiki — Markdown Reference Guide
 
+---
+
+https://www.markdownguide.org/cheat-sheet/
+
+
+Element | Markdown Syntax
+-- | --
+Heading | # H1## H2### H3
+Bold | **bold text**
+Italic | *italicized text*
+Blockquote | > blockquote
+Ordered List | 1. First item2. Second item3. Third item
+Unordered List | - First item- Second item- Third item
+Code | `code`
+Horizontal Rule | ---
+Link | [title](https://www.example.com)
+Image | ![alt text](image.jpg)
+Strikethrough | ~~The world is flat.~~
+
+ * Organizing information with tables: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables
+ * Organizing information with collapsed sections: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections
+ * Creating diagrams: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams
+
 
 ----
 
