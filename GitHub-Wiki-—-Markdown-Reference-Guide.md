@@ -1,5 +1,7 @@
 # 📘 GitHub Wiki — Markdown Reference Guide
 
+
+
 ---
 
 https://www.markdownguide.org/cheat-sheet/
@@ -26,20 +28,10 @@ Strikethrough | ~~The world is flat.~~
 
 ----
 
-#### [Markdown tools](https://markdown.org/tools/)
 
-Free tools for working with Markdown, all running in your browser. Nothing is uploaded and nothing needs installing. Every tool below has its own page.
-
-> Markdown editor: Write Markdown with a live preview that draws Mermaid diagrams. Open a `.md` file and export to HTML, all in your browser with nothing to install.
-
-## Diagrams too
-```mermaid
-flowchart LR
-  A[Write] --> B[Preview] --> C[Export]
-```
 
 ----
-<details><summary>A complete reference for GitHub-flavored Markdown: emojis, tables, alerts, collapsibles, code blocks, keyboard keys, and branch naming conventions.</summary> 
+<details open><summary>A complete reference for GitHub-flavored Markdown: emojis, tables, alerts, collapsibles, code blocks, keyboard keys, and branch naming conventions.</summary> 
 ---
  
 ## 🔣 Emojis & Icon Reference
@@ -63,34 +55,9 @@ flowchart LR
 | 📋 | `.java` file | 🧾 | Full JavaDoc |
 | 🏷️ | Branch naming | 🪪 | Jira Ticket Type |
 
-## 🏷️ Branch Naming Convention — Jira-Based
- 
-> Maps Jira ticket types → Git branch prefixes.
-> Format: `prefix/JIRA-123-short-description`
- 
-| 🪪 Jira Ticket Type | 🔧 Git Branch Prefix | 📋 Example Branch | 📝 Notes |
-| :-- | :-- | :-- | :-- |
-| 🐛 Bug | `fix/` | `fix/PROJ-101-login-error` | Fixing a reported defect |
-| ✨ Story / Feature | `feature/` | `feature/PROJ-202-user-dashboard` | New feature or user story |
-| 🚑 Hotfix | `hotfix/` | `hotfix/PROJ-303-prod-crash` | Urgent production fix |
-| 🔧 Task / Chore | `chore/` | `chore/PROJ-404-upgrade-deps` | Maintenance, dependency updates |
-| ♻️ Refactor | `refactor/` | `refactor/PROJ-505-service-layer` | Code restructuring, no behavior change |
-| 📖 Documentation | `docs/` | `docs/PROJ-606-api-readme` | Wiki, README, inline docs |
-| 🧪 Test | `test/` | `test/PROJ-707-payment-unit` | Adding or updating test coverage |
  
 ---
  
-## ➤ Special Characters & Arrows
- 
-| Symbol | Description |
-| :--: | :-- |
-| `➤` | Bold right arrow — section pointer |
-| `✔` | Check mark — quick yes/done |
-| `→` | Right arrow — flow / next step |
-| `➩` | Curved arrow — redirect / alias |
-| `① ② ③` | Circled numbers — ordered visual steps |
-| `⌘` `⌥` | macOS Command / Option keys |
-| `↑` `↵` | Up arrow / Enter key |
  
 ---
  
@@ -205,123 +172,7 @@ Use `<details>` and `<summary>` to hide/show content.
 > [!IMPORTANT]
 > Always leave an **empty line** after the closing `</summary>` tag, otherwise `markdown/code` blocks won't render correctly.
 
-<table>
-  <tr>
-    <th><code>Code Sample</code></th>
-    <th><code>Preview</code></th>
-  </tr>
 
-  <!-- Row 1: Basic collapsed -->
-  <tr>
-    <td>Collapsed by default — click to expand</td>
-    <td>✅ Hidden until user clicks</td>
-  </tr>
-<tr>
-<td><pre lang="xml">
-&lt;details&gt;
-  &lt;summary&gt;Show greet() method&lt;/summary&gt;
-<br/>
-&lt;pre lang="java"&gt;
-public String greet(String name) {
-    return "Hello, " + name + "!";
-}
-&lt;/pre&gt;
-<br/>
-&lt;/details&gt;
-</pre></td>
-<td><details>
-  <summary>Show greet() method</summary>
-
-<pre lang="java">
-public String greet(String name) {
-    return "Hello, " + name + "!";
-}
-</pre>
-
-</details></td>
-</tr>
-
-  <!-- Row 2: Open by default -->
-  <tr>
-    <td>Open by default — click to collapse</td>
-    <td>✅ Visible until user closes</td>
-  </tr>
-<tr>
-<td><pre lang="xml">
-&lt;details open&gt;
-  &lt;summary&gt;Hide greet() method&lt;/summary&gt;
-<br/>
-&lt;pre lang="java"&gt;
-public String greet(String name) {
-    return "Hello, " + name + "!";
-}
-&lt;/pre&gt;
-<br/>
-&lt;/details&gt;
-</pre></td>
-<td><details open>
-  <summary>Hide greet() method</summary>
-
-<pre lang="java">
-public String greet(String name) {
-    return "Hello, " + name + "!";
-}
-</pre>
-
-</details></td>
-</tr>
-
-  <!-- Row 3: Preview inside summary + full content inside body -->
-  <tr>
-    <td>Preview snippet inside <code>&lt;summary&gt;</code> — full content revealed on expand</td>
-    <td>✅ Shows a hint, expands to full detail</td>
-  </tr>
-<tr>
-<td><pre lang="xml">
-&lt;details&gt;
-  &lt;summary&gt;Show greet() method
-&amp;nbsp;&lt;pre lang="java"&gt;
-public String greet(String name) {
-    return "Hello, " + name + "!";
-}
-&lt;/pre&gt;
-  &lt;/summary&gt;
-<br/>
-&lt;pre lang="java"&gt;
-// Full implementation with validation
-public String greet(String name) {
-    if (name == null || name.isEmpty()) {
-        return "Hello, Stranger!";
-    }
-    return "Hello, " + name + "!";
-}
-&lt;/pre&gt;
-<br/>
-&lt;/details&gt;
-</pre></td>
-<td><details>
-  <summary>Show greet() method
-&nbsp;<pre lang="java">
-public String greet(String name) {
-    return "Hello, " + name + "!";
-}
-</pre>
-  </summary>
-
-<pre lang="java">
-// Full implementation with validation
-public String greet(String name) {
-    if (name == null || name.isEmpty()) {
-        return "Hello, Stranger!";
-    }
-    return "Hello, " + name + "!";
-}
-</pre>
-
-</details></td>
-</tr>
-
-</table>
 
 
 ----
@@ -389,73 +240,6 @@ List<Integer> transactionsIds =
 
 
 ----
-
-#### [🚦 GitHub Alert Blocks](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts)
-
-Use `> [!TYPE]` syntax to render colored alert callouts. Only supported in GitHub-flavored Markdown.
-
-<table>
-  <tr>
-    <th>Header 1</th>
-    <th>Header 2</th>
-  </tr>
-
-  <tr> <td> <pre>
-&gt; [!NOTE]
-&gt; Useful information that users should know, even when skimming content.
-</pre> </td>
-    <td>
-
-> [!NOTE]
-> Useful information that users should know, even when skimming content.
-
-</td> </tr>
-
-<tr> <td> <pre>
-&gt; [!TIP]
-&gt; Helpful advice for doing things better or more easily.
-</pre> </td>
-    <td>
-
-> [!TIP]
-> Helpful advice for doing things better or more easily.
-
-</td> </tr>
-
-<tr> <td> <pre>
-&gt; [!IMPORTANT]
-&gt; Key information users need to know to achieve their goal.
-</pre> </td>
-    <td>
-
-> [!IMPORTANT]
-> Key information users need to know to achieve their goal.
-
-</td> </tr>
-
-<tr> <td> <pre>
-&gt; [!WARNING]
-&gt; Urgent info that needs immediate user attention to avoid problems.
-</pre> </td>
-    <td>
-
-> [!WARNING]
-> Urgent info that needs immediate user attention to avoid problems.
-
-</td> </tr>
-
-<tr> <td> <pre>
-&gt; [!CAUTION]
-&gt; Advises about risks or negative outcomes of certain actions.
-</pre> </td>
-    <td>
-
-> [!CAUTION]
-> Advises about risks or negative outcomes of certain actions.
-
-</td> </tr>
-
-</table>
 
 
 -----------------
